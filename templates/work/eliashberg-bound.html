@@ -2,27 +2,36 @@
   <span class="section-number" aria-hidden="true">01</span>
   <h2>Problem</h2>
   <div class="section-copy">
-    <p>How high can the linear onset go in isotropic phonon Eliashberg theory without Coulomb repulsion? It is a model onset, not a measured transition.</p>
+    <p>How high can the linear onset temperature go in isotropic phonon Eliashberg theory without Coulomb repulsion? Leavens stated a ceiling in 1977 on partly numerical grounds. Kiessling, Altshuler and Yuzbashyan made it precise as a set of conjectures, and proved uniqueness at strong coupling and a bound about twice the conjectured constant.</p>
+    <p>It is a model onset, not a measured transition.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">02</span>
   <h2>What I proved</h2>
   <div class="section-copy">
-    <p>I proved a sharp upper bound across the stated class of the model in arXiv:2611.20496.</p>
+    <p>In arXiv:2611.20496, for every coupling and every phonon spectrum with finite second moment:</p>
+    <ul>
+      <li>there is exactly one onset temperature;</li>
+      <li>it stays below 0.1827 times the square root of the coupling times the spectrum’s second moment, and that constant cannot be improved;</li>
+      <li>at fixed coupling and second moment, a single phonon mode gives the highest onset;</li>
+      <li>Conjecture 3 of Kiessling, Altshuler and Yuzbashyan holds;</li>
+      <li>a family of moment bounds holds, with a bound of Leavens as one case.</li>
+    </ul>
+    <p>A September 2026 preprint by Kondratev also proves the ceiling and uniqueness. I found this argument without knowledge of it; Conjecture 3 and the moment bounds have no counterpart there.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">03</span>
   <h2>How it was checked</h2>
   <div class="section-copy">
-    <p>I formalized the finite-dimensional core in Lean 4 and added independent numerical certificates. The <a href="/research/eliashberg-tc-bounds/">paper page</a> has the research figure and links to the full analytical argument.</p>
+    <p>For every finite truncation, Lean 4 with Mathlib machine-checks the comparison principle and the single-mode bound, and Conjecture 3 in full. Two further computer-assisted proofs of the single-mode bound use interval and exact rational arithmetic. The passage to infinitely many frequencies is in the text, not machine-checked. The <a href="/research/eliashberg-tc-bounds/">paper page</a> has the research figure and the full argument.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">04</span>
   <h2>Outcome</h2>
   <div class="section-copy">
-    <p>The ceiling holds inside the model's assumptions, not as a universal limit or a material prediction. Preprint, not peer reviewed.</p>
+    <p>The ceiling holds inside the model's assumptions, not as a universal limit or a material prediction. Preprint, not peer reviewed; the paper discloses LLM assistance and adversarial model audits, which are not peer review.</p>
   </div>
 </section>

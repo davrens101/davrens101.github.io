@@ -74,7 +74,7 @@
   margin: clamp(.9rem, 2.2vw, 2rem) 0 0;
   font-size: clamp(2.1rem, 7.4vw, 8.5rem);
   font-weight: 890;
-  line-height: .91;
+  line-height: .96;
   letter-spacing: -.065em;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -154,7 +154,9 @@
 }
 .section-number { color: var(--muted); }
 .section-copy { min-width: 0; }
-.section-copy p { max-width: 68ch; }
+.section-copy :is(p, ul) { max-width: 68ch; }
+.section-copy ul { margin-block: .9em; padding-left: 1.1em; }
+.section-copy li + li { margin-top: .4em; }
 
 .page-link-list { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
 .page-link-list a {

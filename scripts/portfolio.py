@@ -3,8 +3,8 @@ from html import escape
 import json
 
 HOME_TITLE = 'Davis Rens | AI/ML Engineer & Physicist'
-HOME_DESCRIPTION = ('Physical AI, machine learning, and quantum hardware. '
-                    'Selected work by Davis Rens, formerly of Rigetti Computing and SuperMatics.')
+HOME_DESCRIPTION = ('Physicist and AI/ML engineer. Co-founded SuperMatics, built its physical AI platform '
+                    'and exited in November 2026. Before that, cryogenic systems at Rigetti Computing.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Five case studies in physical AI, mathematical physics, open source, '
                     'quantum hardware, and materials ML.')
@@ -14,13 +14,14 @@ IMAGE_ALT = 'Davis Rens, AI/ML engineer and physicist, beside a white contour fi
 # Newest work first, by exit, publication, merge, or role end date.
 CASES = (
     ('verified-research-agents', 'Physical AI', 'SuperMatics: Designing hardware in software',
-     'I co-founded SuperMatics and led its science and research engineering. We built a physical AI platform '
-     'to design manufacturable wire, magnets and power systems in software first, from property prediction '
-     'through synthesis planning and device simulation. I exited in November 2026.',
+     'I co-founded SuperMatics and built its physical AI platform, which designs manufacturable superconducting '
+     'wire, magnets and power systems in software first, from property prediction through synthesis planning '
+     'and device simulation. I led science and research engineering from founding to exit in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
     ('eliashberg-bound', 'Mathematical physics', 'A sharp ceiling on critical temperature',
-     'I proved a sharp bound in isotropic Eliashberg theory and formalized the finite core in Lean 4.',
+     'I independently proved the sharp critical-temperature ceiling conjectured by Kiessling, Altshuler and '
+     'Yuzbashyan, plus their Conjecture 3, and machine-checked the finite core in Lean 4.',
      (('Role', 'Sole author'), ('Dates', 'November 2026'),
       ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
     ('orb-models', 'Open source', 'A numerical stability fix in orb-models',
@@ -40,15 +41,15 @@ CASES = (
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': 'Led the science and engineering behind a software-first approach to superconducting hardware.',
-    'eliashberg-bound': 'Proved a model temperature ceiling and checked the finite core in Lean 4.',
+    'verified-research-agents': 'Built a physical AI platform for superconducting hardware and led its science from founding to exit.',
+    'eliashberg-bound': 'Proved a conjectured temperature ceiling and a further conjecture, with the finite core in Lean 4.',
     'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
     'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
     'berkeley-lab-ml': 'Replaced spreadsheet analysis with pipelines that flagged unusual device measurements.',
 }
 
 CASE_HEROES = {
-    'verified-research-agents': ('lattice', '42', 'Sole-author preprints'),
+    'verified-research-agents': ('lattice', '1 exit', 'Co-founded February 2026, exited November 2026'),
     'eliashberg-bound': ('ceiling', 'Lean 4', 'Formalization of the finite proof core'),
     'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
     'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),

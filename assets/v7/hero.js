@@ -1,5 +1,6 @@
 const facts = [
   'Physicist and AI/ML engineer',
+  'Co-founded and exited SuperMatics',
   'Cryogenics down to 10 mK at Rigetti',
   'Berkeley chemistry and physics in three years',
   'Two sole-author arXiv papers',
