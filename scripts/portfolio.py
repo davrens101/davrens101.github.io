@@ -2,21 +2,22 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | AI/ML Engineer & Physicist'
-HOME_DESCRIPTION = ('Physicist and AI/ML engineer. Co-founded SuperMatics, built its physical AI platform '
-                    'and exited in November 2026. Before that, cryogenic systems at Rigetti Computing.')
+HOME_TITLE = 'Davis Rens | Physicist building AI for materials science'
+HOME_DESCRIPTION = ('Physicist building AI for materials science. Proved sharp bounds on the Eliashberg critical '
+                    'temperature (arXiv preprints, finite core in Lean 4), co-founded SuperMatics, which was acquired '
+                    'in November 2026, and worked on cryogenic systems at Rigetti Computing.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Five case studies in physical AI, mathematical physics, open source, '
                     'quantum hardware, and materials ML.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = 'Davis Rens, AI/ML engineer and physicist, beside a white contour field on black.'
+IMAGE_ALT = 'Davis Rens, physicist. An illustration of a crystal lattice of blue and coral atoms with electrons moving through it.'
 
-# Newest work first, by exit, publication, merge, or role end date.
+# Newest work first, by acquisition, publication, merge, or role end date.
 CASES = (
     ('verified-research-agents', 'Physical AI', 'SuperMatics: Designing hardware in software',
-     'I co-founded SuperMatics and built its physical AI platform, which designs manufacturable superconducting '
+     'I co-founded SuperMatics and built its physical AI platform, which designed manufacturable superconducting '
      'wire, magnets and power systems in software first, from property prediction through synthesis planning '
-     'and device simulation. I led science and research engineering from founding to exit in November 2026.',
+     'and device simulation. I led science and research engineering from founding until Hyunsung T&C acquired the company in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
     ('eliashberg-bound', 'Mathematical physics', 'A sharp ceiling on critical temperature',
@@ -41,7 +42,7 @@ CASES = (
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': 'Built a physical AI platform for superconducting hardware and led its science from founding to exit.',
+    'verified-research-agents': 'Built a physical AI platform for superconducting hardware and led its science from founding until the company was acquired.',
     'eliashberg-bound': 'Proved a conjectured temperature ceiling and a further conjecture, with the finite core in Lean 4.',
     'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
     'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
@@ -49,7 +50,7 @@ CASE_OUTCOMES = {
 }
 
 CASE_HEROES = {
-    'verified-research-agents': ('lattice', '1 exit', 'Co-founded February 2026, exited November 2026'),
+    'verified-research-agents': ('lattice', 'Acquired', 'Co-founded February 2026; acquired by Hyunsung T&C, November 2026'),
     'eliashberg-bound': ('ceiling', 'Lean 4', 'Formalization of the finite proof core'),
     'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
     'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),
@@ -63,8 +64,7 @@ CASE_LINKS = {
     'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Public research archive', '/research/')),
     'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
                          ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
-    'berkeley-lab-ml': (('Evidence: patent application', 'https://patents.google.com/patent/AU2025200552A1/en'),
-                        ('Research archive', '/research/')),
+    'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
     'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
                    ('Research archive', '/research/')),
 }
@@ -108,7 +108,7 @@ def site_page(path, head, body, *, page_class, field=False, footer_note=''):
             ' aria-current="location"' if section and path.startswith(section) else '')
         return f'<a href="{href}"{current}>{label}</a>'
 
-    nav = '\n        '.join((nav_link('/#supermatics', 'Career'), nav_link('/work/', 'Work', '/work/'),
+    nav = '\n        '.join((nav_link('/#theorem', 'Theorem'), nav_link('/work/', 'Work', '/work/'),
                              nav_link('/research/', 'Research', '/research/'), nav_link('/#contact', 'Contact')))
     work_css = '  <link rel="stylesheet" href="/assets/work.css">\n' if page_class == 'work-page' else ''
     field_js = '  <script src="/assets/v8/field.js" defer></script>\n' if field else ''
