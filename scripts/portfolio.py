@@ -9,8 +9,8 @@ WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Five case studies: scientific AI evals, applied machine learning, open source, '
                     'mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens. Physicist and AI engineer. AI for materials science. '
-             'A field of glowing particles that cool from ember to ice.')
+IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him, with four results: '
+             'acquired startup, proved conjectures, Rigetti, 65 merged pull requests.')
 
 # One list for the Person markup and the footer of every generated page. The
 # home template keeps its own copy of these links, so change both together.
@@ -26,8 +26,8 @@ SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
          '  <link rel="icon" href="/favicon.ico" sizes="32x32">\n'
          '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-FONT_PRELOADS = ('<link rel="preload" href="/assets/v10/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-                 '  <link rel="preload" href="/assets/v10/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
+FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '  <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
 # Evals first, then applied machine learning, then open source, theory and hardware.
 CASES = (
@@ -67,11 +67,11 @@ CASE_OUTCOMES = {
 }
 
 CASE_HEROES = {
-    'verified-research-agents': ('lattice', '101/127', 'Pinned code-repair tasks passing in fresh-image replay'),
-    'berkeley-lab-ml': ('grid', '3', 'Measurement methods: Raman, FTIR and electron microscopy'),
-    'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
-    'eliashberg-bound': ('ceiling', 'Lean 4', 'Covers the finite core only. Preprint, sole author'),
-    'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),
+    'verified-research-agents': ('101/127', 'Pinned code-repair tasks passing in fresh-image replay'),
+    'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
+    'orb-models': ('65', 'Merged pull requests across 40 upstream repositories'),
+    'eliashberg-bound': ('Lean 4', 'Covers the finite core only. Preprint, sole author'),
+    'rigetti-cryogenics': ('10 mK', 'Cold end of the cryogenic system'),
 }
 
 # Evidence and related reading before the next-case link. Rigetti has no public
@@ -119,14 +119,14 @@ def case_path(slug):
 
 
 def site_page(path, head, body, *, page_class, footer_note=''):
-    def nav_link(href, label, section=None):
+    def nav_link(href, label, section=None, cls=''):
         current = ' aria-current="page"' if href == path else (
             ' aria-current="location"' if section and path.startswith(section) else '')
-        return f'<a href="{href}"{current}>{label}</a>'
+        return f'<a{cls} href="{href}"{current}>{label}</a>'
 
-    nav = '\n      '.join((nav_link('/#theorem', 'Theorem'), nav_link('/work/', 'Work', '/work/'),
-                           nav_link('/research/', 'Research', '/research/'), nav_link('#contact', 'Contact')))
-    field_js = '  <script src="/assets/v10/js/field.js" defer></script>\n' if 'data-field=' in body else ''
+    nav = '\n      '.join((nav_link('/#theorem', 'Proofs'), nav_link('/work/', 'Work', '/work/'),
+                           nav_link('/research/', 'Research', '/research/', ' class="nav-research"'),
+                           nav_link('#contact', 'Contact', cls=' class="nav-pill"')))
     pills = '\n        '.join(
         [f'<li><a href="{url}">{label} <span aria-hidden="true">↗</span></a></li>' for label, url in PROFILES]
         + ['<li><a href="/work/">Selected work</a></li>', '<li><a href="/research/">Research archive</a></li>'])
@@ -136,13 +136,12 @@ def site_page(path, head, body, *, page_class, footer_note=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#fafaf8">
   {head}
   {FONT_PRELOADS}
-  <link rel="stylesheet" href="/assets/v10/pages.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){{window.__pages||document.documentElement.classList.remove('js')}},5000)</script>
-  <script src="/assets/v10/js/pages.js" defer></script>
-{field_js}</head>
+  <link rel="stylesheet" href="/assets/v11/pages.css">
+  <script src="/assets/v11/js/pages.js" defer></script>
+</head>
 <body class="page {page_class}" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
@@ -166,7 +165,7 @@ def site_page(path, head, body, *, page_class, footer_note=''):
     <div class="foot-bar">
       <div class="page-wrap foot-row">
         <span>Davis Rens &middot; Berkeley, CA</span>
-        <span>No trackers. 3D and fonts are self-hosted. <a href="{SOURCE}">Source</a></span>
+        <span>No trackers. Fonts are self-hosted. <a href="{SOURCE}">Source</a></span>
         <a href="#top">Top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
@@ -179,16 +178,11 @@ def work_page(origin, path, title, description, body):
     return site_page(path, metadata(origin, path, title, description), body, page_class='work-page')
 
 
-def field_div(formation):
-    return f'<div class="page-field" data-field="{formation}" data-field-alpha=".3" aria-hidden="true"></div>'
-
-
-def page_hero(eyebrow, title, deck, metric, caption, *, formation=None, index=False):
+def page_hero(eyebrow, title, deck, metric, caption, *, index=False):
     heading = escape(title)
     if index and heading.endswith('.'):
         heading = heading[:-1] + '<span class="dot">.</span>'
     return f'''    <header class="page-hero{' page-hero-index' if index else ''}">
-      {field_div(formation) if formation else ''}
       <div class="page-wrap page-hero-inner">
         <p class="page-kicker">{eyebrow}</p>
         <h1>{heading}</h1>
@@ -219,7 +213,7 @@ def work_index(origin):
     rows = '\n'.join(_work_row(number, case) for number, case in enumerate(CASES, 1))
     hero = page_hero('Portfolio / Index', 'Selected work.',
                      'What I built, how I checked it, and what changed.', f'{len(CASES):02d}', 'Case studies',
-                     formation='lattice', index=True)
+                     index=True)
     body = f'''{hero}
     <div class="page-wrap work-content">
       <ol class="index-list" aria-label="Case studies">
@@ -237,9 +231,9 @@ def case_page(origin, number, case, sections):
     slug, field, title, deck, facts = case
     facts_html = '\n'.join(f'          <div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
                           for label, value in facts)
-    formation, metric, caption = CASE_HEROES[slug]
+    metric, caption = CASE_HEROES[slug]
     hero = page_hero(f'<a href="/work/">Selected work</a> / {number:02d} / {escape(field)}',
-                     title, deck, metric, caption, formation=formation)
+                     title, deck, metric, caption)
     evidence = '\n'.join(
         f'        <li><a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a></li>'
         for label, href in CASE_LINKS[slug])

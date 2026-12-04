@@ -1,4 +1,4 @@
-"""Draw the favicon set into assets/v10/icons. Needs Pillow; the site build itself does not.
+"""Draw the favicon set into assets/v11/icons. Needs Pillow; the site build itself does not.
 
 The mark is a two by two rock-salt crystal cell: large ice atoms on one diagonal, small ember
 atoms on the other, on the night page color of the home page.
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent.parent / 'assets' / 'v10' / 'icons'
+OUT = Path(__file__).resolve().parent.parent / 'assets' / 'v11' / 'icons'
 NIGHT, ICE, EMBER = (5, 5, 5), (143, 232, 255), (255, 112, 51)
 BIG = ((10, 10), (22, 22))      # ice atoms, 32 unit grid
 SMALL = ((22, 10), (10, 22))    # ember atoms

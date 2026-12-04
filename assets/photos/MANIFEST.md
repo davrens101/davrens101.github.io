@@ -1,7 +1,13 @@
-# Site v4 photo provenance
+# Photo provenance
 
-This manifest lists the new photos only. Public posting identifies the source; it does not grant an open license.
+Every photo here is a crop of an original from Davis Rens's own files, made by `python3 scripts/photos.py <originals dir>`. The originals are not in the repository. No open license is claimed for any photo.
 
-| File | Source | What the photo shows | Caption | Rights basis |
+| Files | Original | What the photo shows | Used on | Rights basis |
 | --- | --- | --- | --- | --- |
-| `summit-exhibit.jpg` | [Davis Rens's public LinkedIn repost](https://www.linkedin.com/feed/update/urn:li:activity:7528237733060902912/), [original SuperMatics carousel](https://www.linkedin.com/feed/update/urn:li:ugcPost:7528236739287617536/), photo 3 | A SuperMatics exhibit table with a laptop and sign at the Plug and Play event. Cropped to remove edge signage. | SuperMatics exhibit table at the Silicon Valley Summit | SuperMatics published the event photo and Davis publicly reposted it. No open license is claimed. |
+| `portrait-360/560/880` | Casual headshot, September 2026 | Davis, smiling, in a warmly lit room | Home hero, social card | Photo of Davis from his own files; photographer not recorded. |
+| `contact-360/640` | Casual headshot in a jacket, September 2026 | Davis, head and shoulders | Home contact section | Photo of Davis from his own files; photographer not recorded. |
+| `stage-640/842` | Plug and Play Silicon Valley Summit, November 2026 | Davis presenting on stage; audience in silhouette | Home company section | Event photo from Davis's files; photographer not recorded. |
+| `speaking-480/640` | Plug and Play Silicon Valley Summit, November 2026 | Davis speaking with a microphone | Home talks section | Event photo from Davis's files; photographer not recorded. |
+| `pitch-480/752` | Berkeley Gateway Accelerator Quantum Pitch Night | Davis pitching; audience from behind | Home Berkeley section | Event photo from Davis's files; photographer not recorded. |
+
+Each crop is saved as AVIF and JPEG at the listed widths.
