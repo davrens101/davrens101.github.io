@@ -1,6 +1,6 @@
 /* Abstract dot field behind the hero of the work, research and paper pages.
    Markup: <div data-field="lattice"></div> (host must be positioned). Dots draw in the
-   host's CSS color, swirl around the pointer, turn coral where the pointer is and morph
+   host's CSS color, swirl around the pointer, turn ember where the pointer is and morph
    between formations: grid, lattice, strata, ceiling, clusters. API: PageField.mount(host, {formation}). */
 (() => {
   const FORMATIONS = ['grid', 'lattice', 'strata', 'ceiling', 'clusters'];
@@ -80,7 +80,7 @@
     const ctx = canvas.getContext('2d');
     const fixed = getComputedStyle(host).position === 'fixed';
     const alpha = Number(options.alpha ?? host.dataset.fieldAlpha ?? .3);
-    const accent = (options.accent ?? host.dataset.fieldAccent) === 'off' ? '' : '255, 106, 61';
+    const accent = (options.accent ?? host.dataset.fieldAccent) === 'off' ? '' : '255, 112, 51';
     let formation = FORMATIONS.includes(options.formation) ? options.formation : 'grid';
     let w = 0, h = 0, dpr = 1, count = 0, rgb = '255, 255, 255';
     let pos = new Float32Array(0), goal = new Float32Array(0);

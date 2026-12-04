@@ -10,7 +10,7 @@ WORK_DESCRIPTION = ('Five case studies: scientific AI evals, applied machine lea
                     'mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
 IMAGE_ALT = ('Davis Rens. Physicist and AI engineer. AI for materials science. '
-             'A crystal lattice of blue and coral atoms.')
+             'A field of glowing particles that cool from ember to ice.')
 
 # One list for the Person markup and the footer of every generated page. The
 # home template keeps its own copy of these links, so change both together.
@@ -26,8 +26,8 @@ SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
          '  <link rel="icon" href="/favicon.ico" sizes="32x32">\n'
          '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-FONT_PRELOADS = ('<link rel="preload" href="/assets/v9/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-                 '  <link rel="preload" href="/assets/v9/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
+FONT_PRELOADS = ('<link rel="preload" href="/assets/v10/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '  <link rel="preload" href="/assets/v10/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
 # Evals first, then applied machine learning, then open source, theory and hardware.
 CASES = (
@@ -78,7 +78,7 @@ CASE_HEROES = {
 # artifact, so the role on the home timeline is the closest evidence. The evals
 # case links no SuperMatics code.
 CASE_LINKS = {
-    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Evals in the home page loop', '/#loop'),
+    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Evals on the home page', '/#evals'),
                                  ('Public research archive', '/research/')),
     'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
     'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
@@ -126,7 +126,7 @@ def site_page(path, head, body, *, page_class, footer_note=''):
 
     nav = '\n      '.join((nav_link('/#theorem', 'Theorem'), nav_link('/work/', 'Work', '/work/'),
                            nav_link('/research/', 'Research', '/research/'), nav_link('#contact', 'Contact')))
-    field_js = '  <script src="/assets/v9/js/field.js" defer></script>\n' if 'data-field=' in body else ''
+    field_js = '  <script src="/assets/v10/js/field.js" defer></script>\n' if 'data-field=' in body else ''
     pills = '\n        '.join(
         [f'<li><a href="{url}">{label} <span aria-hidden="true">↗</span></a></li>' for label, url in PROFILES]
         + ['<li><a href="/work/">Selected work</a></li>', '<li><a href="/research/">Research archive</a></li>'])
@@ -136,12 +136,12 @@ def site_page(path, head, body, *, page_class, footer_note=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0f2a">
+  <meta name="theme-color" content="#050505">
   {head}
   {FONT_PRELOADS}
-  <link rel="stylesheet" href="/assets/v9/pages.css">
+  <link rel="stylesheet" href="/assets/v10/pages.css">
   <script>document.documentElement.classList.add('js');setTimeout(function(){{window.__pages||document.documentElement.classList.remove('js')}},5000)</script>
-  <script src="/assets/v9/js/pages.js" defer></script>
+  <script src="/assets/v10/js/pages.js" defer></script>
 {field_js}</head>
 <body class="page {page_class}" id="top">
   <a class="skip" href="#main">Skip to content</a>
