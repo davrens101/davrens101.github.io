@@ -14,13 +14,13 @@ OUT = Path(__file__).resolve().parent.parent / 'assets' / 'photos'
 # name: (source file, crop box as fractions (left, top, right, bottom), output widths)
 # Names must not be prefixes of each other: each run deletes <name>-* before writing.
 PHOTOS = {
-    'hero': ('05-silicon-valley-speaking.jpg', (.059375, .208333, .771875, .920833), (640, 1140)),
+    'portrait': ('08-headshot-smile.jpg', (.18, .16, .86, .925), (480, 816)),
+    'face': ('08-headshot-smile.jpg', (.18, .19, .86, .70), (240, 480)),
     'banner': ('05-silicon-valley-speaking.jpg', (.059375, .25, .771875, .8375), (640, 960)),
     'talk': ('06-silicon-valley-presentation.jpg', (0, 0, 1, 1), (640, 960)),
     'pitch': ('07-berkeley-pitch.jpg', (.06, .03, 1, .97), (480, 752)),
     'stage': ('04-silicon-valley-stage.jpg', (.43, .2125, .956, .85), (640, 842)),
-    'contact': ('01-headshot-casual.jpg', (0, .14, 1, .89), (360, 640)),
-    'card': ('02-headshot-window.jpg', (0, .035, 1, .973), (560,)),
+    'neocity': ('09-neocity-stage.jpg', (0, 0, 1, 1), (440, 875)),
 }
 
 

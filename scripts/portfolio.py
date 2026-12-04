@@ -2,15 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist building AI for materials science'
-HOME_DESCRIPTION = ('Physicist and AI engineer. Co-founded SuperMatics, an AI startup for superconductors, acquired '
-                    'November 2026. Evals for scientific AI agents: 127 pinned tasks, 101 passing.')
+HOME_TITLE = 'Davis Rens | Physicist and AI engineer'
+HOME_DESCRIPTION = ('Physicist and AI engineer in Berkeley, open to research roles in AI for materials. Co-founded '
+                    'SuperMatics, acquired November 2026. Evals for scientific AI agents: 127 pinned tasks, 101 passing.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies: scientific AI evals, an AI startup for superconductors, applied machine learning, '
                     'open source, mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him by a window, with four results: '
-             'acquired in 9 months, 101 of 127 eval tasks passing, proved conjectures, 65 merged pull requests.')
+IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him smiling, with four results: '
+             'acquired in 9 months, 101 of 127 eval tasks passing, 3 sole-author preprints, 65 merged pull requests.')
 
 # Profiles for the Person markup. The footer closing every page, home included, shows the first
 # three as pills with Substack, and the rest as plain links.
@@ -19,15 +19,15 @@ PROFILES = (
     ('GitHub', 'https://github.com/davrens101'),
     ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
-    ('X', 'https://x.com/davisarens'),
 )
 SUBSTACK = 'https://davisrens.substack.com/'
 EMAIL = 'davisrens@gmail.com'
+RESUME = '/assets/davis-rens-resume.pdf'
 SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
          '  <link rel="icon" href="/favicon.ico" sizes="32x32">\n'
          '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                  '  <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
 # Evals first, then the company, applied machine learning, open source, theory and hardware.
@@ -88,11 +88,7 @@ CASE_HEROES = {
 CASE_LINKS = {
     'verified-research-agents': (('SuperMatics on the home page', '/#supermatics'), ('Evals on the home page', '/#evals'),
                                  ('Public research archive', '/research/')),
-    'supermatics': (('Coverage in The Quantum Insider',
-                     'https://thequantuminsider.com/2026/11/04/supermatics-uses-ai-to-turn-superconductor-discoveries-into-usable-wire'),
-                    ('Op-ed in RealClearEnergy',
-                     'https://www.realclearenergy.org/articles/2026/10/21/the_ai_boom_needs_superconducting_wire_not_another_record_1212817.html'),
-                    ('SuperMatics on the home page', '/#supermatics')),
+    'supermatics': (('SuperMatics on the home page', '/#supermatics'), ('Talks and writing', '/#talks')),
     'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
     'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
                    ('Research archive', '/research/')),
@@ -137,15 +133,15 @@ def footer(note=''):
     pills = '\n          '.join(f'<li><a href="{url}">{label}{external}</a></li>'
                                for label, url in PROFILES[:3] + (('Substack', SUBSTACK),))
     more = '\n          '.join(f'<a href="{url}">{label}</a>' for label, url in
-                              PROFILES[3:] + (('Selected work', '/work/'), ('Research archive', '/research/')))
+                              (('Resume (PDF)', RESUME),) + PROFILES[3:] + (('Selected work', '/work/'), ('Research archive', '/research/')))
     note_html = f'\n        <p class="contact-note">{note}</p>' if note else ''
     sizes = '(min-width: 900px) 256px, (min-width: 640px) 192px, 120px'
-    return f'''<footer class="contact" id="contact" data-k="0.01">
+    return f'''<footer class="contact" id="contact">
     <div class="wrap contact-grid">
       <figure class="contact-photo">
         <picture>
-          <source type="image/avif" srcset="/assets/photos/contact-360.avif 360w, /assets/photos/contact-640.avif 640w" sizes="{sizes}">
-          <img src="/assets/photos/contact-640.jpg" srcset="/assets/photos/contact-360.jpg 360w, /assets/photos/contact-640.jpg 640w" sizes="{sizes}" width="640" height="639" alt="Davis Rens, smiling" loading="lazy" decoding="async">
+          <source type="image/avif" srcset="/assets/photos/face-240.avif 240w, /assets/photos/face-480.avif 480w" sizes="{sizes}">
+          <img src="/assets/photos/face-480.jpg" srcset="/assets/photos/face-240.jpg 240w, /assets/photos/face-480.jpg 480w" sizes="{sizes}" width="480" height="480" alt="Davis Rens, smiling" loading="lazy" decoding="async">
         </picture>
       </figure>
       <div class="contact-copy">
@@ -177,16 +173,16 @@ def site_page(path, head, body, *, page_class, footer_note=''):
             ' aria-current="location"' if section and path.startswith(section) else '')
         return f'<a{cls} href="{href}"{current}>{label}</a>'
 
-    nav = '\n      '.join((nav_link('/#theorem', 'Proofs'), nav_link('/work/', 'Work', '/work/'),
+    nav = '\n      '.join((nav_link('/#experience', 'Experience'), nav_link('/work/', 'Work', '/work/'),
                            nav_link('/research/', 'Research', '/research/', ' class="nav-research"'),
-                           nav_link('#contact', 'Contact', cls=' class="nav-pill"')))
+                           nav_link(RESUME, 'Resume', cls=' class="nav-pill"')))
     foot = footer(footer_note)
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#fbfaf7">
   {head}
   {FONT_PRELOADS}
   <link rel="stylesheet" href="/assets/v11/pages.css">
