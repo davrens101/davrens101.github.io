@@ -145,8 +145,11 @@ html.pre .pre-layer{display:flex;animation:preWipe .6s cubic-bezier(.7,0,.2,1) 1
 @media (max-width:1279px){
   .hero{padding-bottom:clamp(11rem,22vh,13rem)}
   .hero-hint,.hero-note{right:var(--pad);max-width:none}
-  .hero-hint{bottom:7rem}
-  .hero-note{bottom:4.3rem}
+  .hero-hint{bottom:6.4rem}
+  .hero-note{bottom:2.6rem}
+  .hud{left:auto;right:1px;top:50%;bottom:auto;transform:translateY(-50%);writing-mode:vertical-rl;gap:.5rem;padding:.65rem .2rem;font-size:.6rem;line-height:1;letter-spacing:.08em;background:#050505}
+  .hud i{width:3px;height:30px}
+  .hud i::after{transform-origin:top;transform:scaleY(var(--p,0))}
 }
 
 /* berkeley: instrument tape */
