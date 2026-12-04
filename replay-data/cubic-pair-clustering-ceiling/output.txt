@@ -1,12 +1,12 @@
 # A fourth-power strong-coupling ceiling for electronic pair clustering on hypercubic lattices in three and more dimensions
-Research record: [A fourth-power strong-coupling ceiling for electronic pair clustering on hypercubic lattices in three and more dimensions](https://supermatics.io/research/cubic-pair-clustering-ceiling).
+Research record: [A fourth-power strong-coupling ceiling for electronic pair clustering on hypercubic lattices in three and more dimensions](https://davrens101.github.io/research/cubic-pair-clustering-ceiling/).
 
 Davis Rens, SuperMatics Inc. ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).
 Version 1.0.0.
 
 Paper DOI: <https://doi.org/10.5281/zenodo.24412193>
 Replay supplement DOI: <https://doi.org/10.5281/zenodo.24412195>
-Source: <https://github.com/SuperMatics-Inc/cubic-pair-clustering-ceiling>
+Source: <https://github.com/davrens101/cubic-pair-clustering-ceiling>
 
 ## What this deposit is
 
