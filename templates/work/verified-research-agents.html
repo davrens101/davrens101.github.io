@@ -1,67 +1,51 @@
+<figure class="case-photo">
+  <picture>
+    <source type="image/avif" srcset="/assets/photos/stage-640.avif 640w, /assets/photos/stage-842.avif 842w" sizes="(min-width: 700px) 640px, 92vw">
+    <img src="/assets/photos/stage-842.jpg" srcset="/assets/photos/stage-640.jpg 640w, /assets/photos/stage-842.jpg 842w" sizes="(min-width: 700px) 640px, 92vw" width="842" height="765" alt="Davis Rens on stage presenting SuperMatics, the audience in silhouette" loading="lazy" decoding="async">
+  </picture>
+  <figcaption class="figure-caption">Presenting SuperMatics at the Plug and Play Silicon Valley Summit, Sunnyvale, November 2026.</figcaption>
+</figure>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">01</span>
-  <h2>The evals</h2>
+  <h2>Why</h2>
   <div class="section-copy">
-    <p>A scientific AI agent is only worth trusting if something outside the agent checks its work. At SuperMatics I built verifiable evals for scientific AI agents. The code-repair set has 127 pinned tasks mined from scientific software, and 101 passing in fresh-image replay. Scoring uses host-side grading with hidden tests.</p>
-    <p>The 101 is a count of tasks passing so far in fresh-image replay. It is not a published benchmark result, and this page does not link the tasks or graders.</p>
-    <p>Separately, I built an electron-phonon environment on Quantum ESPRESSO and EPW, with Pb and MgB<sub>2</sub> reference calculations.</p>
+    <p class="case-lede">A scientific AI agent is only worth trusting if something outside the agent checks its work.</p>
+    <p>At SuperMatics I built verifiable evals for scientific AI agents. The set has 127 pinned tasks mined from real scientific software, so every replay starts from the same code. 101 pass in fresh-container replay.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">02</span>
-  <h2>The platform</h2>
+  <h2>The run</h2>
   <div class="section-copy">
-    <p>SuperMatics designed superconducting hardware in software first. I built the platform around three steps: predict what a material will do, propose a way to make it, and simulate wire, coils and cables before fabrication.</p>
-    <p>Each measurement, with a record of how the sample was made, fed the next search.</p>
+    <figure>
+      <div class="grid127" role="img" aria-label="127 squares, one per pinned task; 101 are filled, one for each task passing">
+        <!-- eval-grid -->
+      </div>
+      <figcaption class="figure-caption">One square per pinned task. The 101 filled squares are the tasks passing in fresh-container replay.</figcaption>
+    </figure>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">03</span>
-  <h2>Machine-learned materials models</h2>
+  <h2>How grading works</h2>
   <div class="section-copy">
-    <p>I built machine-learned property models for transition temperature, critical field, stability and current, and screening pipelines that coupled them to physics simulation and first-principles calculations. Together they ranked which materials to make and test next.</p>
+    <ol class="steps" aria-label="How a task is graded">
+      <li><b>1</b>Mined from real scientific software, pinned</li>
+      <li><b>2</b>The agent repairs the code in its sandbox</li>
+      <li><b>3</b>Hidden tests grade the fix outside the sandbox</li>
+      <li><b>4</b>A fresh container replays every pass</li>
+    </ol>
+    <p>The agent never sees the tests that grade it, and a pass only counts once a fresh container reproduces it.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">04</span>
-  <h2>Recipes and devices</h2>
+  <h2>Electron-phonon RL environment</h2>
   <div class="section-copy">
-    <p>The platform proposed synthesis routes within process constraints and simulated wire, coils and cables before fabrication. Synthesis planning proposed a route for each material, and device simulation tested conductor and magnet designs.</p>
-    <p>These were proposals and simulations. This page does not claim that any route or device was validated.</p>
+    <p>Separately, I built an electron-phonon environment on Quantum ESPRESSO and EPW, with Pb and MgB<sub>2</sub> reference calculations.</p>
   </div>
 </section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">05</span>
-  <h2>An AI research engine</h2>
-  <div class="section-copy">
-    <p>I designed and directed a multi-agent system in which AI agents wrote code, proofs and manuscripts under my review. Separate reviewer models audited the output, and independent executable checks and interval-arithmetic certificates gated what shipped. Where a result had a finite proof core, I formalized that core in Lean 4. Lean covers the finite core only.</p>
-  </div>
-</section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">06</span>
-  <h2>What it produced</h2>
-  <div class="section-copy">
-    <p>Its output includes sole-author arXiv preprints such as <a href="/work/eliashberg-bound/">an independent proof of a sharp bound on pairing onset in the isotropic Eliashberg model</a>. They are preprints, not peer reviewed. They show how the engine was checked, not that a material or device was validated.</p>
-  </div>
-</section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">07</span>
-  <h2>Requirements to process</h2>
-  <div class="section-copy">
-    <p>I led technical architecture and product strategy across theory, characterization, synthesis and device design. We worked back from what a conductor or magnet needed to deliver, including current, field, operating temperature and cost, to materials and process choices.</p>
-  </div>
-</section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">08</span>
-  <h2>Founding to acquisition</h2>
-  <div class="section-copy">
-    <p>I co-founded SuperMatics in February 2026 as Chief Scientific Officer, set its technical direction and led science and research engineering until SuperMatics was acquired in November 2026. I also led technical contract work with a national lab, an AI-chip company and quantum startups.</p>
-  </div>
-</section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">09</span>
-  <h2>Talks and writing</h2>
-  <div class="section-copy">
-    <p>I spoke at the Plug and Play Silicon Valley Summit in November 2026, wrote the RealClearEnergy op-ed “The AI Boom Needs Superconducting Wire, Not Another Record”, and placed second at Berkeley Gateway Quantum Pitch Night.</p>
-  </div>
-</section>
+<div class="scope">
+  <span class="page-kicker">Scope</span>
+  <p>127 pinned tasks, 101 passing in fresh-container replay. Not a published benchmark result; tasks and graders are not public.</p>
+</div>

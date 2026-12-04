@@ -1,67 +1,41 @@
 <!doctype html>
 <!-- Source of assets/portfolio-card.png (1200 x 630). Serve the repo root over HTTP and capture this
-     file at a 1200 x 630 viewport; the README has the steps. The particles are drawn with a fixed
-     seed and are an illustration, not data. -->
+     file at a 1200 x 630 viewport; the README has the steps. The four results match the home page hero. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Social card</title>
 <style>
-@font-face{font-family:"Bricolage";src:url(../assets/v10/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
-@font-face{font-family:"Inter V";src:url(../assets/v10/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:"JetBrains V";src:url(../assets/v10/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#050505}
-.card{position:relative;width:1200px;height:630px;background:#050505;color:#efeae0}
-canvas{position:absolute;inset:0}
-h1{position:absolute;left:64px;top:52px;margin:0;font:800 172px/.86 "Bricolage",sans-serif;letter-spacing:-.05em;text-shadow:0 0 40px rgba(5,5,5,.8)}
-.line{position:absolute;left:68px;top:420px;margin:0;font:600 32px/1.25 "Inter V",sans-serif;letter-spacing:-.01em;text-shadow:0 0 24px rgba(5,5,5,.9)}
-.line::before{content:"";display:block;width:72px;height:6px;border-radius:3px;background:#ff7033;margin-bottom:22px}
-.url{position:absolute;left:68px;bottom:44px;margin:0;font:500 19px/1 "JetBrains V",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(239,234,224,.7)}
-.temp{position:absolute;right:56px;bottom:44px;margin:0;font:500 19px/1 "JetBrains V",monospace;letter-spacing:.08em;text-transform:uppercase;color:#8fe8ff}
+@font-face{font-family:"Bricolage";src:url(../assets/v11/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Inter V";src:url(../assets/v11/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains V";src:url(../assets/v11/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fafaf8}
+.card{position:relative;display:grid;grid-template-columns:1fr 504px;width:1200px;height:630px;background:#fafaf8;color:#0c0c0c}
+.copy{display:flex;flex-direction:column;padding:52px 56px 44px 64px}
+h1{margin:0;font:800 104px/.9 "Bricolage",sans-serif;letter-spacing:-.045em}
+.line{margin:22px 0 0;font:500 27px/1.3 "Inter V",sans-serif;letter-spacing:-.01em;color:#2a2a2e}
+ul{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+li{border-top:2px solid #0c0c0c;padding-top:10px;font:500 18px/1.3 "Inter V",sans-serif;color:#44444a}
+li strong{display:block;font:800 29px/1.05 "Bricolage",sans-serif;letter-spacing:-.03em;color:#0c0c0c;margin-bottom:4px}
+li strong.num{font-family:"JetBrains V",monospace;font-weight:700;letter-spacing:-.04em}
+img{width:504px;height:630px;object-fit:cover;display:block}
+.tag{position:absolute;right:20px;bottom:20px;margin:0;padding:8px 12px;border-radius:999px;background:#fafaf8;font:600 17px/1 "JetBrains V",monospace;letter-spacing:.04em;color:#0c0c0c}
 </style>
 </head>
 <body>
 <div class="card">
-  <canvas id="c" width="1200" height="630"></canvas>
-  <h1>Davis<br>Rens</h1>
-  <p class="line">Physicist and AI engineer.<br>AI for materials science.</p>
-  <p class="url">davrens101.github.io</p>
-  <p class="temp">300 K &rarr; 10 mK</p>
+  <div class="copy">
+    <h1>Davis Rens</h1>
+    <p class="line">Physicist and AI engineer.<br>AI for new materials, and evals that check it.</p>
+    <ul>
+      <li><strong>Acquired in 9 months</strong>Co-founded SuperMatics, an AI startup for superconductors</li>
+      <li><strong class="num">101 / 127</strong>Pinned eval tasks passing for scientific AI agents</li>
+      <li><strong>Proved</strong>Open conjectures in the isotropic Eliashberg model (preprints)</li>
+      <li><strong>65 merged PRs</strong>In 40 open-source projects</li>
+    </ul>
+  </div>
+  <img src="../assets/photos/card-560.jpg" alt="">
+  <p class="tag">davrens101.github.io</p>
 </div>
-<script>
-// Particles go from ember (warm, top left) to ice (cold, bottom right), like the home page descending a dilution refrigerator.
-const c = document.getElementById('c'), g = c.getContext('2d');
-let s = 20261204;
-const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-const mix = (a, b, t) => a + (b - a) * t;
-const EMBER = [255, 112, 51], ICE = [143, 232, 255];
-g.globalCompositeOperation = 'lighter';
-// a bowl of dotted rings on the right: an illustration of the valley in the theorem section
-for (let k = 0; k < 16; k++) {
-  const rx = 40 + k * 24, ry = rx * 0.34, cy = 330 + 120 - k * 12 - 30 * Math.sin(k / 3);
-  const n = 26 + k * 9, t = k / 15;
-  const col = [0, 1, 2].map((q) => Math.round(mix(ICE[q], EMBER[q], t)));
-  for (let j = 0; j < n; j++) {
-    const th = (j / n) * 6.2832 + k * 0.7;
-    const x = 900 + Math.cos(th) * rx, y = cy + Math.sin(th) * ry;
-    g.fillStyle = `rgba(${col},${mix(0.35, 0.95, rnd())})`;
-    g.beginPath(); g.arc(x, y, mix(1.2, 2.6, rnd()), 0, 6.2832); g.fill();
-  }
-}
-for (let i = 0; i < 1800; i++) {
-  const x = rnd() * 1200, y = rnd() * 630;
-  const t = Math.min(1, Math.max(0, (x / 1200) * 0.7 + (y / 630) * 0.3 + (rnd() - 0.5) * 0.18));
-  const big = rnd() < 0.07;
-  const r = big ? mix(10, 34, rnd()) : mix(0.8, 3.2, rnd() * rnd());
-  const a = big ? mix(0.06, 0.18, rnd()) : mix(0.25, 0.9, rnd());
-  const col = [0, 1, 2].map((k) => Math.round(mix(EMBER[k], ICE[k], t)));
-  if (big) {
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
-    g.fillStyle = gr;
-  } else g.fillStyle = `rgba(${col},${a})`;
-  g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
-}
-</script>
 </body>
 </html>

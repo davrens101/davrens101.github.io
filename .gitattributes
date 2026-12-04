@@ -1,4 +1,6 @@
 *.pdf -text
 *.png -text
 *.webp -text
+*.avif -text
+*.jpg -text
 replay-data/** -text

@@ -1,7 +1,15 @@
-# Site v4 photo provenance
+# Photo provenance
 
-This manifest lists the new photos only. Public posting identifies the source; it does not grant an open license.
+Every photo here is a crop of an original from Davis Rens's own files, made by `python3 scripts/photos.py <originals dir>`. The originals are not in the repository. No open license is claimed for any photo.
 
-| File | Source | What the photo shows | Caption | Rights basis |
+| Files | Original | What the photo shows | Used on | Rights basis |
 | --- | --- | --- | --- | --- |
-| `summit-exhibit.jpg` | [Davis Rens's public LinkedIn repost](https://www.linkedin.com/feed/update/urn:li:activity:7528237733060902912/), [original SuperMatics carousel](https://www.linkedin.com/feed/update/urn:li:ugcPost:7528236739287617536/), photo 3 | A SuperMatics exhibit table with a laptop and sign at the Plug and Play event. Cropped to remove edge signage. | SuperMatics exhibit table at the Silicon Valley Summit | SuperMatics published the event photo and Davis publicly reposted it. No open license is claimed. |
+| `hero-640/1140` | Plug and Play Silicon Valley Summit, November 2026 | Davis on stage with a microphone (4:3 crop) | Home hero, wide screens | Event photo from Davis's files; photographer not recorded. |
+| `banner-640/960` | Same original as `hero` | The same photo as a 16:10 crop | Home hero, phones and tablets | Event photo from Davis's files; photographer not recorded. |
+| `stage-640/842` | Plug and Play Silicon Valley Summit, November 2026 | Davis presenting on stage; audience in silhouette | Evals case study | Event photo from Davis's files; photographer not recorded. |
+| `talk-640/960` | Plug and Play Silicon Valley Summit, November 2026 | Davis speaking (16:9 crop) | Home talks section | Event photo from Davis's files; photographer not recorded. |
+| `pitch-480/752` | Berkeley Gateway Accelerator Quantum Pitch Night | Davis pitching; audience from behind | Home Berkeley section | Event photo from Davis's files; photographer not recorded. |
+| `contact-360/640` | Casual photo from Davis's files | Davis smiling, head and shoulders (square crop) | Contact footer on every page | Photo of Davis from his own files; photographer not recorded. |
+| `card-560` | Casual photo from Davis's files | Davis by a window (4:5 crop) | Social card (`assets/portfolio-card.png`) | Photo of Davis from his own files; photographer not recorded. |
+
+Each crop is saved as AVIF and JPEG at the listed widths.
