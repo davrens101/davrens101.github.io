@@ -17,16 +17,17 @@ The home page is maintained in `templates/home.html`. `scripts/portfolio.py` def
 Social preview and icons are generated assets, committed so the build stays dependency free:
 
 - `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, the four headline results from the home page and a photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
+- `assets/davis-rens-resume.pdf` is the public resume linked from the header, the hero and the footer. Its source is `scripts/resume.html`. To regenerate, serve the repository root over HTTP and print that page from headless Chrome to a US Letter PDF with backgrounds and no header or footer.
 - `assets/v11/icons/` holds `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (a unit cell of rock salt). `python3 scripts/icons.py` regenerates them; it needs Pillow and is not part of the build.
 - `assets/photos/` holds the photos of Davis, cropped and resized from his own originals by `python3 scripts/photos.py <originals dir>` (AVIF and JPEG at two or three widths each; needs Pillow, not part of the build). `assets/photos/MANIFEST.md` lists the source of each crop.
 
 ### Home page (`assets/v11/`)
 
-The home page reads top to bottom as a list of results, each with a photo or a figure and a link to the evidence: a hero with a photo, one sentence and four headline results, then the company, the evals, the proofs, open source, Rigetti, Berkeley, talks, and contact. It is light paper and black ink. Temperature is a light motif only: a small thermometer in the header reads from 300 K at the top to 10 mK at the bottom, following each section's `data-k`. Everything is plain HTML and CSS, so the content is complete without JavaScript, and nothing is hidden waiting for a scroll animation.
+The home page is a resume in reading order: a hero with a photo, one sentence, the status line and links (resume PDF, email, GitHub, Google Scholar); four headline results; an experience timeline (SuperMatics, the preprints, Rigetti, Berkeley Lab, UC Berkeley), each entry with dates, a few plain bullets and a link to the evidence; four selected-work cards with small figures; talks and writing with event photos; skills; and the contact footer. It is light paper and black ink, set in EB Garamond for headings and Inter for text.
 
-- `assets/v11/home.css` styles the page. `assets/v11/js/home.js` adds three small things: the header thermometer, the 127-square eval grid that fills in once and can be replayed, and the ceiling calculator, which evaluates the proved bound T<sub>c</sub> < 0.1827 √(λ⟨ω²⟩) for a single phonon frequency Ω, where it equals 0.1827 Ω √λ. The build writes the eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
-- `assets/v11/fonts/` holds latin variable-weight woff2 files for Bricolage Grotesque, Inter and JetBrains Mono (SIL OFL; see `OFL.txt`).
-- With `prefers-reduced-motion` the page is static: the eval grid shows its final state, the calculator bar does not animate, and smooth scrolling is off. No text sits over moving imagery.
+- `assets/v11/home.css` styles the page. There is no home-page JavaScript. The build writes the 127 eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
+- `assets/v11/fonts/` holds latin variable-weight woff2 files for EB Garamond (upright and italic) and Inter (SIL OFL; see `OFL.txt`). The italic is used only by the resume source. Every page uses just these two families.
+- Small photos and cards fade in as they scroll into view, using CSS scroll-driven animations only where the browser supports them and only without `prefers-reduced-motion`. Otherwise everything is static and visible. No text sits over moving imagery.
 - The theorem claims are limited to what the three arXiv abstracts state; the papers are sole-author preprints and are not peer reviewed.
 
 ### Case studies and research pages (`assets/v11/`)
