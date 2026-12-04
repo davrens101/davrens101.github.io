@@ -3,70 +3,89 @@ from html import escape
 import json
 
 HOME_TITLE = 'Davis Rens | Physicist building AI for materials science'
-HOME_DESCRIPTION = ('Physicist building AI for materials science. Proved sharp bounds on the Eliashberg critical '
-                    'temperature (arXiv preprints, finite core in Lean 4), co-founded SuperMatics, which was acquired '
-                    'in November 2026, and worked on cryogenic systems at Rigetti Computing.')
+HOME_DESCRIPTION = ('Physicist and AI engineer. AI for materials science. Sole-author arXiv preprints on pairing onset '
+                    'in the isotropic Eliashberg model; Lean covers the finite core only.')
 WORK_TITLE = 'Selected work | Davis Rens'
-WORK_DESCRIPTION = ('Five case studies in physical AI, mathematical physics, open source, '
-                    'quantum hardware, and materials ML.')
+WORK_DESCRIPTION = ('Five case studies: scientific AI evals, applied machine learning, open source, '
+                    'mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = 'Davis Rens, physicist. An illustration of a crystal lattice of blue and coral atoms with electrons moving through it.'
+IMAGE_ALT = ('Davis Rens. Physicist and AI engineer. AI for materials science. '
+             'A crystal lattice of blue and coral atoms.')
 
-# Newest work first, by acquisition, publication, merge, or role end date.
+# One list for the Person markup and the footer of every generated page. The
+# home template keeps its own copy of these links, so change both together.
+PROFILES = (
+    ('LinkedIn', 'https://www.linkedin.com/in/davisrens/'),
+    ('GitHub', 'https://github.com/davrens101'),
+    ('Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
+    ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
+    ('X', 'https://x.com/davisarens'),
+)
+EMAIL = 'davisrens@gmail.com'
+SOURCE = 'https://github.com/davrens101/davrens101.github.io'
+ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+         '  <link rel="icon" href="/favicon.ico" sizes="32x32">\n'
+         '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+FONT_PRELOADS = ('<link rel="preload" href="/assets/v9/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '  <link rel="preload" href="/assets/v9/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
+
+# Evals first, then applied machine learning, then open source, theory and hardware.
 CASES = (
-    ('verified-research-agents', 'Physical AI', 'SuperMatics: Designing hardware in software',
-     'I co-founded SuperMatics and built its physical AI platform, which designed manufacturable superconducting '
-     'wire, magnets and power systems in software first, from property prediction through synthesis planning '
-     'and device simulation. I led science and research engineering from founding until Hyunsung T&C acquired the company in November 2026.',
+    ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
+     'At SuperMatics I built evals for scientific AI agents: 127 pinned code-repair tasks mined from scientific '
+     'software, 101 passing in fresh-image replay. Host-side grading with hidden tests.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
-    ('eliashberg-bound', 'Mathematical physics', 'A sharp ceiling on critical temperature',
-     'I independently proved the sharp critical-temperature ceiling conjectured by Kiessling, Altshuler and '
-     'Yuzbashyan, plus their Conjecture 3, and machine-checked the finite core in Lean 4.',
-     (('Role', 'Sole author'), ('Dates', 'November 2026'),
-      ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
+    ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
+     'I moved spreadsheet-heavy device analysis into Rust and Python pipelines, then used PyTorch to flag measurements for review.',
+     (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
+      ('Stack', 'Rust, Python, PyTorch, COMSOL'))),
     ('orb-models', 'Open source', 'A numerical stability fix in orb-models',
      'I contributed a fix to Orbital Materials’ open-source force-field library, keeping training gradients finite for molecular cells without volume.',
      (('Role', 'Open-source contributor'), ('Dates', 'November 9, 2026'),
       ('Stack', 'Python, PyTorch, Force fields'))),
+    ('eliashberg-bound', 'Mathematical physics', 'A sharp bound on pairing onset in the isotropic Eliashberg model',
+     'In the isotropic phonon Eliashberg model with no Coulomb repulsion, I independently proved the sharp bound on '
+     'linear onset temperature that Kiessling, Altshuler and Yuzbashyan conjectured, plus their Conjecture 3. '
+     'Lean covers the finite core only.',
+     (('Role', 'Sole author, arXiv preprint'), ('Dates', 'November 2026'),
+      ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
     ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
      'Two years at Rigetti Computing, from intern to Senior Quantum Engineer, across cryogenic hardware, '
      'thermal modeling, lab operations and the software that ran them, from room temperature down to 10 mK.',
      (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
                'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
       ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
-    ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
-     'I moved spreadsheet-heavy device analysis into Rust and Python pipelines, then used PyTorch to flag measurements for review.',
-     (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
-      ('Stack', 'Rust, Python, PyTorch, COMSOL'))),
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': 'Built a physical AI platform for superconducting hardware and led its science from founding until the company was acquired.',
-    'eliashberg-bound': 'Proved a conjectured temperature ceiling and a further conjecture, with the finite core in Lean 4.',
-    'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
-    'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
+    'verified-research-agents': '127 pinned code-repair tasks mined from scientific software; 101 passing in fresh-image replay. Host-side grading with hidden tests.',
     'berkeley-lab-ml': 'Replaced spreadsheet analysis with pipelines that flagged unusual device measurements.',
+    'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
+    'eliashberg-bound': 'Proved a conjectured bound on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
+    'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
 }
 
 CASE_HEROES = {
-    'verified-research-agents': ('lattice', 'Acquired', 'Co-founded February 2026; acquired by Hyunsung T&C, November 2026'),
-    'eliashberg-bound': ('ceiling', 'Lean 4', 'Formalization of the finite proof core'),
-    'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
-    'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),
+    'verified-research-agents': ('lattice', '101/127', 'Pinned code-repair tasks passing in fresh-image replay'),
     'berkeley-lab-ml': ('grid', '3', 'Measurement methods: Raman, FTIR and electron microscopy'),
+    'orb-models': ('clusters', '65', 'Merged pull requests across 40 upstream repositories'),
+    'eliashberg-bound': ('ceiling', 'Lean 4', 'Covers the finite core only. Preprint, sole author'),
+    'rigetti-cryogenics': ('strata', '10 mK', 'Cold end of the cryogenic system'),
 }
 
 # Evidence and related reading before the next-case link. Rigetti has no public
-# artifact, so the role on the home timeline is the closest evidence.
+# artifact, so the role on the home timeline is the closest evidence. The evals
+# case links no SuperMatics code.
 CASE_LINKS = {
-    'rigetti-cryogenics': (('Rigetti career entry', '/#rigetti'), ('Research archive', '/research/')),
-    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Public research archive', '/research/')),
-    'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
-                         ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
+    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Evals in the home page loop', '/#loop'),
+                                 ('Public research archive', '/research/')),
     'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
     'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
                    ('Research archive', '/research/')),
+    'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
+                         ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
+    'rigetti-cryogenics': (('Rigetti career entry', '/#rigetti'), ('Research archive', '/research/')),
 }
 
 
@@ -74,7 +93,8 @@ def metadata(origin, path, title, description, *, person=False):
     canonical = origin + path
     tags = [f'<title>{escape(title)}</title>',
             f'<meta name="description" content="{escape(description)}">',
-            f'<link rel="canonical" href="{escape(canonical)}">']
+            f'<link rel="canonical" href="{escape(canonical)}">',
+            ICONS]
     og = {'type': 'website' if path in ('/', '/work/') else 'article',
           'site_name': 'Davis Rens', 'url': canonical, 'title': title, 'description': description,
           'image': origin + IMAGE, 'image:type': 'image/png', 'image:width': '1200',
@@ -86,13 +106,9 @@ def metadata(origin, path, title, description, *, person=False):
     if person:
         structured = {
             '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['AI/ML engineer', 'Physicist'],
+            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'AI engineer'],
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
-            'sameAs': [
-                'https://www.linkedin.com/in/davisrens/', 'https://github.com/davrens101',
-                'https://scholar.google.com/citations?user=p93Lbs0AAAAJ',
-                'https://orcid.org/0000-0001-5839-5197', 'https://x.com/davisarens',
-            ],
+            'sameAs': [url for _, url in PROFILES],
         }
         tags.append(f'<script type="application/ld+json">{json.dumps(structured)}</script>')
     return '\n  '.join(tags)
@@ -102,62 +118,80 @@ def case_path(slug):
     return f'/work/{slug}/'
 
 
-def site_page(path, head, body, *, page_class, field=False, footer_note=''):
+def site_page(path, head, body, *, page_class, footer_note=''):
     def nav_link(href, label, section=None):
         current = ' aria-current="page"' if href == path else (
             ' aria-current="location"' if section and path.startswith(section) else '')
         return f'<a href="{href}"{current}>{label}</a>'
 
-    nav = '\n        '.join((nav_link('/#theorem', 'Theorem'), nav_link('/work/', 'Work', '/work/'),
-                             nav_link('/research/', 'Research', '/research/'), nav_link('/#contact', 'Contact')))
-    work_css = '  <link rel="stylesheet" href="/assets/work.css">\n' if page_class == 'work-page' else ''
-    field_js = '  <script src="/assets/v8/field.js" defer></script>\n' if field else ''
+    nav = '\n      '.join((nav_link('/#theorem', 'Theorem'), nav_link('/work/', 'Work', '/work/'),
+                           nav_link('/research/', 'Research', '/research/'), nav_link('#contact', 'Contact')))
+    field_js = '  <script src="/assets/v9/js/field.js" defer></script>\n' if 'data-field=' in body else ''
+    pills = '\n        '.join(
+        [f'<li><a href="{url}">{label} <span aria-hidden="true">↗</span></a></li>' for label, url in PROFILES]
+        + ['<li><a href="/work/">Selected work</a></li>', '<li><a href="/research/">Research archive</a></li>'])
+    note = f'\n      <p class="foot-note">{footer_note}</p>' if footer_note else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0d0d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230d0d0d'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='white'%3EDR%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0f2a">
   {head}
-  <link rel="stylesheet" href="/assets/site.css">
-{work_css}  <link rel="stylesheet" href="/assets/v8/pages.css">
+  {FONT_PRELOADS}
+  <link rel="stylesheet" href="/assets/v9/pages.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){{window.__pages||document.documentElement.classList.remove('js')}},5000)</script>
+  <script src="/assets/v9/js/pages.js" defer></script>
 {field_js}</head>
-<body class="editorial-page {page_class}" id="top">
+<body class="page {page_class}" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="page-nav">
-    <div class="page-wrap">
-      <a class="page-brand" href="/">Davis Rens</a>
-      <nav aria-label="Main">
-        {nav}
-      </nav>
-    </div>
+  <header class="nav">
+    <a class="nav-brand" href="/" aria-label="Davis Rens, home">Davis Rens</a>
+    <nav aria-label="Main">
+      {nav}
+    </nav>
   </header>
   <main id="main" tabindex="-1">
 {body}
   </main>
-  <footer class="page-footer">
-    <div class="page-wrap">
-      <div class="page-footer-links"><a href="/">Davis Rens</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
-      {footer_note}
+  <footer class="foot" id="contact">
+    <div class="page-wrap foot-cta">
+      <p class="page-kicker">Contact</p>
+      <h2 class="foot-title">Let&rsquo;s talk</h2>
+      <p class="foot-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <ul class="pills">
+        {pills}
+      </ul>{note}
+    </div>
+    <div class="foot-bar">
+      <div class="page-wrap foot-row">
+        <span>Davis Rens &middot; Berkeley, CA</span>
+        <span>No trackers. 3D and fonts are self-hosted. <a href="{SOURCE}">Source</a></span>
+        <a href="#top">Top <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 </body>
 </html>'''
 
 
-def work_page(origin, path, title, description, body, *, field=False):
-    return site_page(path, metadata(origin, path, title, description), body, page_class='work-page', field=field)
+def work_page(origin, path, title, description, body):
+    return site_page(path, metadata(origin, path, title, description), body, page_class='work-page')
+
+
+def field_div(formation):
+    return f'<div class="page-field" data-field="{formation}" data-field-alpha=".3" aria-hidden="true"></div>'
 
 
 def page_hero(eyebrow, title, deck, metric, caption, *, formation=None, index=False):
-    field = (f'<div class="page-field" data-v8-field="{formation}" data-v8-alpha=".28" aria-hidden="true"></div>'
-             if formation else '')
+    heading = escape(title)
+    if index and heading.endswith('.'):
+        heading = heading[:-1] + '<span class="dot">.</span>'
     return f'''    <header class="page-hero{' page-hero-index' if index else ''}">
-      {field}
+      {field_div(formation) if formation else ''}
       <div class="page-wrap page-hero-inner">
         <p class="page-kicker">{eyebrow}</p>
-        <h1>{escape(title)}</h1>
+        <h1>{heading}</h1>
         <div class="page-hero-bottom">
           <p class="page-deck">{escape(deck)}</p>
           <p class="page-stat"><strong>{escape(metric)}</strong><span>{escape(caption)}</span></p>
@@ -184,7 +218,8 @@ def _work_row(number, case):
 def work_index(origin):
     rows = '\n'.join(_work_row(number, case) for number, case in enumerate(CASES, 1))
     hero = page_hero('Portfolio / Index', 'Selected work.',
-                     'What I built, how I checked it, and what changed.', f'{len(CASES):02d}', 'Case studies', index=True)
+                     'What I built, how I checked it, and what changed.', f'{len(CASES):02d}', 'Case studies',
+                     formation='lattice', index=True)
     body = f'''{hero}
     <div class="page-wrap work-content">
       <ol class="index-list" aria-label="Case studies">
@@ -237,4 +272,4 @@ def case_page(origin, number, case, sections):
         </nav>
       </div>
     </article>'''
-    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body, field=True)
+    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body)

@@ -8,7 +8,7 @@
     "original_pdf": "https://zenodo.org/api/records/24326099/files/Rens_Eliashberg_uniqueness.pdf/content",
     "sha256": "09739bd522c9ee55d8b97d045017b71ee2d445572dcd8ac67ad442a1027f9565",
     "md5": "4a6a90c5a13ee84c0bf3a5bd7a243c10",
-    "repo": "https://github.com/SuperMatics-Inc/eliashberg-uniqueness",
+    "repo": "https://github.com/davrens101/eliashberg-uniqueness",
     "commit": "ebcb67f6131d48f324e3620c2fafc2dcfb314bd5",
     "type": "preprint",
     "supplements": [
@@ -24,7 +24,7 @@
     "original_pdf": "https://zenodo.org/api/records/24326103/files/SM-TR-2026-01.pdf/content",
     "sha256": "ebe00b6532b202e6f0067c09937e4846f6a6e05d90ede3910db46e1a141e4b6c",
     "md5": "652b9fd6f3d31bbac2eb1ef2262b2eb9",
-    "repo": "https://github.com/SuperMatics-Inc/gl-vortex-morse-indices",
+    "repo": "https://github.com/davrens101/gl-vortex-morse-indices",
     "commit": "e42564987978419126cebd522ceed55cc21ab942",
     "type": "report",
     "supplements": [
@@ -40,7 +40,7 @@
     "original_pdf": "https://zenodo.org/api/records/24326107/files/SM-TR-2026-02.pdf/content",
     "sha256": "833645a76e72932c09bff8206fade49cb5bae804d2ff90509c66ee7019bb719d",
     "md5": "7134f09ef5ba6fbf6b3fc8a3bb2b6896",
-    "repo": "https://github.com/SuperMatics-Inc/lll-lattice-stability",
+    "repo": "https://github.com/davrens101/lll-lattice-stability",
     "commit": "5ec18eec18fde0285f9dddb2e8951cd2d101674a",
     "type": "report",
     "supplements": [
@@ -56,7 +56,7 @@
     "original_pdf": "https://zenodo.org/api/records/24326111/files/SM-TR-2026-03.pdf/content",
     "sha256": "20ac14d2ab021dd059240851f774f1350e3316c57b92c8a9b3176023ebad2f68",
     "md5": "75fbc915031bba4c419df1dd2049943e",
-    "repo": "https://github.com/SuperMatics-Inc/mustar-finite-window",
+    "repo": "https://github.com/davrens101/mustar-finite-window",
     "commit": "e9f144b4877c2215d3df3cb532ac62f498752370",
     "type": "report",
     "supplements": [
@@ -72,7 +72,7 @@
     "original_pdf": "https://zenodo.org/api/records/24364879/files/finiteband-ceiling.pdf/content",
     "sha256": "00c82582b3b0f7cded2002cb06b97888ba71ae1bc9e539bcd8918a2bf8419c11",
     "md5": "fbb38d5f88d5478044e607a5d7757ea1",
-    "repo": "https://github.com/SuperMatics-Inc/eliashberg-finiteband-ceiling",
+    "repo": "https://github.com/davrens101/eliashberg-finiteband-ceiling",
     "commit": "393b0fbe7fce2ac5714b8daa9be6cf0bf1382eaf",
     "type": "preprint",
     "supplements": [
@@ -88,7 +88,7 @@
     "original_pdf": "https://zenodo.org/api/records/24364883/files/koma-onsite-odlro.pdf/content",
     "sha256": "de42666ee36f4e87fe5aa0ca6005bfcd6905eceed597c962419936a9d2eb77ad",
     "md5": "de705f727a410b2216df237f529016bd",
-    "repo": "https://github.com/SuperMatics-Inc/eta-pair-onsite-odlro",
+    "repo": "https://github.com/davrens101/eta-pair-onsite-odlro",
     "commit": "355013453c6917a380c3b28b8939729477f5ae84",
     "type": "preprint",
     "supplements": [
@@ -104,7 +104,7 @@
     "original_pdf": "https://zenodo.org/api/records/24366469/files/yukawa-syk-continuum-ceiling.pdf/content",
     "sha256": "01d6836402f9986b485683d46a7be3a1a5328797815f13a72a5159954c8a4164",
     "md5": "e83088a155f14dea31a142307c0dca72",
-    "repo": "https://github.com/SuperMatics-Inc/yukawa-syk-continuum-ceiling",
+    "repo": "https://github.com/davrens101/yukawa-syk-continuum-ceiling",
     "commit": "d21371ed47521bfa5c8e3ba4f174cc2d05e0c626",
     "type": "preprint",
     "supplements": [
@@ -120,7 +120,7 @@
     "original_pdf": "https://zenodo.org/api/records/24366508/files/slow-phonon-pair-suppression.pdf/content",
     "sha256": "109347620761ca35037c0a995eee24e4125db699f78e893627f18ed1a0841199",
     "md5": "7f4427a9937c8d32a75e735af2b05a44",
-    "repo": "https://github.com/SuperMatics-Inc/slow-phonon-pair-suppression",
+    "repo": "https://github.com/davrens101/slow-phonon-pair-suppression",
     "commit": "07e4f4776e6b3993bade682d3ca4b03c17f471f5",
     "type": "preprint",
     "supplements": [
@@ -136,7 +136,7 @@
     "original_pdf": "https://zenodo.org/api/records/24369897/files/quasi1d-phonon-pair-decay.pdf/content",
     "sha256": "75624e477424a1576cd346241620559e8317873281d52198b7395786e5af7a53",
     "md5": "2987226dcea69870759bad9f25e2686d",
-    "repo": "https://github.com/SuperMatics-Inc/quasi1d-phonon-pair-decay",
+    "repo": "https://github.com/davrens101/quasi1d-phonon-pair-decay",
     "commit": "cce4f2aac64d6092ddbcb27ad08670aecedac757",
     "type": "preprint",
     "supplements": [
@@ -152,7 +152,7 @@
     "original_pdf": "https://zenodo.org/api/records/24371778/files/yukawa-syk-dot-pairing-ceiling.pdf/content",
     "sha256": "f90fa07354db61d533d8120b6baf08f7461fecbb14a03bc51e9df224e9e9e76d",
     "md5": "3a2ca5ecb010b4f4e38c02008968881c",
-    "repo": "https://github.com/SuperMatics-Inc/yukawa-syk-dot-pairing-ceiling",
+    "repo": "https://github.com/davrens101/yukawa-syk-dot-pairing-ceiling",
     "commit": "6d7615e7b7a8f0573cc33f8b74e05ca0b9bcd3af",
     "type": "preprint",
     "supplements": [
@@ -168,7 +168,7 @@
     "original_pdf": "https://zenodo.org/api/records/24372238/files/two-thirds-pair-bound.pdf/content",
     "sha256": "0f13b9298d223212211b9390b5e38700719dd14b87d9dc8e80ef8512bd94e806",
     "md5": "8c3c00b90244d0a3301dc5c92b31858c",
-    "repo": "https://github.com/SuperMatics-Inc/two-thirds-pair-bound",
+    "repo": "https://github.com/davrens101/two-thirds-pair-bound",
     "commit": "dd615374b0862131d535d6dce5368976c591eb30",
     "type": "preprint",
     "supplements": [
@@ -185,7 +185,7 @@
     "original_pdf": "https://zenodo.org/api/records/24372930/files/universal-glue-pairing-ceiling.pdf/content",
     "sha256": "55f0cb46702985bdc2412bde261a37792f8ac70b083b6eee7a0ffea066caca54",
     "md5": "70f80ccdc355279fdfb617ac1cea2f65",
-    "repo": "https://github.com/SuperMatics-Inc/universal-glue-pairing-ceiling",
+    "repo": "https://github.com/davrens101/universal-glue-pairing-ceiling",
     "commit": "3984d0306e5093db41c56e6318433ddbb24bd433",
     "type": "preprint",
     "supplements": [
@@ -201,7 +201,7 @@
     "original_pdf": "https://zenodo.org/api/records/24374032/files/multipoint-eliashberg-ceiling.pdf/content",
     "sha256": "eaf4c90985c07ad2dda8325cded19b516edea5d9ed2e6799e7e66b3ebcbace27",
     "md5": "f355a2f527f750cd79f8194bd6db7741",
-    "repo": "https://github.com/SuperMatics-Inc/multipoint-eliashberg-ceiling",
+    "repo": "https://github.com/davrens101/multipoint-eliashberg-ceiling",
     "commit": "1d4ed1521f0b90bb298131c2275c2e25e6ee695a",
     "type": "preprint",
     "supplements": [
@@ -217,7 +217,7 @@
     "original_pdf": "https://zenodo.org/api/records/24374043/files/imaginary-time-pairing-barriers.pdf/content",
     "sha256": "6ef81c6b6fb726cb7e0fe64414f3e99966fb45471859a5f551f2691b187a3977",
     "md5": "13c6f5d8e3232e354ba455ba0d71c7a3",
-    "repo": "https://github.com/SuperMatics-Inc/imaginary-time-pairing-barriers",
+    "repo": "https://github.com/davrens101/imaginary-time-pairing-barriers",
     "commit": "34f377e13ed397828580d17d14fd249706faae84",
     "type": "preprint",
     "supplements": [
@@ -234,7 +234,7 @@
     "original_pdf": "https://zenodo.org/api/records/24380128/files/holstein-strong-coupling-pair-bound.pdf/content",
     "sha256": "71269dfb79b3e82ecb754334af87c6b73c2b1ac72055187b8450c0d5162a0866",
     "md5": "62baec32c7ff19198ffdb3b5492771f5",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-strong-coupling-pair-bound",
+    "repo": "https://github.com/davrens101/holstein-strong-coupling-pair-bound",
     "commit": "7f53250bc425865a695d8ee29383b2c7b3831e80",
     "type": "preprint",
     "supplements": [
@@ -254,7 +254,7 @@
     "original_pdf": "https://zenodo.org/api/records/24380829/files/multichannel-finite-energy-eliashberg-ceiling.pdf/content",
     "sha256": "cf46af526cf31bd6e4ef5559e333c66d5268d4810c915ce403c645f656eda60b",
     "md5": "a844709aff4fb538d54ba54a531450fd",
-    "repo": "https://github.com/SuperMatics-Inc/multichannel-finite-energy-eliashberg-ceiling",
+    "repo": "https://github.com/davrens101/multichannel-finite-energy-eliashberg-ceiling",
     "commit": "a7249cf19ab5b830d3cf7d71caff9f6091555c65",
     "type": "preprint",
     "supplements": [
@@ -270,7 +270,7 @@
     "original_pdf": "https://zenodo.org/api/records/24382235/files/hubbard-holstein-pair-correlations.pdf/content",
     "sha256": "3dee398defe4c9895ee7cfd0f42c7c840c9d10c45283333099f88b396201c68e",
     "md5": "f52c51362ac2922224aadfb0204150eb",
-    "repo": "https://github.com/SuperMatics-Inc/hubbard-holstein-pair-correlations",
+    "repo": "https://github.com/davrens101/hubbard-holstein-pair-correlations",
     "commit": "9e98a94297e5857dce93cfb0cf8464dc74939cdb",
     "type": "preprint",
     "supplements": [
@@ -289,7 +289,7 @@
     "original_pdf": "https://zenodo.org/api/records/24384373/files/determinant-zeros-method-specific-pairing-barriers.pdf/content",
     "sha256": "42a7762b798b5bd7b8894dd5bd10040d660f2355a896d77320176876a8db4d33",
     "md5": "f51a665b1cf055eca6766da667aed55e",
-    "repo": "https://github.com/SuperMatics-Inc/adiabatic-pairing-barriers",
+    "repo": "https://github.com/davrens101/adiabatic-pairing-barriers",
     "commit": "049cae8f10d9c23b4840da0e660d43de14c941f9",
     "type": "preprint",
     "supplements": [
@@ -306,7 +306,7 @@
     "original_pdf": "https://zenodo.org/api/records/24384461/files/multi-mode-holstein-hubbard-pair-bound.pdf/content",
     "sha256": "f3da6f21dce675186173803ccf4748c407a8c8a726137df0e5985f7edf277569",
     "md5": "633e0437736367a188c561286f9bb3bf",
-    "repo": "https://github.com/SuperMatics-Inc/multimode-holstein-hubbard-pair-bound",
+    "repo": "https://github.com/davrens101/multimode-holstein-hubbard-pair-bound",
     "commit": "4f56bd938e6fdcbeee2ea4723c192766f0b4873b",
     "type": "preprint",
     "supplements": [
@@ -322,7 +322,7 @@
     "original_pdf": "https://zenodo.org/api/records/24385569/files/main.pdf/content",
     "sha256": "49cdff32476ff7116f6697e8d4cd6dc771c5f33ff2af7da34988d4a4e8191c56",
     "md5": "e3cb0ffff1b64c074d8b0544f32bfb76",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-defect-insertion-limits",
+    "repo": "https://github.com/davrens101/holstein-defect-insertion-limits",
     "commit": "2f1c63b37be6334dedbfaa78cc8d0077729fa5bc",
     "type": "preprint",
     "supplements": [
@@ -338,7 +338,7 @@
     "original_pdf": "https://zenodo.org/api/records/24406987/files/attractive-hubbard-ssh-pair-bound-paper.pdf/content",
     "sha256": "400e81b9f97b493ff79bdd40d47e9b9ff7ac0e1d52735aab618514f8f7215269",
     "md5": "d02ce1ba0f9e047f63791ec5c555af5c",
-    "repo": "https://github.com/SuperMatics-Inc/attractive-hubbard-ssh-pair-bound",
+    "repo": "https://github.com/davrens101/attractive-hubbard-ssh-pair-bound",
     "commit": "794821fa2393d675b47b2cabb4138e8432dad35c",
     "type": "preprint",
     "supplements": [
@@ -354,7 +354,7 @@
     "original_pdf": "https://zenodo.org/api/records/24406996/files/main.pdf/content",
     "sha256": "6a0e2daf72708a2afc76a667f67ccb9b2a7979c07f60c853ea4a37685cabfd63",
     "md5": "2227988a4dd201c52f9ff315443adc11",
-    "repo": "https://github.com/SuperMatics-Inc/phonon-pairing-ceiling-map",
+    "repo": "https://github.com/davrens101/phonon-pairing-ceiling-map",
     "commit": "51dc74862a4bbe80d3ab6cab0a22389b2b03a2e0",
     "type": "preprint",
     "supplements": []
@@ -368,7 +368,7 @@
     "original_pdf": "https://zenodo.org/api/records/24410276/files/centered-multichannel-eliashberg-ceiling-paper.pdf/content",
     "sha256": "c14f9940d598e97c0e85ea00ba8919338d8cce2334fed00c1855fc665f2f939e",
     "md5": "a7cc1cc121ca79890ba3ed5a2db3367a",
-    "repo": "https://github.com/SuperMatics-Inc/centered-multichannel-eliashberg-ceiling",
+    "repo": "https://github.com/davrens101/centered-multichannel-eliashberg-ceiling",
     "commit": "581b94c8e70e838d7223a898d98a1ff763fb02d4",
     "type": "preprint",
     "supplements": [
@@ -384,7 +384,7 @@
     "original_pdf": "https://zenodo.org/api/records/24410350/files/linear-pairing-ceiling-obstructions-paper.pdf/content",
     "sha256": "9450e22ef9d0c36c376d6000dfedd77be1d7918278c1d10c314d30c6896ab3a7",
     "md5": "483f9e1ae5207ba91cdd8a481bbddefe",
-    "repo": "https://github.com/SuperMatics-Inc/linear-pairing-ceiling-obstructions",
+    "repo": "https://github.com/davrens101/linear-pairing-ceiling-obstructions",
     "commit": "f0e7205a17636526f075bd0b50d66aad1ab3e080",
     "type": "preprint",
     "supplements": [
@@ -400,7 +400,7 @@
     "original_pdf": "https://zenodo.org/api/records/24411775/files/migdal-eliashberg-pairing-onset-ceilings-paper.pdf/content",
     "sha256": "d96703a68c94debc80ccd09c815fd64c19b99b6cf95fd02d1abdefafc5182908",
     "md5": "427551c58d617efba9f9d9f000fcc5cc",
-    "repo": "https://github.com/SuperMatics-Inc/migdal-eliashberg-pairing-onset-ceilings",
+    "repo": "https://github.com/davrens101/migdal-eliashberg-pairing-onset-ceilings",
     "commit": "a4c4422ce7da0f07620e1c96258878e550b657c0",
     "type": "preprint",
     "supplements": [
@@ -416,7 +416,7 @@
     "original_pdf": "https://zenodo.org/api/records/24412193/files/cubic-pair-clustering-ceiling-paper.pdf/content",
     "sha256": "03e67a23d52303dd8bb22ec0a001aabb0cebdabedac52661118aec65f4f10c51",
     "md5": "4c038901b197de74dd88b18c0d5b8564",
-    "repo": "https://github.com/SuperMatics-Inc/cubic-pair-clustering-ceiling",
+    "repo": "https://github.com/davrens101/cubic-pair-clustering-ceiling",
     "commit": "b96657ca73e2425bfce2ea472bf390d0c1829633",
     "type": "preprint",
     "supplements": [
@@ -432,7 +432,7 @@
     "original_pdf": "https://zenodo.org/api/records/24413070/files/holstein-annealed-fisher-bounds-paper.pdf/content",
     "sha256": "0845717f4f10349b7d592e1d79f5a78a589ea386a987433863c41cd1630c289c",
     "md5": "919765e5476ba581660dc588c82b5b43",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-annealed-fisher-bounds",
+    "repo": "https://github.com/davrens101/holstein-annealed-fisher-bounds",
     "commit": "39502bc891484ae205f804310e4951b8832ad09b",
     "type": "preprint",
     "supplements": [
@@ -448,7 +448,7 @@
     "original_pdf": "https://zenodo.org/api/records/24414616/files/holstein-strong-coupling-pair-ceiling-paper.pdf/content",
     "sha256": "bf0b5b56805fa8d2f0c2f806d962fa3b26fc5ea0668445591b28a78973897fab",
     "md5": "413eefac8ade047024df25b4de4477fc",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-strong-coupling-pair-ceiling",
+    "repo": "https://github.com/davrens101/holstein-strong-coupling-pair-ceiling",
     "commit": "c1baf2f2fd4adba08d01adc83e96e9a192a4eb25",
     "type": "preprint",
     "supplements": [
@@ -464,7 +464,7 @@
     "original_pdf": "https://zenodo.org/api/records/24415577/files/vertex-corrections-migdal-eliashberg-ceiling-paper.pdf/content",
     "sha256": "ee9f15012993dd2b445c85cc8e0f0cc3868d7ee240fbc013a752509af3ea60d6",
     "md5": "37a2967183e203eefacfff79db2801d3",
-    "repo": "https://github.com/SuperMatics-Inc/vertex-corrections-migdal-eliashberg-ceiling",
+    "repo": "https://github.com/davrens101/vertex-corrections-migdal-eliashberg-ceiling",
     "commit": "35b97a5ab3dbf86b9b46beba6ec7bf74a057a76e",
     "type": "preprint",
     "supplements": [
@@ -480,7 +480,7 @@
     "original_pdf": "https://zenodo.org/api/records/24415833/files/cold-projected-bipolaron-pairing-bounds-paper.pdf/content",
     "sha256": "b92ee523c4947cce05e9f1b7906cf6abe47685568982759c4ec185c98df7633c",
     "md5": "5cc17aa826667966ccd0319e94bf075a",
-    "repo": "https://github.com/SuperMatics-Inc/cold-projected-bipolaron-pairing-bounds",
+    "repo": "https://github.com/davrens101/cold-projected-bipolaron-pairing-bounds",
     "commit": "187219cb012d5454c6f66cae0e8f2efa115b7a7f",
     "type": "preprint",
     "supplements": [
@@ -496,7 +496,7 @@
     "original_pdf": "https://zenodo.org/api/records/24416391/files/coulomb-pseudopotential-einstein-optimality-paper.pdf/content",
     "sha256": "9d3bd9975260cc255a6f1b30dd56d018ae6e5afbaaa6b4cee5c24f5387a3bb55",
     "md5": "7dd5bb9c5dd32ee7dc434e88516f5abf",
-    "repo": "https://github.com/SuperMatics-Inc/coulomb-pseudopotential-einstein-optimality-ceiling",
+    "repo": "https://github.com/davrens101/coulomb-pseudopotential-einstein-optimality-ceiling",
     "commit": "1d94d40f2b6ccddad9534cd6f4d7ff30e7eef62f",
     "type": "preprint",
     "supplements": [
@@ -512,7 +512,7 @@
     "original_pdf": "https://zenodo.org/api/records/24417313/files/holstein-pair-ceiling-all-dimensions-paper.pdf/content",
     "sha256": "3dfdcf009cd20cf115b32570c195ef86dc07b74a3994e01eebad204d35f6108c",
     "md5": "d5d927b68d4f966cbe11dfafde7dd12b",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-pair-ceiling-all-dimensions",
+    "repo": "https://github.com/davrens101/holstein-pair-ceiling-all-dimensions",
     "commit": "82eacfb380df9d64a846879c3216326a9198b2d3",
     "type": "preprint",
     "supplements": [
@@ -528,7 +528,7 @@
     "original_pdf": "https://zenodo.org/api/records/24419885/files/holstein-full-gibbs-obstructions-paper.pdf/content",
     "sha256": "665157947d8961217954cf75249254f247553a83d4f65597fd7dc9f4edd3fc8f",
     "md5": "bf4fda2fa124b7581b7506a07e41e42a",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-full-gibbs-obstructions",
+    "repo": "https://github.com/davrens101/holstein-full-gibbs-obstructions",
     "commit": "49b9855285c8dcef10cd8c50a14d68dd4e839324",
     "type": "preprint",
     "supplements": [
@@ -544,7 +544,7 @@
     "original_pdf": "https://zenodo.org/api/records/24425677/files/holstein-worldline-telescoping-obstructions-paper.pdf/content",
     "sha256": "52a80ea0b6b837a0286eeb467a4ad1b5af9afcaaf0601192fb4a1f5cb4d14dc9",
     "md5": "ff836f2076f5ae64d4d86a22330b074d",
-    "repo": "https://github.com/SuperMatics-Inc/holstein-worldline-telescoping-obstructions",
+    "repo": "https://github.com/davrens101/holstein-worldline-telescoping-obstructions",
     "commit": "fa68c950d5fc907504ee43971f6139181b1702ee",
     "type": "preprint",
     "supplements": [
@@ -560,7 +560,7 @@
     "original_pdf": "https://zenodo.org/api/records/24428099/files/penson-kolb-pair-odlro-paper.pdf/content",
     "sha256": "35b60cbbe38801a5a2e38f4dee8cf9b1ec025a7854bd11e1df770cf107613b57",
     "md5": "82891f76893c631b358062c7c4da4977",
-    "repo": "https://github.com/SuperMatics-Inc/penson-kolb-pair-odlro",
+    "repo": "https://github.com/davrens101/penson-kolb-pair-odlro",
     "commit": "b44fd95a08e81522f3f959401998740a3431236c",
     "type": "preprint",
     "supplements": [
@@ -576,7 +576,7 @@
     "original_pdf": "https://zenodo.org/api/records/24433375/files/penson-kolb-holstein-pair-odlro-paper.pdf/content",
     "sha256": "a651bdf1bf846b4db89c5922c7b5e93ab79cd69af16cf5eb71d815ca315d212a",
     "md5": "4d705db791743743dde78a7db684e266",
-    "repo": "https://github.com/SuperMatics-Inc/penson-kolb-holstein-pair-odlro",
+    "repo": "https://github.com/davrens101/penson-kolb-holstein-pair-odlro",
     "commit": "09c9941077b1335e93affe01c9e4c7a99413fa30",
     "type": "preprint",
     "supplements": [
@@ -592,7 +592,7 @@
     "original_pdf": "https://zenodo.org/api/records/24694259/files/dynamically-screened-spectral-limit.pdf/content",
     "sha256": "d3317dd93c694ab63c81afa046c4d7fef9db719753ccaa57d54fbb3d69a76d58",
     "md5": "8b5ceaf22bdcb420a7c78c109360dda4",
-    "repo": "https://github.com/SuperMatics-Inc/dynamically-screened-spectral-limit",
+    "repo": "https://github.com/davrens101/dynamically-screened-spectral-limit",
     "commit": "2c9648d77096f754ce3be98a9dbea55090d51fe3",
     "type": "preprint",
     "supplements": [
@@ -608,7 +608,7 @@
     "original_pdf": "https://zenodo.org/api/records/24694271/files/dynamically-screened-onset-escape.pdf/content",
     "sha256": "15e482ae17ea26a813363172de5e652bbdbf89cf8cc570899d067455c033f131",
     "md5": "a50a723febbaa95c8ed51d69123da368",
-    "repo": "https://github.com/SuperMatics-Inc/dynamically-screened-onset-escape",
+    "repo": "https://github.com/davrens101/dynamically-screened-onset-escape",
     "commit": "db03a4ea1b10f1d93e05f6944d53a88c24f1377f",
     "type": "preprint",
     "supplements": [
@@ -624,7 +624,7 @@
     "original_pdf": "https://zenodo.org/api/records/24694280/files/pure-ssh-pair-correlations-paper.pdf/content",
     "sha256": "042506d3aeda5e1e6d29cbae797e331a38936174e33719a9bd269ad790c88cb9",
     "md5": "02d0fe6a0055302f7d8e6d4c3222ac5d",
-    "repo": "https://github.com/SuperMatics-Inc/pure-ssh-pair-correlations",
+    "repo": "https://github.com/davrens101/pure-ssh-pair-correlations",
     "commit": "ae9b857ef4c87694121d8405df0ab9e6bb073bbb",
     "type": "preprint",
     "supplements": [
@@ -640,7 +640,7 @@
     "original_pdf": "https://zenodo.org/api/records/24694295/files/dynamically-screened-nonlinear-gap.pdf/content",
     "sha256": "99ad08f48b92e31c1e4903b5125f470231539b2b55cf43497f9c20402e7129bd",
     "md5": "53a7445824ff2902e5475c2148ebf9e5",
-    "repo": "https://github.com/SuperMatics-Inc/dynamically-screened-nonlinear-gap",
+    "repo": "https://github.com/davrens101/dynamically-screened-nonlinear-gap",
     "commit": "70f22a7ee1d3ea7b31957f64a033af79f6aa8672",
     "type": "preprint",
     "supplements": [

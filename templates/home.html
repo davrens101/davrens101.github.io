@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0f2a">
   <!-- portfolio-meta -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%232c47ff'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='white'%3EDR%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="/assets/v9/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/v9/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/v9/home.css">
@@ -46,7 +45,7 @@
         </div>
         <div class="hero-stages">
           <p class="stage-note stage-hot" id="note-hot"><b>Above Tc</b>Electrons scatter off the shaking lattice. That scattering is electrical resistance.</p>
-          <p class="stage-note stage-cold" id="note-cold"><b>Below Tc</b>Electrons pair up and glide through the same lattice. Resistance vanishes. Why that switch is mathematically well behaved is the theorem below.</p>
+          <p class="stage-note stage-cold" id="note-cold"><b>Below Tc</b>Electrons pair up and glide through the same lattice. Resistance vanishes. Why that switch is mathematically well behaved in the Eliashberg model is the theorem below.</p>
         </div>
         <p class="hero-hint"><span>Move through the crystal</span><span>Scroll to cool it</span></p>
         <p class="hero-note">Illustration of the idea, not a simulation of a real material.</p>
@@ -58,7 +57,7 @@
     <section class="theorem" id="theorem" aria-labelledby="theorem-title">
       <div class="wrap theorem-head">
         <p class="kicker" data-reveal>01 &middot; The theorem</p>
-        <h2 id="theorem-title" class="display" data-reveal>Open conjectures about the superconducting transition. <em>Proved.</em></h2>
+        <h2 id="theorem-title" class="display" data-reveal>Open conjectures in Eliashberg theory. <em>Proved.</em></h2>
         <div class="theorem-lede" data-reveal>
           <p>Kiessling, Altshuler and Yuzbashyan (&ldquo;KAY&rdquo;) conjectured that the textbook picture of how a superconductor switches on holds as mathematics, for the Eliashberg equations that describe phonon-driven superconductors. I proved the central pieces.</p>
           <p class="tags"><span class="tag">arXiv preprints</span><span class="tag">sole author</span><span class="tag">not peer reviewed</span></p>
@@ -121,16 +120,18 @@
           <p class="mono-label">Paper I &middot; arXiv 2611.21773</p>
           <h3>Hidden convexity</h3>
           <p>The energy that decides which state wins looks tangled. In the right variables (&rho; = sin&sup2;&theta;) it is strictly convex on the first quadrant, and folding any configuration into that quadrant cannot raise its energy. That one change of view gives existence, uniqueness up to gauge and continuity of the superconducting state, for the &gamma;-model, Einstein phonons and general phonon spectra.</p>
-          <p class="fine">The phonon applications use separately established spectral input.</p>
+          <p class="fine">Preprint, sole author. The phonon applications use separately established spectral input. Lean covers the finite core only.</p>
           <a class="arrow-link" href="https://arxiv.org/abs/2611.21773">Read on arXiv <span aria-hidden="true">&nearr;</span></a>
         </article>
 
         <article class="panel claim claim-ceiling" data-reveal>
           <p class="mono-label">Paper II &middot; arXiv 2611.20496</p>
-          <h3>A sharp ceiling</h3>
+          <h3>A sharp bound on pairing onset</h3>
           <p class="bignum" aria-label="approximately 0.1827"><span aria-hidden="true">&asymp; </span><span class="num" data-count="0.1827" data-dec="4">0.1827</span></p>
           <p class="formula math" aria-label="T c is less than C times the square root of lambda times the mean square phonon frequency">T<sub>c</sub> &lt; C &radic;(<var>&lambda;</var> &lang;<var>&omega;</var><sup>2</sup>&rang;), C &asymp; 0.1827, sharp</p>
-          <p>Leavens stated this ceiling on the critical temperature in 1977 on partly numerical grounds, and KAY conjectured it for every coupling strength <var class="math">&lambda;</var>. I give an independent proof for every phonon spectrum with finite second moment <span class="math">&lang;<var>&omega;</var><sup>2</sup>&rang;</span>. At fixed <var class="math">&lambda;</var> and <span class="math">&lang;<var>&omega;</var><sup>2</sup>&rang;</span>, a single vibrational mode does best. A prefix decomposition also proves a third KAY conjecture.</p>
+          <p class="fine">In the isotropic phonon Eliashberg model, no Coulomb repulsion.</p>
+          <p>Leavens stated this ceiling on the linear onset temperature in 1977 on partly numerical grounds, and KAY conjectured it for every coupling strength <var class="math">&lambda;</var>. I give an independent proof for every phonon spectrum with finite second moment <span class="math">&lang;<var>&omega;</var><sup>2</sup>&rang;</span>. At fixed <var class="math">&lambda;</var> and <span class="math">&lang;<var>&omega;</var><sup>2</sup>&rang;</span>, a single vibrational mode does best. A prefix decomposition also proves a third KAY conjecture.</p>
+          <p class="fine">Preprint, sole author. Lean covers the finite core only.</p>
           <a class="arrow-link" href="https://arxiv.org/abs/2611.20496">Read on arXiv <span aria-hidden="true">&nearr;</span></a>
         </article>
 
@@ -138,19 +139,20 @@
           <p class="mono-label">Paper III &middot; arXiv 2612.03342</p>
           <h3>How wrong can a truncated simulation be?</h3>
           <p>Simulations of electron-phonon models keep only finitely many phonon states per site. For the spinful Holstein model I prove local error bounds that do not grow with system size, exponential clustering, and thermodynamic-limit statements, under stated hopping conditions, together with a lower bound on the worst local error.</p>
+          <p class="fine">Preprint, sole author. No Lean claim is made for this paper.</p>
           <a class="arrow-link" href="https://arxiv.org/abs/2612.03342">Read on arXiv <span aria-hidden="true">&nearr;</span></a>
         </article>
 
         <aside class="panel claim claim-checks" data-reveal aria-labelledby="checks-title">
           <p class="mono-label" id="checks-title">How it was checked, and what it is not</p>
           <ul class="checks">
-            <li><b>Lean 4.</b> The finite-dimensional core is formalized and machine-checked, including the third KAY conjecture. The Lean files do not cover the full analytic argument.</li>
+            <li><b>Lean 4.</b> Lean covers the finite core only: the finite-dimensional core of Papers I and II is formalized and machine-checked, including the third KAY conjecture. The Lean files do not cover the full analytic argument, and Paper III makes no Lean claim.</li>
             <li><b>Computer-assisted proofs.</b> Two of them confirm the single-mode bound.</li>
             <li><b>Independent work.</b> A concurrent preprint by Kondratev (also not yet peer reviewed) proves the ceiling and all-coupling uniqueness. My proofs were obtained independently, and it does not treat the third conjecture.</li>
             <li><b>AI, disclosed.</b> AI agents wrote code, proofs and drafts under my review, and separate models audited them. That is not peer review, and the papers say so.</li>
             <li><b>Scope.</b> Isotropic Eliashberg model, vanishing Coulomb pseudopotential for the thermodynamic paper. These are statements about the model, not measurements of any material.</li>
           </ul>
-          <p class="more"><a class="arrow-link" href="/work/eliashberg-bound/">The full write-up <span aria-hidden="true">&rarr;</span></a> <a class="quiet-link" href="/research/">Research archive (42 papers)</a></p>
+          <p class="more"><a class="arrow-link" href="/work/eliashberg-bound/">The full write-up <span aria-hidden="true">&rarr;</span></a> <a class="quiet-link" href="/research/">Research archive (42 entries)</a></p>
         </aside>
       </div>
     </section>
@@ -169,7 +171,7 @@
             <svg class="art" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="46" rx="46" ry="14" fill="none" stroke="currentColor" stroke-opacity=".4"/><ellipse cx="60" cy="46" rx="46" ry="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 270" class="orbit"/><path d="M14 46C30 6 46 62 60 62S90 6 106 46" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="2"/></svg>
             <p class="mono-label">01 &middot; Predict</p>
             <h3>Theory</h3>
-            <p>Eliashberg and Holstein models. Proofs checked in Lean 4 and interval arithmetic. Electron-phonon calculations with Quantum ESPRESSO and EPW.</p>
+            <p>Eliashberg and Holstein models. Selected finite proof components checked in Lean 4, with executable checks and certificates where applicable. Electron-phonon calculations with Quantum ESPRESSO and EPW.</p>
           </article>
           <article class="card c-make" data-reveal data-tilt style="--d:.08s">
             <svg class="art" viewBox="0 0 120 80" aria-hidden="true"><g fill="currentColor"><rect x="14" y="58" width="92" height="8" rx="2" opacity=".35"/><rect x="14" y="46" width="92" height="8" rx="2" class="layer l1"/><rect x="14" y="34" width="92" height="8" rx="2" class="layer l2"/><rect x="14" y="22" width="92" height="8" rx="2" class="layer l3"/></g></svg>
@@ -199,7 +201,7 @@
             <svg class="art" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20l6 6 11-12" class="tick t1"/><path d="M14 42l6 6 11-12" class="tick t2"/><path d="M14 64l6 6 11-12" class="tick t3"/></g><g fill="currentColor" opacity=".35"><rect x="44" y="18" width="62" height="8" rx="4"/><rect x="44" y="40" width="48" height="8" rx="4"/><rect x="44" y="62" width="56" height="8" rx="4"/></g></svg>
             <p class="mono-label">06 &middot; Check</p>
             <h3>Evals and RL environments</h3>
-            <p>Verifiable evals for scientific AI agents: 127 pinned code-repair tasks mined from scientific software, graded host-side with hidden tests, and an electron-phonon environment with Pb and MgB<sub>2</sub> reference calculations.</p>
+            <p>Verifiable evals for scientific AI agents: 127 pinned code-repair tasks mined from scientific software, 101 passing in fresh-image replay, graded host-side with hidden tests. A separate electron-phonon environment has Pb and MgB<sub>2</sub> reference calculations.</p>
           </article>
           <article class="card c-open" data-reveal>
             <div class="open-head">
@@ -247,8 +249,8 @@
           <li id="supermatics" data-reveal>
             <p class="when">Feb to Nov 2026</p>
             <h3>SuperMatics</h3>
-            <p class="role">Co-founder and Chief Scientific Officer. Acquired by Hyunsung T&amp;C in November 2026.</p>
-            <p>Built machine-learning property models, verifiable evals and RL environments for scientific AI agents, and a research pipeline in which AI-written code, proofs and drafts had to pass executable checks and Lean 4 before anything shipped. Led technical contract work with a national lab, an AI-chip company and quantum startups.</p>
+            <p class="role">Co-founder and Chief Scientific Officer. SuperMatics was acquired in November 2026.</p>
+            <p>Built machine-learning property models, verifiable evals and RL environments for scientific AI agents, and a research pipeline in which AI-written code, proofs and drafts passed executable checks, with Lean 4 checks of finite proof cores where a result could be formalized. Led technical contract work with a national lab, an AI-chip company and quantum startups.</p>
             <p class="more"><a class="arrow-link" href="/work/verified-research-agents/">Case study <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li id="rigetti" data-reveal>
@@ -290,7 +292,7 @@
         <ul class="pills" data-reveal>
           <li><a href="https://www.linkedin.com/in/davisrens/">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
           <li><a href="https://github.com/davrens101">GitHub <span aria-hidden="true">&nearr;</span></a></li>
-          <li><a href="https://scholar.google.com/citations?user=p93Lbs0AAAAJ">Scholar <span aria-hidden="true">&nearr;</span></a></li>
+          <li><a href="https://scholar.google.com/citations?user=gmOGQR4AAAAJ">Scholar <span aria-hidden="true">&nearr;</span></a></li>
           <li><a href="https://orcid.org/0000-0001-5839-5197">ORCID <span aria-hidden="true">&nearr;</span></a></li>
           <li><a href="https://x.com/davisarens">X <span aria-hidden="true">&nearr;</span></a></li>
           <li><a href="/work/">Selected work</a></li>

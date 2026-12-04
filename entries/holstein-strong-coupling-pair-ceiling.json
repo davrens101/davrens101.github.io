@@ -13,7 +13,7 @@
   "visual": {
     "kind": "chart",
     "caption": "Certified ceiling multipliers C in k_B T_pair ≤ C t²/U, with the same pair-decay ratio 99/100 and prefactor 57/500. The even-side case is a sharper bound for a subset of square tori.",
-    "source": "README.md",
+    "source": "replay/README.md",
     "values": [["All square tori, N ≥ 4", "6000", 6000], ["Even square tori, N ≥ 4", "4500", 4500]]
   }
 }

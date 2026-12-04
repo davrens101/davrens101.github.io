@@ -260,9 +260,26 @@ async function bootLand() {
     land.renderOnce();
   } catch (err) { root.classList.add('no-webgl'); }
 }
-const boot = () => { if (noGL) return; bootHero(); bootLand(); };
-if (document.readyState === 'complete') setTimeout(boot, 0);
-else addEventListener('load', () => setTimeout(boot, 0), { once: true });
+// The poster stands in for the crystal until the first scroll, pointer, touch or key press, or a quiet 6 s. Only
+// then does the 540 KB three.js bundle load. The energy landscape waits until its section is about a screen away.
+const whenLoaded = (fn) => { if (document.readyState === 'complete') fn(); else addEventListener('load', fn, { once: true }); };
+const WAKE = ['scroll', 'wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'];
+let woke = false;
+const wakeHero = () => {
+  if (woke) return;
+  woke = true;
+  WAKE.forEach((t) => removeEventListener(t, wakeHero));
+  whenLoaded(() => setTimeout(bootHero, 0));
+};
+if (!noGL) {
+  WAKE.forEach((t) => addEventListener(t, wakeHero, { passive: true }));
+  whenLoaded(() => setTimeout(wakeHero, 6000));
+  new IntersectionObserver((en, ob) => {
+    if (!en.some((x) => x.isIntersecting)) return;
+    ob.disconnect();
+    whenLoaded(() => setTimeout(bootLand, 0));
+  }, { rootMargin: '600px 0px' }).observe(stage);
+}
 
 new IntersectionObserver((en) => { heroVis = en[0].isIntersecting; }, { threshold: 0 }).observe(pin);
 new IntersectionObserver((en) => { stageVis = en[0].isIntersecting; }, { threshold: 0 }).observe($('.stage-pin'));

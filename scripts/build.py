@@ -10,8 +10,8 @@ import sys
 from xml.sax.saxutils import escape as xml
 
 from figures import chart, replay_values
-from portfolio import (CASES, HOME_DESCRIPTION, HOME_TITLE, case_page, case_path, metadata,
-                       page_hero, site_page, work_index)
+from portfolio import (CASES, HOME_DESCRIPTION, HOME_TITLE, ICONS, case_page, case_path, field_div,
+                       metadata, page_hero, site_page, work_index)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
@@ -25,6 +25,9 @@ THEMES = {
     'barriers': ('Where methods stop', 'Use exact examples to show what a proposed proof can and cannot establish.'),
     'certificates': ('Vortices & stability', 'Use rigorous computational bounds to tell when a mathematical stability claim is justified.'),
 }
+
+# Particle formation drawn behind each paper title, by research theme.
+FORMATIONS = {'effective': 'ceiling', 'lattice': 'lattice', 'barriers': 'strata', 'certificates': 'clusters'}
 
 
 def e(value):
@@ -63,15 +66,12 @@ def load_json(path):
     return json.loads(path.read_bytes())
 
 
-def page(path, title, summary, content, *, citations=None, field=False):
-    tags = '\n  '.join(f'<meta name="citation_{e(key)}" content="{e(value)}">'
-                       for key, value in (citations or {}).items())
-    head = f'''<title>{e(title)}</title>
-  <meta name="description" content="{e(summary)}">
-  <link rel="canonical" href="{ORIGIN}{path}">
-  {tags}'''
-    license_note = f'<p>All manuscripts retain their original attribution and {a("CC BY 4.0 license", CC)}. Software retains its original license.</p>'
-    return site_page(path, head, content, page_class='research-page', field=field, footer_note=license_note)
+def page(path, title, summary, content, *, citations=None):
+    tags = ''.join(f'\n  <meta name="citation_{e(key)}" content="{e(value)}">'
+                   for key, value in (citations or {}).items())
+    license_note = f'All manuscripts retain their original attribution and {a("CC BY 4.0 license", CC)}. Software retains its original license.'
+    return site_page(path, metadata(ORIGIN, path, title, summary) + tags, content,
+                     page_class='research-page', footer_note=license_note)
 
 
 def link(paper):
@@ -167,6 +167,7 @@ def paper_page(paper, figure):
       </section>''' for number, (heading, text) in enumerate(sections, 1))
     body = f'''    <article>
       <header class="page-hero paper-head">
+        {field_div(FORMATIONS[theme])}
         <div class="page-wrap page-hero-inner">
           <p class="page-kicker"><a href="/research/">Research</a> / {a(THEMES[theme][0], '/research/#' + theme)}</p>
           <h1>{e(display_title(title))}</h1>
@@ -199,7 +200,7 @@ def paper_rows(papers, start):
 def research(papers):
     hero = page_hero('Public archive / Index', 'Research papers.',
                      'Results, assumptions and ways to check the work, organized by what the papers ask.',
-                     str(len(papers)), 'Public preprints', formation='ceiling', index=True)
+                     str(len(papers)), 'Public research entries', formation='ceiling', index=True)
     jumps = ''.join(a(f'{number:02d} / {title}', '#' + key)
                     for number, (key, (title, _)) in enumerate(THEMES.items(), 1))
     start, groups = 1, []
@@ -207,7 +208,7 @@ def research(papers):
         entries = [p for p in papers if p['theme'] == key]
         groups.append(f'''      <section class="theme-group" id="{key}">
         <header class="theme-heading">
-          <p class="page-kicker">Theme {number:02d} / {len(entries)} papers</p>
+          <p class="page-kicker">Theme {number:02d} / {len(entries)} entries</p>
           <h2>{e(title)}</h2>
           <p>{e(takeaway)}</p>
         </header>
@@ -225,7 +226,24 @@ def research(papers):
       </section>
     </div>'''
     return page('/research/', 'Research papers | Davis Rens',
-                'Browse Davis Rens’s public research on pairing, lattice correlations and certified stability.', body, field=True)
+                'Browse Davis Rens’s public research on pairing, lattice correlations and certified stability.', body)
+
+
+def not_found():
+    hero = page_hero('Page not found', 'Nothing here.',
+                     'That address does not exist or has moved. These links lead back to the work.',
+                     '404', 'No such page', formation='clusters', index=True)
+    links = '\n        '.join(
+        f'<a class="case-pager-link" href="{href}"><span>{label} <span aria-hidden="true">↗</span></span></a>'
+        for href, label in (('/', 'Home'), ('/work/', 'Selected work'), ('/research/', 'Research archive')))
+    body = f'''{hero}
+    <div class="page-wrap">
+      <nav class="case-pager" aria-label="Where to go next">
+        {links}
+      </nav>
+    </div>'''
+    head = f'<title>Page not found | Davis Rens</title>\n  <meta name="robots" content="noindex">\n  {ICONS}'
+    return site_page('/404.html', head, body, page_class='error-page')
 
 
 def build():
@@ -239,6 +257,8 @@ def build():
         shutil.rmtree(OUT)
     write('.site-build', 'Generated by scripts/build.py\n')
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
+    for icon in ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png'):
+        shutil.copy2(ROOT / 'assets' / 'v9' / 'icons' / icon, OUT / icon)
     for item in catalog:
         slug = item['slug']
         editorial = load_json(ROOT / 'entries' / (slug + '.json'))
@@ -261,6 +281,7 @@ def build():
         sections = (ROOT / 'templates' / 'work' / (case[0] + '.html')).read_text(encoding='utf-8')
         write(case_path(case[0]).lstrip('/') + 'index.html', case_page(ORIGIN, number, case, sections))
     write('research/index.html', research(papers))
+    write('404.html', not_found())
     urls = ['/', '/work/', *(case_path(case[0]) for case in CASES), '/research/', *(link(p) for p in papers)]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{xml(ORIGIN + url)}</loc></url>\n' for url in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Source of assets/portfolio-card.png (1200 x 630). Serve the repo root over HTTP and capture this
+     file at a 1200 x 630 viewport; the README has the steps. The crystal is the home page poster. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social card</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(../assets/v9/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Inter V";src:url(../assets/v9/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains V";src:url(../assets/v9/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0f2a}
+.card{position:relative;width:1200px;height:630px;background:radial-gradient(closest-side at 900px 315px,rgba(44,71,255,.5),rgba(44,71,255,.12) 62%,transparent) #0a0f2a;color:#efece4}
+.crystal{position:absolute;left:256px;top:9px;width:980px;height:auto}
+h1{position:absolute;left:64px;top:52px;margin:0;font:800 172px/.86 "Bricolage",sans-serif;letter-spacing:-.05em}
+.line{position:absolute;left:68px;top:420px;margin:0;font:600 32px/1.25 "Inter V",sans-serif;letter-spacing:-.01em}
+.line::before{content:"";display:block;width:72px;height:6px;border-radius:3px;background:#ff6a3d;margin-bottom:22px}
+.url{position:absolute;left:68px;bottom:44px;margin:0;font:500 19px/1 "JetBrains V",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(239,236,228,.7)}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="crystal" src="../assets/v9/img/hero-poster.webp" alt="">
+  <h1>Davis<br>Rens</h1>
+  <p class="line">Physicist and AI engineer.<br>AI for materials science.</p>
+  <p class="url">davrens101.github.io</p>
+</div>
+</body>
+</html>

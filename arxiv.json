@@ -6,7 +6,7 @@
     "date": "2026-11-16",
     "original_pdf": "https://arxiv.org/pdf/2611.20496v1",
     "sha256": "a26efbc979285372d3852f1593a3f8175c0a920352cb917f4bf0b129eaaeb3e3",
-    "repo": "https://github.com/SuperMatics-Inc/eliashberg-tc-bounds",
+    "repo": "https://github.com/davrens101/eliashberg-tc-bounds",
     "commit": "25206c85b945f7420ca8cef2121fcc113219cc19",
     "type": "preprint",
     "supplements": ["10.5281/zenodo.24270482"]
