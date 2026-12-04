@@ -2,15 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist and AI engineer'
-HOME_DESCRIPTION = ('Physicist and AI engineer in Berkeley, open to research roles in AI for materials. Co-founded '
-                    'SuperMatics, acquired November 2026. Evals for scientific AI agents: 127 pinned tasks, 101 passing.')
+HOME_TITLE = 'Davis Rens | Physicist and founder, AI for science'
+HOME_DESCRIPTION = ('Physicist and founder in Berkeley, open to research roles in AI for materials and science. Co-founded '
+                    'SuperMatics, an AI company for superconductors, acquired nine months later. Before that, quantum hardware at Rigetti.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies: scientific AI evals, an AI startup for superconductors, applied machine learning, '
                     'open source, mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him smiling, with four results: '
-             'acquired in 9 months, 101 of 127 eval tasks passing, 3 sole-author preprints, 65 merged pull requests.')
+IMAGE_ALT = ('Davis Rens, physicist and founder, beside a photo of him smiling, with four results: acquired in 9 months, '
+             'intern to Senior Quantum Engineer in 2 years, 3 sole-author preprints, 65 merged pull requests.')
 
 # Profiles for the Person markup. The footer closing every page, home included, shows the first
 # three as pills with Substack, and the rest as plain links.
@@ -33,17 +33,17 @@ FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-
 # Evals first, then the company, applied machine learning, open source, theory and hardware.
 CASES = (
     ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
-     'At SuperMatics I built evals for scientific AI agents: 127 pinned tasks mined from scientific software, '
-     '101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
+     'Tests that show whether an AI agent really did the science. At SuperMatics I built them from real scientific '
+     'software: 127 pinned tasks, 101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
-    ('supermatics', 'AI startup', 'Building SuperMatics, an AI startup for superconductors',
-     'I co-founded SuperMatics in February 2026 and, as Chief Scientific Officer, built its AI for designing '
-     'superconducting materials and hardware in software first. SuperMatics was acquired in November 2026.',
+    ('supermatics', 'AI startup', 'SuperMatics: from zero to acquisition in nine months',
+     'I co-founded SuperMatics in February 2026 to design superconducting materials and hardware in software, before '
+     'anything is made. As Chief Scientific Officer I built its AI platform and led its science until it was acquired in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
     ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
-     'I moved spreadsheet-heavy device analysis into Rust and Python pipelines, then used PyTorch to flag measurements for review.',
+     'I built ML pipelines that flag unusual nanotube-device measurements for review, replacing spreadsheet analysis with Rust, Python and PyTorch.',
      (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
       ('Stack', 'Rust, Python, PyTorch, COMSOL'))),
     ('orb-models', 'Open source', 'A numerical stability fix in orb-models',
@@ -51,26 +51,26 @@ CASES = (
      (('Role', 'Open-source contributor'), ('Dates', 'November 9, 2026'),
       ('Stack', 'Python, PyTorch, Force fields'))),
     ('eliashberg-bound', 'Mathematical physics', 'A sharp bound on pairing onset in the isotropic Eliashberg model',
-     'In the isotropic phonon Eliashberg model with no Coulomb repulsion, I independently proved the sharp bound on '
-     'linear onset temperature that Kiessling, Altshuler and Yuzbashyan conjectured, plus their Conjecture 3. '
-     'Lean covers the finite core only.',
+     'I independently proved a ceiling that physicists had conjectured on pairing onset for a given electron-phonon coupling: '
+     'the sharp bound posed by Kiessling, Altshuler and Yuzbashyan, plus their Conjecture 3, in the isotropic phonon '
+     'Eliashberg model with no Coulomb repulsion. Lean covers the finite core only.',
      (('Role', 'Sole author, arXiv preprint'), ('Dates', 'November 2026'),
       ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
     ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
-     'Two years at Rigetti Computing, from intern to Senior Quantum Engineer, across cryogenic hardware, '
-     'thermal modeling, lab operations and the software that ran them, from room temperature down to 10 mK.',
+     'From intern to Senior Quantum Engineer in two years. At Rigetti Computing I worked on the cryogenic hardware that '
+     'superconducting quantum computers run inside: denser wiring, fridge operations, and the models and software behind them, down to 10 mK.',
      (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
                'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
       ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': '127 pinned tasks mined from scientific software, 101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
-    'supermatics': 'Co-founded an AI startup for superconductors and led its science and research engineering until it was acquired in November 2026.',
-    'berkeley-lab-ml': 'Replaced spreadsheet analysis with pipelines that flagged unusual device measurements.',
+    'verified-research-agents': 'Evals that show whether an AI agent really did the science: 127 pinned tasks, 101 passing in fresh-container replay.',
+    'supermatics': 'Co-founded an AI company for superconductors, built its AI platform and led its science until it was acquired nine months later.',
+    'berkeley-lab-ml': 'Built ML pipelines that flag unusual device measurements, replacing spreadsheet analysis.',
     'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
-    'eliashberg-bound': 'Proved a conjectured bound on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
-    'rigetti-cryogenics': 'Reduced cabling heat loads and built the models, lab workflows and software that supported cryogenic operations.',
+    'eliashberg-bound': 'Proved a ceiling physicists had conjectured on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
+    'rigetti-cryogenics': 'Rose from intern to Senior Quantum Engineer in two years, on the cryogenic hardware, operations and models behind superconducting quantum computers.',
 }
 
 CASE_HEROES = {
@@ -78,8 +78,8 @@ CASE_HEROES = {
     'supermatics': ('9 months', 'From founding in February 2026 to acquisition in November 2026'),
     'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
     'orb-models': ('65', 'Merged pull requests across 40 upstream repositories'),
-    'eliashberg-bound': ('Lean 4', 'Covers the finite core only. Preprint, sole author'),
-    'rigetti-cryogenics': ('10 mK', 'Cold end of the cryogenic system'),
+    'eliashberg-bound': ('0.1827', 'The sharp constant in the proved ceiling. Preprint, sole author'),
+    'rigetti-cryogenics': ('2 years', 'From intern to Senior Quantum Engineer'),
 }
 
 # Evidence and related reading before the next-case link. Rigetti has no public
