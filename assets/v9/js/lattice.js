@@ -336,7 +336,7 @@ export function createLattice(canvas, { compact = false, still = false } = {}) {
     lift = 0;
     if (aspect >= 1.15) { D = 37; posY = 1.0; group.position.set(Math.min(5.6, 3.3 * aspect - 0.5), posY, 0); }
     else if (aspect >= 0.8) { D = 37; posY = 2; group.position.set(1.5, posY, 0); }
-    else { D = 42; posY = -1.0; lift = 6.4; group.position.set(0.3, posY + lift, 0); }
+    else { D = 58; posY = -1.0; lift = 10.5; group.position.set(0.3, posY + lift, 0); }
     camera.position.set(0, 0, D);
     camera.updateProjectionMatrix();
     fog.set(D - 7, D + 10);

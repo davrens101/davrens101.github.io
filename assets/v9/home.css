@@ -244,6 +244,8 @@ html:not(.motion) .stage-view{height:30rem}
 /* mobile */
 @media (max-width:60rem){
   .hero-copy{grid-template-columns:1fr;bottom:8.4rem;text-shadow:0 0 .5rem var(--hb),0 0 1.1rem var(--hb),0 0 1.8rem var(--hb)}
+  .hero-copy .kicker{width:fit-content;max-width:100%;padding:.4rem .65rem;border-radius:.5rem;background:color-mix(in srgb,var(--hb) 88%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .hero-stages .stage-note{left:-.85rem;top:-.7rem;width:calc(100% + 1.7rem);padding:.7rem .85rem;border-radius:.6rem;background:color-mix(in srgb,var(--hb) 84%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .hero-lede{padding-bottom:.4rem}
   .hero-hint{display:none}
   .hero-note{top:auto;bottom:5.6rem;left:var(--pad);right:auto;text-align:left;max-width:none}
