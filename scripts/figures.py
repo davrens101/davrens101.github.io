@@ -9,7 +9,7 @@ def svg(body, alt, height, width=720):
 
 
 def label(value, x, y, size=20, weight=500, anchor='start'):
-    return (f'<text x="{x}" y="{y}" fill="#19483d" font-family="system-ui,sans-serif" font-size="{size}" '
+    return (f'<text x="{x}" y="{y}" fill="#0b0e17" font-family="system-ui,sans-serif" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{escape(value)}</text>')
 
 
@@ -40,6 +40,6 @@ def chart(values):
         y = 39 + 67*i
         end = left + (number - lo) * extent / span
         body.extend((label(name, left, y, 20, 610), label(exact, 696, y, 20, 610, 'end'),
-                     f'<rect x="{left}" y="{y+12}" width="{extent}" height="13" rx="6" fill="#dfe9dc"/>',
-                     f'<rect x="{min(zero,end):.3f}" y="{y+12}" width="{abs(end-zero):.3f}" height="13" rx="6" fill="#43836e"/>'))
+                     f'<rect x="{left}" y="{y+12}" width="{extent}" height="13" rx="6" fill="#e2ded2"/>',
+                     f'<rect x="{min(zero,end):.3f}" y="{y+12}" width="{abs(end-zero):.3f}" height="13" rx="6" fill="#2c47ff"/>'))
     return svg(''.join(body), '; '.join(f'{name}: {value}' for name, value, _ in values), 32 + 67*len(values))

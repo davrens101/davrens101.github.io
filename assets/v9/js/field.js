@@ -1,7 +1,7 @@
-/* Abstract dot field shared by the home page and the work and research pages.
-   Markup: <div data-v8-field="lattice"></div> (host must be positioned). Dots draw in the
-   host's CSS color, swirl around the pointer and morph between formations:
-   grid, lattice, strata, ceiling, clusters. API: V8Field.mount(host, {formation}). */
+/* Abstract dot field behind the hero of the work, research and paper pages.
+   Markup: <div data-field="lattice"></div> (host must be positioned). Dots draw in the
+   host's CSS color, swirl around the pointer, turn coral where the pointer is and morph
+   between formations: grid, lattice, strata, ceiling, clusters. API: PageField.mount(host, {formation}). */
 (() => {
   const FORMATIONS = ['grid', 'lattice', 'strata', 'ceiling', 'clusters'];
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
@@ -73,14 +73,14 @@
 
   function mount(host, options = {}) {
     const canvas = document.createElement('canvas');
-    canvas.className = 'v8-field-canvas';
+    canvas.className = 'page-field-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     host.prepend(canvas);
     const ctx = canvas.getContext('2d');
     const fixed = getComputedStyle(host).position === 'fixed';
-    const alpha = Number(options.alpha ?? host.dataset.v8Alpha ?? .3);
-    const accent = (options.accent ?? host.dataset.v8Accent) === 'off' ? '' : '108, 207, 246';
+    const alpha = Number(options.alpha ?? host.dataset.fieldAlpha ?? .3);
+    const accent = (options.accent ?? host.dataset.fieldAccent) === 'off' ? '' : '255, 106, 61';
     let formation = FORMATIONS.includes(options.formation) ? options.formation : 'grid';
     let w = 0, h = 0, dpr = 1, count = 0, rgb = '255, 255, 255';
     let pos = new Float32Array(0), goal = new Float32Array(0);
@@ -229,8 +229,8 @@
     };
   }
 
-  window.V8Field = { mount };
-  for (const host of document.querySelectorAll('[data-v8-field]')) {
-    if (host.dataset.v8Field !== 'manual') mount(host, { formation: host.dataset.v8Field });
+  window.PageField = { mount };
+  for (const host of document.querySelectorAll('[data-field]')) {
+    if (host.dataset.field !== 'manual') mount(host, { formation: host.dataset.field });
   }
 })();
