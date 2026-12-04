@@ -10,8 +10,8 @@ import sys
 from xml.sax.saxutils import escape as xml
 
 from figures import chart, replay_values
-from portfolio import (CASES, HOME_DESCRIPTION, HOME_TITLE, ICONS, case_page, case_path, metadata, page_hero,
-                       site_page, work_index)
+from portfolio import (CASES, HOME_DESCRIPTION, HOME_TITLE, ICONS, case_page, case_path, footer, metadata,
+                       page_hero, site_page, work_index)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
@@ -275,10 +275,11 @@ def build():
     template = (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8')
     grid = '<i class="pass"></i>' * EVAL_PASSING + '<i></i>' * (EVAL_TASKS - EVAL_PASSING)
     write('index.html', template.replace('<!-- portfolio-meta -->',
-          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1).replace('<!-- eval-grid -->', grid, 1))
+          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1).replace('<!-- eval-grid -->', grid, 1)
+          .replace('<!-- site-footer -->', footer(), 1))
     write('work/index.html', work_index(ORIGIN))
     for number, case in enumerate(CASES, 1):
-        sections = (ROOT / 'templates' / 'work' / (case[0] + '.html')).read_text(encoding='utf-8')
+        sections = (ROOT / 'templates' / 'work' / (case[0] + '.html')).read_text(encoding='utf-8').replace('<!-- eval-grid -->', grid)
         write(case_path(case[0]).lstrip('/') + 'index.html', case_page(ORIGIN, number, case, sections))
     write('research/index.html', research(papers))
     write('404.html', not_found())

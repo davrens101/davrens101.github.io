@@ -3,24 +3,25 @@ from html import escape
 import json
 
 HOME_TITLE = 'Davis Rens | Physicist building AI for materials science'
-HOME_DESCRIPTION = ('Physicist and AI engineer. AI for materials science. Sole-author arXiv preprints on pairing onset '
-                    'in the isotropic Eliashberg model; Lean covers the finite core only.')
+HOME_DESCRIPTION = ('Physicist and AI engineer. Co-founded SuperMatics, an AI startup for superconductors, acquired '
+                    'November 2026. Evals for scientific AI agents: 127 pinned tasks, 101 passing.')
 WORK_TITLE = 'Selected work | Davis Rens'
-WORK_DESCRIPTION = ('Five case studies: scientific AI evals, applied machine learning, open source, '
-                    'mathematical physics and quantum hardware.')
+WORK_DESCRIPTION = ('Six case studies: scientific AI evals, an AI startup for superconductors, applied machine learning, '
+                    'open source, mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him, with four results: '
-             'acquired startup, proved conjectures, Rigetti, 65 merged pull requests.')
+IMAGE_ALT = ('Davis Rens, physicist and AI engineer, beside a photo of him by a window, with four results: '
+             'acquired in 9 months, 101 of 127 eval tasks passing, proved conjectures, 65 merged pull requests.')
 
-# One list for the Person markup and the footer of every generated page. The
-# home template keeps its own copy of these links, so change both together.
+# Profiles for the Person markup. The footer closing every page, home included, shows the first
+# three as pills with Substack, and the rest as plain links.
 PROFILES = (
     ('LinkedIn', 'https://www.linkedin.com/in/davisrens/'),
     ('GitHub', 'https://github.com/davrens101'),
-    ('Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
+    ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
     ('X', 'https://x.com/davisarens'),
 )
+SUBSTACK = 'https://davisrens.substack.com/'
 EMAIL = 'davisrens@gmail.com'
 SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -29,11 +30,16 @@ ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
 FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                  '  <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
-# Evals first, then applied machine learning, then open source, theory and hardware.
+# Evals first, then the company, applied machine learning, open source, theory and hardware.
 CASES = (
     ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
-     'At SuperMatics I built evals for scientific AI agents: 127 pinned code-repair tasks mined from scientific '
-     'software, 101 passing in fresh-image replay. Host-side grading with hidden tests.',
+     'At SuperMatics I built evals for scientific AI agents: 127 pinned tasks mined from scientific software, '
+     '101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
+     (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
+      ('Location', 'Berkeley, CA'))),
+    ('supermatics', 'AI startup', 'Building SuperMatics, an AI startup for superconductors',
+     'I co-founded SuperMatics in February 2026 and, as Chief Scientific Officer, built its AI for designing '
+     'superconducting materials and hardware in software first. SuperMatics was acquired in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
     ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
@@ -59,7 +65,8 @@ CASES = (
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': '127 pinned code-repair tasks mined from scientific software; 101 passing in fresh-image replay. Host-side grading with hidden tests.',
+    'verified-research-agents': '127 pinned tasks mined from scientific software, 101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
+    'supermatics': 'Co-founded an AI startup for superconductors and led its science and research engineering until it was acquired in November 2026.',
     'berkeley-lab-ml': 'Replaced spreadsheet analysis with pipelines that flagged unusual device measurements.',
     'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
     'eliashberg-bound': 'Proved a conjectured bound on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
@@ -67,7 +74,8 @@ CASE_OUTCOMES = {
 }
 
 CASE_HEROES = {
-    'verified-research-agents': ('101/127', 'Pinned code-repair tasks passing in fresh-image replay'),
+    'verified-research-agents': ('101/127', 'Pinned tasks passing in fresh-container replay'),
+    'supermatics': ('9 months', 'From founding in February 2026 to acquisition in November 2026'),
     'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
     'orb-models': ('65', 'Merged pull requests across 40 upstream repositories'),
     'eliashberg-bound': ('Lean 4', 'Covers the finite core only. Preprint, sole author'),
@@ -75,11 +83,16 @@ CASE_HEROES = {
 }
 
 # Evidence and related reading before the next-case link. Rigetti has no public
-# artifact, so the role on the home timeline is the closest evidence. The evals
+# artifact, so the role on the home page is the closest evidence. The evals
 # case links no SuperMatics code.
 CASE_LINKS = {
-    'verified-research-agents': (('SuperMatics career entry', '/#supermatics'), ('Evals on the home page', '/#evals'),
+    'verified-research-agents': (('SuperMatics on the home page', '/#supermatics'), ('Evals on the home page', '/#evals'),
                                  ('Public research archive', '/research/')),
+    'supermatics': (('Coverage in The Quantum Insider',
+                     'https://thequantuminsider.com/2026/11/04/supermatics-uses-ai-to-turn-superconductor-discoveries-into-usable-wire'),
+                    ('Op-ed in RealClearEnergy',
+                     'https://www.realclearenergy.org/articles/2026/10/21/the_ai_boom_needs_superconducting_wire_not_another_record_1212817.html'),
+                    ('SuperMatics on the home page', '/#supermatics')),
     'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
     'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
                    ('Research archive', '/research/')),
@@ -118,6 +131,46 @@ def case_path(slug):
     return f'/work/{slug}/'
 
 
+def footer(note=''):
+    """The contact footer that closes every page, home included."""
+    external = ' <span aria-hidden="true">↗</span>'
+    pills = '\n          '.join(f'<li><a href="{url}">{label}{external}</a></li>'
+                               for label, url in PROFILES[:3] + (('Substack', SUBSTACK),))
+    more = '\n          '.join(f'<a href="{url}">{label}</a>' for label, url in
+                              PROFILES[3:] + (('Selected work', '/work/'), ('Research archive', '/research/')))
+    note_html = f'\n        <p class="contact-note">{note}</p>' if note else ''
+    sizes = '(min-width: 900px) 256px, (min-width: 640px) 192px, 120px'
+    return f'''<footer class="contact" id="contact" data-k="0.01">
+    <div class="wrap contact-grid">
+      <figure class="contact-photo">
+        <picture>
+          <source type="image/avif" srcset="/assets/photos/contact-360.avif 360w, /assets/photos/contact-640.avif 640w" sizes="{sizes}">
+          <img src="/assets/photos/contact-640.jpg" srcset="/assets/photos/contact-360.jpg 360w, /assets/photos/contact-640.jpg 640w" sizes="{sizes}" width="640" height="639" alt="Davis Rens, smiling" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="contact-copy">
+        <h2>Let&rsquo;s talk.</h2>
+        <p class="lede">Email is the fastest way to reach me.</p>
+        <p class="contact-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p class="contact-base">Based in Berkeley, CA.</p>
+        <ul class="pills">
+          {pills}
+        </ul>
+        <p class="contact-more">
+          {more}
+        </p>{note_html}
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div class="wrap foot-row">
+        <span>Davis Rens</span>
+        <a href="{SOURCE}">Source</a>
+        <a href="#top">Top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>'''
+
+
 def site_page(path, head, body, *, page_class, footer_note=''):
     def nav_link(href, label, section=None, cls=''):
         current = ' aria-current="page"' if href == path else (
@@ -127,10 +180,7 @@ def site_page(path, head, body, *, page_class, footer_note=''):
     nav = '\n      '.join((nav_link('/#theorem', 'Proofs'), nav_link('/work/', 'Work', '/work/'),
                            nav_link('/research/', 'Research', '/research/', ' class="nav-research"'),
                            nav_link('#contact', 'Contact', cls=' class="nav-pill"')))
-    pills = '\n        '.join(
-        [f'<li><a href="{url}">{label} <span aria-hidden="true">↗</span></a></li>' for label, url in PROFILES]
-        + ['<li><a href="/work/">Selected work</a></li>', '<li><a href="/research/">Research archive</a></li>'])
-    note = f'\n      <p class="foot-note">{footer_note}</p>' if footer_note else ''
+    foot = footer(footer_note)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -153,23 +203,7 @@ def site_page(path, head, body, *, page_class, footer_note=''):
   <main id="main" tabindex="-1">
 {body}
   </main>
-  <footer class="foot" id="contact">
-    <div class="page-wrap foot-cta">
-      <p class="page-kicker">Contact</p>
-      <h2 class="foot-title">Let&rsquo;s talk</h2>
-      <p class="foot-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      <ul class="pills">
-        {pills}
-      </ul>{note}
-    </div>
-    <div class="foot-bar">
-      <div class="page-wrap foot-row">
-        <span>Davis Rens &middot; Berkeley, CA</span>
-        <span>No trackers. Fonts are self-hosted. <a href="{SOURCE}">Source</a></span>
-        <a href="#top">Top <span aria-hidden="true">↑</span></a>
-      </div>
-    </div>
-  </footer>
+  {foot}
 </body>
 </html>'''
 
@@ -220,8 +254,8 @@ def work_index(origin):
 {rows}
       </ol>
       <nav class="case-pager" aria-label="More work">
-        <a class="case-pager-link" href="/research/"><span>Research archive <span aria-hidden="true">↗</span></span></a>
-        <a class="case-pager-link" href="/#contact"><span>Get in touch <span aria-hidden="true">↗</span></span></a>
+        <a class="case-pager-link" href="/research/"><span>Research archive <span aria-hidden="true">→</span></span></a>
+        <a class="case-pager-link" href="/#contact"><span>Get in touch <span aria-hidden="true">→</span></span></a>
       </nav>
     </div>'''
     return work_page(origin, '/work/', WORK_TITLE, WORK_DESCRIPTION, body)
@@ -235,7 +269,8 @@ def case_page(origin, number, case, sections):
     hero = page_hero(f'<a href="/work/">Selected work</a> / {number:02d} / {escape(field)}',
                      title, deck, metric, caption)
     evidence = '\n'.join(
-        f'        <li><a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a></li>'
+        f'        <li><a href="{escape(href)}">{escape(label)} '
+        f'<span aria-hidden="true">{"→" if href.startswith("/") else "↗"}</span></a></li>'
         for label, href in CASE_LINKS[slug])
     pagers = []
     for rel, label, index, arrow in (('prev', 'Previous case', number - 2, '←'),
@@ -246,7 +281,7 @@ def case_page(origin, number, case, sections):
                           f'<span class="page-kicker">{label}</span>'
                           f'<span>{escape(destination[2])} <span aria-hidden="true">{arrow}</span></span></a>')
     if number == len(CASES):
-        pagers.append('<a class="case-pager-link" href="/work/"><span>All case studies <span aria-hidden="true">↗</span></span></a>')
+        pagers.append('<a class="case-pager-link" href="/work/"><span>All case studies <span aria-hidden="true">→</span></span></a>')
     pager_html = '\n      '.join(pagers)
     body = f'''    <article class="case-article">
 {hero}

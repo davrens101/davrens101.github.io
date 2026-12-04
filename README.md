@@ -12,22 +12,21 @@ python3 -m http.server --directory _site 8000
 
 The builder uses only Python's standard library. It recreates its own `_site/` directory, checks each manuscript hash, and produces the Highwire metadata, the sitemap, `robots.txt`, a styled `404.html` (noindex, not in the sitemap) and the public PDF checksum file. Open `http://localhost:8000/` to preview; the HTML uses root-relative URLs. `scripts/screenshots.py CHROMIUM _site OUTPUT_DIR` captures the four named pages at two viewport sizes.
 
-The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, and the shared page metadata (title, description, canonical link, icons, Open Graph and Twitter tags, JSON-LD). Edit case narratives and their inline SVGs in `templates/work/`. The home template keeps its own copy of the profile links; change them there as well as in `PROFILES`.
+The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, the shared page metadata (title, description, canonical link, icons, Open Graph and Twitter tags, JSON-LD) and `footer()`, the contact footer that closes every page, home included. Edit case narratives and their inline SVGs in `templates/work/`.
 
 Social preview and icons are generated assets, committed so the build stays dependency free:
 
-- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, the four headline results from the home page and the portrait photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
+- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, the four headline results from the home page and a photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
 - `assets/v11/icons/` holds `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (a unit cell of rock salt). `python3 scripts/icons.py` regenerates them; it needs Pillow and is not part of the build.
 - `assets/photos/` holds the photos of Davis, cropped and resized from his own originals by `python3 scripts/photos.py <originals dir>` (AVIF and JPEG at two or three widths each; needs Pillow, not part of the build). `assets/photos/MANIFEST.md` lists the source of each crop.
 
 ### Home page (`assets/v11/`)
 
-The home page reads top to bottom as a list of results, each with a photo or a figure and a link to the evidence: a hero with a photo, one sentence and four headline results, then the company, the theorems, the evals, open source, talks and media, Berkeley, Rigetti, and contact. It is light paper and black ink. Temperature is a light motif only: a small thermometer in the header reads from 300 K at the top to 10 mK at the bottom, and each section carries its temperature in its label. Everything is plain HTML and CSS, so the content is complete without JavaScript, and nothing is hidden waiting for a scroll animation.
+The home page reads top to bottom as a list of results, each with a photo or a figure and a link to the evidence: a hero with a photo, one sentence and four headline results, then the company, the evals, the proofs, open source, Rigetti, Berkeley, talks, and contact. It is light paper and black ink. Temperature is a light motif only: a small thermometer in the header reads from 300 K at the top to 10 mK at the bottom, following each section's `data-k`. Everything is plain HTML and CSS, so the content is complete without JavaScript, and nothing is hidden waiting for a scroll animation.
 
-- `assets/v11/home.css` styles the page. `assets/v11/js/home.js` adds four small things: the header thermometer, the thermal-camera lens on the hero photo (pointer devices only), the 127-square eval grid that fills in once and can be replayed, and the theorem dial. The build writes the eval grid squares into the page (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
-- `assets/v11/js/landscape.js` is the energy-landscape schematic behind the dial, drawn on a 2D canvas and loaded when the theorem section is about a screen away. It is labelled as an illustration, not data.
+- `assets/v11/home.css` styles the page. `assets/v11/js/home.js` adds three small things: the header thermometer, the 127-square eval grid that fills in once and can be replayed, and the ceiling calculator, which evaluates the proved bound T<sub>c</sub> < 0.1827 √(λ⟨ω²⟩) for a single phonon frequency Ω, where it equals 0.1827 Ω √λ. The build writes the eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
 - `assets/v11/fonts/` holds latin variable-weight woff2 files for Bricolage Grotesque, Inter and JetBrains Mono (SIL OFL; see `OFL.txt`).
-- With `prefers-reduced-motion` the page is static: the eval grid shows its final state, the dial draws one frame per change, and smooth scrolling is off. No text sits over moving imagery.
+- With `prefers-reduced-motion` the page is static: the eval grid shows its final state, the calculator bar does not animate, and smooth scrolling is off. No text sits over moving imagery.
 - The theorem claims are limited to what the three arXiv abstracts state; the papers are sole-author preprints and are not peer reviewed.
 
 ### Case studies and research pages (`assets/v11/`)

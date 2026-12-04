@@ -1,8 +1,7 @@
 // Home page enhancements. The page is complete without this file: nothing starts hidden.
 // 1. The header thermometer cools from 300 K to 10 mK as you read down (log scale, from each section's data-k).
-// 2. A thermal-camera lens on the hero photo, for fine pointers.
-// 3. The eval grid fills once in view and on "Replay the run".
-// 4. The energy-landscape dial in the proofs section, loaded when it comes near.
+// 2. The eval grid fills once in view and on "Play again".
+// 3. The ceiling calculator: Tc < 0.1827 x Omega x sqrt(lambda), the theorem's bound for one phonon frequency.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 const nav = document.querySelector('.nav');
@@ -53,30 +52,6 @@ addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', () => { measured = false; queue(); });
 addEventListener('load', () => { measured = false; });
 
-// thermal lens
-const frame = document.querySelector('.lens-frame');
-if (frame && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  let top = null;
-  const make = () => {
-    const base = frame.querySelector('img');
-    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="thermal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .32 .82 1 1 1"/><feFuncG type="table" tableValues="0 0 .1 .48 .88 1"/><feFuncB type="table" tableValues=".12 .52 .32 0 .08 .9"/></feComponentTransfer></filter></svg>');
-    top = new Image();
-    top.className = 'lens-top';
-    top.alt = '';
-    top.setAttribute('aria-hidden', 'true');
-    top.src = base.currentSrc || base.src;
-    frame.append(top);
-  };
-  const move = (e) => {
-    const r = frame.getBoundingClientRect();
-    frame.style.setProperty('--x', `${e.clientX - r.left}px`);
-    frame.style.setProperty('--y', `${e.clientY - r.top}px`);
-  };
-  frame.addEventListener('pointerenter', (e) => { if (!top) make(); move(e); frame.classList.add('lens-on'); });
-  frame.addEventListener('pointermove', move);
-  frame.addEventListener('pointerleave', () => frame.classList.remove('lens-on'));
-}
-
 // eval grid
 const evals = document.querySelector('[data-evals]');
 if (evals) {
@@ -110,48 +85,24 @@ if (evals) {
   }
 }
 
-// energy-landscape dial
-const dial = document.querySelector('[data-dial]');
-if (dial) {
-  const canvas = dial.querySelector('canvas');
-  const input = dial.querySelector('input');
-  const out = dial.querySelector('output');
-  let scene = null, visible = false, raf = 0, last = 0;
-  const label = (v) => v >= 1
-    ? `${v.toFixed(2)} T<sub>c</sub>: one lowest state, a normal metal`
-    : `${v.toFixed(2)} T<sub>c</sub>: a ring of equal lowest states, a superconductor`;
-  const frameLoop = (now) => {
-    raf = 0;
-    if (!scene || !visible) return;
-    scene.update(Math.min(0.05, (now - last) / 1000 || 0));
-    last = now;
-    raf = requestAnimationFrame(frameLoop);
-  };
+// ceiling calculator. For a single phonon frequency Omega (in kelvin), lambda<omega^2> = lambda Omega^2,
+// so the theorem's ceiling 0.1827 sqrt(lambda<omega^2>) becomes 0.1827 Omega sqrt(lambda).
+const calc = document.querySelector('[data-calc]');
+if (calc) {
+  const l = calc.querySelector('#calc-l'), w = calc.querySelector('#calc-w');
+  const lv = calc.querySelector('#calc-lv'), wv = calc.querySelector('#calc-wv'), tc = calc.querySelector('#calc-tc');
+  const fill = calc.querySelector('.calc-fill');
+  const LOG_TOP = Math.log(500);
   const set = () => {
-    const v = Number(input.value);
-    out.innerHTML = label(v);
-    if (!scene) return;
-    scene.setS(v - 1);
-    if (calm) scene.renderOnce();
+    const lam = Number(l.value), om = Number(w.value);
+    const t = 0.1827 * om * Math.sqrt(lam);
+    lv.textContent = lam.toFixed(2);
+    wv.textContent = `${om} K`;
+    w.setAttribute('aria-valuetext', `${om} K`);
+    tc.textContent = `${t.toFixed(1)} K`;
+    fill.style.setProperty('--p', Math.min(1, Math.max(0, Math.log(t) / LOG_TOP)).toFixed(3));
   };
-  input.addEventListener('input', set);
-  const start = async () => {
-    const { createLandscape } = await import('./landscape.js');
-    scene = createLandscape(canvas, { mobile: innerWidth < 700 });
-    scene.resize();
-    set();
-    scene.renderOnce();
-    addEventListener('resize', () => { scene.resize(); scene.renderOnce(); });
-    if (!calm && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frameLoop); }
-  };
-  if ('IntersectionObserver' in window) {
-    let loading = false;
-    new IntersectionObserver((entries) => {
-      for (const en of entries) {
-        visible = en.isIntersecting;
-        if (visible && !loading) { loading = true; start(); }
-        if (visible && scene && !calm && !raf) { last = performance.now(); raf = requestAnimationFrame(frameLoop); }
-      }
-    }, { rootMargin: '200px 0px' }).observe(dial);
-  } else start();
+  l.addEventListener('input', set);
+  w.addEventListener('input', set);
+  if (l.value !== l.defaultValue || w.value !== w.defaultValue) set(); // restored form state after back/forward
 }
