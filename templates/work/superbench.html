@@ -1,0 +1,32 @@
+<section class="editorial-section">
+  <span class="section-number" aria-hidden="true">01</span>
+  <h2>Why</h2>
+  <div class="section-copy">
+    <p class="case-lede">A model that can recite physics is not yet a model that can engineer with it.</p>
+    <p>SuperBench asks frontier models to work superconducting-magnet engineering problems end to end. Every answer is computed, so a score measures the work, not what the model remembers from a paper.</p>
+  </div>
+</section>
+<section class="editorial-section">
+  <span class="section-number" aria-hidden="true">02</span>
+  <h2>How it is built</h2>
+  <div class="section-copy">
+    <ol class="steps" aria-label="How a SuperBench task is built">
+      <li><b>1</b>Write the engineering task and its inputs</li>
+      <li><b>2</b>Pin the inputs by hash, so every model sees the same bytes</li>
+      <li><b>3</b>Compute the answer with independent solvers</li>
+      <li><b>4</b>Grade each model against the computed answer</li>
+    </ol>
+    <p>80 tasks in all; 30 of them have numeric answers.</p>
+  </div>
+</section>
+<section class="editorial-section">
+  <span class="section-number" aria-hidden="true">03</span>
+  <h2>What it found</h2>
+  <div class="section-copy">
+    <p>The best of four frontier models scored 59/80 without tools. On the 30 numeric tasks it scored 9/30 without tools and 29/30 with them.</p>
+  </div>
+</section>
+<div class="scope">
+  <span class="page-kicker">Scope</span>
+  <p>Computed, synthetic tasks: answers come from solvers, not measurements. Scores are for four frontier models in November 2026.</p>
+</div>

@@ -1,28 +1,34 @@
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">01</span>
-  <h2>Problem</h2>
+  <h2>Why</h2>
   <div class="section-copy">
-    <p>A force-field library has to compute reliably before anyone can judge a model's predictions.</p>
+    <p class="case-lede">A model is only as trustworthy as the library that computes its forces and gradients.</p>
+    <p>Materials machine learning runs on a small set of shared open-source packages. A silent bug in one of them reaches every paper and product built on it.</p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">02</span>
-  <h2>What I changed</h2>
+  <h2>What merged</h2>
   <div class="section-copy">
-    <p>I fixed a numerical stability issue in the existing orb-models package and kept the change to that software problem.</p>
+    <p>In five weeks, from November to December 2026, 66 pull requests from github.com/davrens101 merged into 41 upstream repositories, mostly correctness fixes in ML code. A few:</p>
+    <ul class="steps" aria-label="Examples of merged fixes">
+      <li><b>1</b>fairchem: UMA Hessian autograd</li>
+      <li><b>2</b>MACE: PolarMACE energy, forces and stress</li>
+      <li><b>3</b>orb-models: NaN stress gradients for cells without volume</li>
+      <li><b>4</b>CHGNet: keeping the best-validation weights</li>
+      <li><b>5</b>Sentence Transformers: cosine-distance numerics</li>
+    </ul>
+    <p>Also OpenCLIP and RDKit. <a href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests">See every merged pull request <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 <section class="editorial-section">
   <span class="section-number" aria-hidden="true">03</span>
   <h2>How it was checked</h2>
   <div class="section-copy">
-    <p>The public pull request shows the patch and its checks, so the code and the behavior it addressed can be reviewed together.</p>
+    <p>The maintainers of each project merged the fixes upstream. The pull requests are public, so the code and the behavior it fixed can be read together.</p>
   </div>
 </section>
-<section class="editorial-section">
-  <span class="section-number" aria-hidden="true">04</span>
-  <h2>Outcome</h2>
-  <div class="section-copy">
-    <p>A contribution to a shared materials ML library, not a new force field, accuracy benchmark, or claim about predicted materials.</p>
-  </div>
-</section>
+<div class="scope">
+  <span class="page-kicker">Scope</span>
+  <p>Fixes to shared libraries, not new models or accuracy claims. Counts from GitHub&rsquo;s merged pull requests by davrens101, November to December 2026.</p>
+</div>
