@@ -52,7 +52,7 @@ CASES = (
       ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
     ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
      'I joined Rigetti Computing as an intern and became a Senior Quantum Engineer within two years. I worked on denser '
-     'cryogenic wiring and ran refrigerators down to 10 mK. I also built thermal models and software for those systems.',
+     'cryogenic wiring, ran refrigerators down to 10 mK and built the thermal models and software behind them.',
      (('Role', 'Quantum Materials Engineer, Intern (May to October 2024). Quantum Systems Engineer, then '
                'Senior Quantum Engineer (October 2024 to May 2026).'),
       ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
