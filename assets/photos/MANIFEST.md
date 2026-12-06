@@ -5,7 +5,8 @@ The responsive AVIF and JPEG crops come from Davis Rens's files and were made by
 | Files | Original | What the photo shows | Used on | Rights basis |
 | --- | --- | --- | --- | --- |
 | `portrait-480/816` | Selfie from Davis's files, September 2026 | Davis smiling in a dark blazer (2:3 crop) | Social card (`assets/portfolio-card.png`) | Davis's own photo of himself. |
-| `face-240/480` | Same original as `portrait` | The same photo as a square head crop | Home portrait | Davis's own photo of himself. |
+| `face-240/480` | Same original as `portrait` | The same photo as a square head crop | Social card source (`scripts/card.html`) | Davis's own photo of himself. |
+| `headshot-320/640` | Same original as `portrait` | Head-and-shoulders crop (4:5) | Home portrait | Davis's own photo of himself. |
 | `banner-640/960` | Plug and Play Silicon Valley Summit, November 2026 | Davis on stage with a microphone (16:10 crop) | Home, SuperMatics entry | Event photo from Davis's files; photographer not recorded. |
 | `stage-640/842` | Plug and Play Silicon Valley Summit, November 2026 | Davis presenting on stage; audience in silhouette | SuperMatics case study | Event photo from Davis's files; photographer not recorded. |
 | `talk-640/960` | Plug and Play Silicon Valley Summit, November 2026 | Davis speaking (16:9 crop) | Not currently displayed | Event photo from Davis's files; photographer not recorded. |
