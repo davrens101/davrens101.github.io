@@ -3,8 +3,9 @@
 @font-face{font-family:"Inter V";src:url(/assets/v11/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
-  --paper:#fafaf9; --card:#f1f1ef; --ink:#0e0e0f; --ink-2:#3d3d42; --ink-3:#5c5c63; --line:#dcdcd8;
+  --paper:#fbfaf7; --card:#f2f0ea; --ink:#151515; --ink-2:#46464c; --ink-3:#64646b; --line:#e2dfd7;
   --night:#151515; --night-2:#1f1f22; --on-night:#f6f5f1; --on-night-2:#bdbbb4; --night-line:#333336;
+  --warm:#c2492a; --cold:#1f4fd8;
   --display:"EB Garamond V","EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --sans:"Inter V",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --pad:clamp(1.25rem,4.5vw,3rem); --head:3.75rem; --radius:1rem;
@@ -21,7 +22,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 main:focus{outline:none}
 ::selection{background:var(--ink);color:var(--paper)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--cold);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:50;background:var(--ink);color:var(--paper);padding:.7rem 1rem;border-radius:.5rem;text-decoration:none;font-weight:600}
 .skip:focus{top:1rem}
 .page-wrap,.wrap{width:min(100%,76rem);margin-inline:auto;padding-inline:var(--pad)}
@@ -50,7 +51,7 @@ sub,sup{line-height:0}
 .page-hero{border-bottom:1px solid var(--line)}
 .page-hero-inner{display:grid;gap:clamp(1rem,2vw,1.5rem);padding-block:clamp(2.5rem,7vw,5.5rem) clamp(2.25rem,5vw,4rem)}
 .page-hero h1{font:600 clamp(2.5rem,6.4vw,5.5rem)/1 var(--display);letter-spacing:-.01em;max-width:18ch;text-wrap:balance}
-.page-hero h1 .dot{color:var(--ink-3)}
+.page-hero h1 .dot{color:var(--warm)}
 .page-hero-index h1{font-size:clamp(3.4rem,11vw,9rem);line-height:.92;letter-spacing:-.015em;max-width:none}
 .page-hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 4rem;flex-wrap:wrap;margin-top:clamp(.4rem,1.5vw,1.25rem)}
 .page-deck{font-size:clamp(1.1875rem,1.7vw,1.4rem);line-height:1.45;max-width:40rem;color:var(--ink-2)}
@@ -176,10 +177,11 @@ td.value{font-weight:550}
 /* FOOTER: the contact block that closes every page (markup in scripts/portfolio.py; same rules in home.css) */
 .contact{margin-top:clamp(4.5rem,9vw,7.5rem);background:var(--card);border-top:1px solid var(--line);padding-top:clamp(3rem,8vw,5.5rem)}
 .contact-grid{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem 1.5rem;align-items:start}
-.contact-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);filter:grayscale(1) contrast(1.04)}
+.contact-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
 .contact h2{font:600 clamp(2.25rem,5vw,3.5rem)/1.02 var(--display)}
 .contact .lede{font-size:1.1875rem;line-height:1.5;color:var(--ink-2)}
 .contact-copy>*+*{margin-top:.9rem}
+.contact-mail a{font:600 clamp(1.6rem,5.5vw,2.625rem)/1.1 var(--display);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em;overflow-wrap:anywhere}
 @media (max-width:639px){.contact-copy{display:contents}.contact-copy>:not(h2){grid-column:1/-1;margin-top:0}.contact h2{align-self:end}}
 @media (min-width:640px){.contact-grid{grid-template-columns:12rem minmax(0,1fr);gap:2.5rem;align-items:end}}
 @media (min-width:900px){.contact-grid{grid-template-columns:16rem minmax(0,1fr);gap:4rem}.contact .lede{font-size:1.3125rem}}

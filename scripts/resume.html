@@ -1,4 +1,7 @@
 <!doctype html>
+<!-- Source of assets/davis-rens-resume.pdf, the public resume. Serve the repository root over HTTP and print this
+     file from headless Chrome as US Letter with backgrounds and no header or footer; the README has the steps.
+     Public edits from the private resume: no phone number, no funding amounts, no partner names. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,33 +9,35 @@
 <style>
 @font-face{font-family:"EB Garamond V";src:url(../assets/v11/fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal}
 @font-face{font-family:"EB Garamond V";src:url(../assets/v11/fonts/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic}
-@page{size:letter;margin:.3in .55in .3in}
-html{font:10pt/11.3pt "EB Garamond V",Garamond,"Times New Roman",serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:letter;margin:.32in .65in .36in}
+html{font:10pt/12pt "EB Garamond V",Garamond,"Times New Roman",serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0}
 a{color:inherit;text-decoration:none}
 p,ul,h1,h2{margin:0}
 ul{padding:0;list-style:none}
 header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1pt}
-h1{font-weight:700;font-size:44pt;line-height:1;margin-top:2pt}
-.reach{text-align:right;line-height:11.3pt}
-.reach>a,.reach>span{display:block}
-h2{font-size:10.5pt;line-height:11.5pt;font-weight:700;text-transform:uppercase;border-top:1.1pt solid #000;border-bottom:.6pt solid #000;padding:.5pt 0 0;margin:4pt 0 1.5pt;break-after:avoid}
+h1{font-weight:700;font-size:49pt;line-height:1;margin-top:1pt}
+.reach{text-align:right;line-height:12pt}
+.reach a{display:block}
+h2{font-size:11pt;line-height:12pt;font-weight:700;text-transform:uppercase;border-top:1.1pt solid #000;border-bottom:.6pt solid #000;padding:.5pt 0 0;margin:1pt 0 1pt;break-after:avoid}
 .row{display:flex;justify-content:space-between;gap:12pt;break-after:avoid}
 .org{font-weight:700}
 .it{font-style:italic}
-.entry+.entry{margin-top:2pt}
-li{position:relative;padding-left:15pt;break-inside:avoid}
-li+li{margin-top:1pt}
-ul.b li::before{content:"";position:absolute;left:3pt;top:4.2pt;width:4pt;height:4pt;border-radius:50%;background:#000}
+.entry{margin-top:0}
+.entry+.entry{margin-top:1pt}
+li{position:relative;padding-left:21pt;break-inside:avoid}
+ul.b li::before{content:"";position:absolute;left:5pt;top:4pt;width:4.4pt;height:4.4pt;border-radius:50%;background:#000}
+.sub{font-weight:700;break-after:avoid}
+.plain li{padding-left:0}
 .lines p{break-inside:avoid}
-sup{line-height:0;font-size:70%}
+sub{font-size:.75em;line-height:0}
 </style>
 </head>
 <body>
 <header>
   <h1>Davis Rens</h1>
   <p class="reach">
-    <span><a href="mailto:davisrens@gmail.com">davisrens@gmail.com</a></span>
+    <a href="mailto:davisrens@gmail.com">davisrens@gmail.com</a>
     <a href="https://davrens101.github.io/">davrens101.github.io</a>
     <a href="https://www.linkedin.com/in/davisrens/">linkedin.com/in/davisrens/</a>
     <a href="https://github.com/davrens101">github.com/davrens101</a>
@@ -40,66 +45,117 @@ sup{line-height:0;font-size:70%}
 </header>
 
 <h2>Summary</h2>
-<p>Physicist and AI research engineer who builds RL environments, evals and training runs for scientific AI, and reports what fails. Directed training of about 195 weight sets across about 17 model families (about 70 A100-hours, plus H200, H100 and B200 runs). Co-founded SuperMatics (acquired November 2026); directs AI coding agents (7,300+ sessions in 29 days) under independent checks.</p>
+<p>Physicist and AI engineer working across the materials-discovery loop: predicting materials (first-principles theory, ML property models), synthesizing them, identifying what formed by XRD, and building verifiable evals and RL environments that check each step. Co-founded SuperMatics (acquired November 2026), built its AI platform for superconducting materials and hardware, and led contract work with a national lab, a leading AI-chip company and quantum startups. Before that, rose from intern to Senior Quantum Engineer at Rigetti in two years, depositing thin films, running dilution refrigerators down to 10 mK, and building cryogenic hardware, thermal models and telemetry-driven ML for superconducting quantum computers. Recent sole-author arXiv preprints on the Holstein model and Eliashberg theory, and 65 merged pull requests, mostly correctness fixes, across 40 open-source ML and scientific projects, including CHGNet, MACE and fairchem.</p>
 
 <h2>Experience</h2>
 <div class="entry">
-  <p class="row"><span><span class="org">Independent AI Research</span></span><span class="it">Berkeley, CA</span></p>
-  <p class="row it"><span>AI Research Engineer</span><span>December 2026 to present</span></p>
-  <ul class="b">
-    <li>Built a lab-safety RL environment graded on hidden physical state, with prompt-injection faults on instrument screens; scripted policies showed a task-only reward ranks reckless above careful.</li>
-    <li>Turned a private scientific-Python repository's history into verifiable RL bug-fix tasks: mined 3,035 commits, replayed 418 candidates in pinned containers, kept 127 that qualified; 101 pass reverse-patch, no-op and baseline-rerun controls with a valid baseline.</li>
-  </ul>
-</div>
-<div class="entry">
-  <p class="row"><span><span class="org">SuperMatics Inc.</span> &middot; AI platform for superconducting materials and hardware, acquired November 2026</span><span class="it">Berkeley, CA</span></p>
+  <p class="row"><span class="org">SuperMatics Inc.</span><span class="it">Berkeley, CA</span></p>
   <p class="row it"><span>Co-Founder &amp; Chief Scientific Officer</span><span>February 2026 to November 2026</span></p>
   <ul class="b">
-    <li>Beat published Matbench results on 3 of 4 held-out tasks (calculated phonon peaks: MAE 23.7 vs 28.8 cm<sup>-1</sup> for MEGNet) by fully fine-tuning MACE-MPA-0 and Orb-v3 foundation potentials (3 seeds, 4 tasks, about 36 A100-hours); tied the fourth; not submitted.</li>
-    <li>Beat a retrained DeLFT tagger by 7.0 points F1 on materials entity extraction (0.772 vs 0.702 on 32 held-out documents; 95% CI 4.7 to 9.5, Holm-corrected) with fine-tuned MatSciBERT and MatBERT-CRF ensembles (about 14 runs, about 7 A100-hours).</li>
-    <li>Fully fine-tuned Qwen3-1.7B-Base to write crystal structures (23,880 openly licensed structures, one A100, 66 min): 91.7% valid on held-out compositions, 0 confirmed novel hits through a frozen physics funnel, so the verdict was do not promote.</li>
-    <li>Designed SuperBench, 80 computed superconducting-magnet engineering tasks with hash-pinned inputs and independent solvers: the best of four frontier models scored 59/80 tool-free; on the 30 numeric tasks, 9/30 tool-free vs 29/30 with tools.</li>
-    <li>Beat published predictions of a fine-tuned GPT-3.5 (SynthGPT) on held-out top-5 precursor recommendation (0.936 vs 0.863, n&nbsp;=&nbsp;2,107, Holm-corrected) with per-precursor logistic classifiers and a dynamic-programming composer, on CPU.</li>
-    <li>Beat library-default Roost and CrabNet on a superconductor-Tc benchmark (MAE 4.48 K vs 6.94 K and 6.77 K, random-split test), then showed the margin vanishes on unseen chemical systems and promoted 0 of 3 finalists.</li>
+    <li>Built verifiable evals and RL environments for scientific AI agents: 127 pinned code-repair tasks mined from scientific software, with host-side grading, hidden tests and fresh-image replay (101 passing so far), and a Quantum ESPRESSO/EPW electron-phonon environment with Pb and MgB<sub>2</sub> reference calculations.</li>
+    <li>Built an XRD phase-identification model and its data pipeline (simulated reference patterns from Materials Project and COD, measured scans with refinement labels, per-source license records, bootstrap intervals), benchmarked on measured scans against a frontier LLM given the same candidate phases.</li>
+    <li>Built the physical AI platform for superconducting hardware: models predict material properties, propose manufacturable synthesis routes, and simulate finished wire, coils and cables before anything is built.</li>
+    <li>Designed a flexible quantum-computing cable with about 1,000x lower modeled passive heat load per line than standard semi-rigid coax at the sub-kelvin stages (modeled, not built).</li>
+    <li>Built the multi-agent research engine behind the platform: AI agents write code, proofs and drafts, gated by independent executable checks, interval certificates and Lean 4.</li>
+    <li>Led technical contract work: cryogenic thermal modeling for a national lab, an R&amp;D statement of work with a leading AI-chip company, and modeling work for quantum-computing startups.</li>
+    <li>Set technical architecture and strategy, working back from what conductors and magnets must deliver (current, field, temperature and cost), built the partner and customer network, and helped raise funding; SuperMatics was acquired in November 2026.</li>
   </ul>
 </div>
 <div class="entry">
-  <p class="row"><span><span class="org">Rigetti Computing</span></span><span class="it">Fremont, CA</span></p>
-  <p class="row it"><span>Quantum Materials Engineer Intern to Senior Quantum Engineer in two years</span><span>May 2024 to May 2026</span></p>
+  <p class="row"><span class="org">Rigetti Computing</span><span class="it">Fremont, CA</span></p>
+  <p class="row it"><span>Quantum Systems Engineer, then Senior Quantum Engineer</span><span>October 2024 to May 2026</span></p>
   <ul class="b">
-    <li>Built ML and physics models on live dilution-refrigerator telemetry that predicted thermal performance and flagged anomalies, validated them in fridge experiments, and used them to steer hardware, maintenance and build decisions.</li>
-    <li>Took high-density cabling from concept through vendor procurement, working directly with fridge and cabling vendors; co-developed multi-dilution-unit fridges carrying more control lines than the roughly 140-qubit modeled limit of one Bluefors XLD1000-SL.</li>
-    <li>Ran dilution-refrigerator cooldowns, wiring and installs, deposited thin films by e-beam evaporation and ALD, and built fridge-readiness, scheduling and ERP/MES-style workflow tools.</li>
+    <li>Developed novel cryogenic hardware for denser superconducting qubit systems, taking high-density cabling and control-line integration from concept and evaluation through procurement, working directly with fridge, cabling and component vendors, cutting thermal load and adding scaling headroom.</li>
+    <li>Co-developed multi-dilution-unit fridge architectures, with mixing chambers at different temperatures, to carry more control lines than the roughly 140-qubit modeled limit of a single Bluefors XLD1000-SL with semi-rigid coax (APS 2026).</li>
+    <li>Deposited thin films by electron-beam evaporation and atomic layer deposition for superconducting device fabrication.</li>
+    <li>Built ML and physics models on live dilution refrigerator telemetry to predict thermal performance, flag anomalies and guide hardware, maintenance and build decisions.</li>
+    <li>Led cryogenic operations across platforms: ran dilution-refrigerator cooldowns, wiring and component installs, and built the systems for fridge readiness, maintenance, scheduling and lab execution.</li>
+    <li>Built internal cryogenic workflow software and ERP/MES-style tools that cut coordination overhead and informed major hardware, process and planning decisions.</li>
+    <li>Validated thermal models in dilution refrigerator experiments; supported Rigetti&rsquo;s external programs onsite at Fermilab/SQMS and in Washington, D.C. on national quantum funding and infrastructure.</li>
+  </ul>
+  <p class="row it"><span>Quantum Materials Engineer, Intern</span><span>May 2024 to October 2024</span></p>
+  <ul class="b">
+    <li>Rebuilt Rigetti&rsquo;s cryogenic thermal-modeling suite as a maintainable Python workflow grounded in live telemetry, calibration factors and measured behavior.</li>
+    <li>Ran simulation sweeps of heat-load margins and scaling bottlenecks that informed build planning and procurement.</li>
   </ul>
 </div>
 
 <h2>Research Experience</h2>
 <div class="entry">
-  <p class="row"><span class="org">Lawrence Berkeley National Laboratory, Khalid Group</span><span class="it">Nanotechnology Researcher &middot; March 2022 to August 2024</span></p>
+  <p class="row"><span class="org">Lawrence Berkeley National Laboratory, Khalid Group</span><span class="it">Berkeley, CA</span></p>
+  <p class="row it"><span>Nanotechnology Researcher</span><span>March 2022 to August 2024</span></p>
   <ul class="b">
-    <li>Built Rust and Python pipelines with PyTorch models for feature extraction and anomaly triage, replacing spreadsheet analysis; ran COMSOL and CFD simulations of carbon-nanotube devices and characterized them by Raman, FTIR and SEM.</li>
+    <li>Built Rust and Python pipelines with PyTorch models for feature extraction and anomaly triage, replacing spreadsheet analysis.</li>
+    <li>Ran CFD and multiphysics simulations (COMSOL) of carbon nanotube devices and nanomechanisms, designed them in CAD, characterized them with Raman, FTIR and SEM, and planned follow-up experiments with graduate researchers and mentored undergraduates.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="row"><span class="org">College of Chemistry, Yang Group</span><span class="it">Berkeley, CA</span></p>
+  <p class="row it"><span>Researcher, Inorganic &amp; Nanomaterials Chemistry</span><span>October 2023 to May 2024</span></p>
+  <ul class="b">
+    <li>Synthesized semiconductor and iron-based nanoparticles and nanodots for energy and carbon-sequestration applications, using glovebox and Schlenk air-sensitive workflows with UV-Vis and IR characterization.</li>
+    <li>Contributed experimental results to an iron nanoparticle nanozyme project now in manuscript preparation; mentored junior undergraduates in lab workflows and troubleshooting.</li>
   </ul>
 </div>
 
 <h2>Publications &amp; Preprints</h2>
-<p>Sole author of three arXiv preprints on the Eliashberg and Holstein models (<a href="https://arxiv.org/abs/2611.20496">2611.20496</a>, <a href="https://arxiv.org/abs/2611.21773">2611.21773</a>, <a href="https://arxiv.org/abs/2612.03342">2612.03342</a>), posted 16 November to 2 December 2026 with AI drafting disclosed; two carry machine-checked Lean components.</p>
+<div class="lines">
+  <p class="sub">Sole Author</p>
+  <p>Bare oscillator cutoffs, clustering and thermodynamic limits in the Holstein model (<a href="https://arxiv.org/abs/2612.03342">arXiv:2612.03342</a>)</p>
+  <p>Sharp bounds on the Eliashberg critical temperature: a comparison principle, convexity in the spectrum, and the Kiessling-Altshuler-Yuzbashyan conjectures (<a href="https://arxiv.org/abs/2611.20496">arXiv:2611.20496</a>)</p>
+  <p>Hidden convexity of the Eliashberg condensation energy: existence, uniqueness and continuity of the superconducting state (<a href="https://arxiv.org/abs/2611.21773">arXiv:2611.21773</a>)</p>
+  <p>Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model (Zenodo, <a href="https://doi.org/10.5281/zenodo.24406996">doi:10.5281/zenodo.24406996</a>)</p>
+  <p class="sub">First Author</p>
+  <p>Thermal Partitioning for Superconducting Processors: Modeling and Operation of Dilution Refrigerators (Manuscript in Preparation)</p>
+  <p>Self-Healing Polydopamine-Coated Fe<sub>3</sub>O<sub>4</sub> Nanozymes Sustain Peroxidase-Like Activity through Balanced Redox Regeneration (Manuscript in Preparation)</p>
+  <p class="sub">Co-Author</p>
+  <p>Increasing the Number of Control Lines in Multiple Dilution Unit Fridges (<a href="https://meetings-archive.aps.org/smt/2026/mar-u15/10">APS Global Physics Summit 2026, session MAR-U15</a>; with M. Field, M. Vahidpour, J. Mutus, A. Bestwick)</p>
+</div>
+
+<h2>Talks, Media &amp; Writing</h2>
+<ul class="b">
+  <li>Recorded podcast and media interviews, airing 2026 to 2027: Physics World Weekly (IOP Publishing), Data Center Revolution, Data Center Dynamics.</li>
+  <li>Presented SuperMatics at the Plug and Play Silicon Valley Summit (Sunnyvale, November 2026) and at Plug and Play NeoCity (Kissimmee, FL) as one of 11 startups in its Semiconductor Accelerator Batch 4.</li>
+  <li>2nd place, Berkeley Gateway Accelerator Quantum Pitch Night.</li>
+  <li>Op-ed, &ldquo;The AI Boom Needs Superconducting Wire, Not Another Record,&rdquo; RealClearEnergy (October 2026); essays at The Last Material (<a href="https://davisrens.substack.com/">davisrens.substack.com</a>).</li>
+</ul>
 
 <h2>Open-Source Contributions</h2>
-<p>66 merged pull requests into 41 upstream repositories in five weeks (November to December 2026), from github.com/davrens101, mostly correctness fixes in ML code: fairchem (UMA Hessian autograd), MACE (PolarMACE energy, forces and stress), orb-models (NaN stress gradients), CHGNet (best-validation weights), Sentence Transformers (cosine-distance numerics), OpenCLIP, RDKit and xrayutilities.</p>
+<p>65 merged pull requests across 40 upstream repositories, mostly correctness fixes in ML and scientific software (<a href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests">github.com/davrens101</a>).</p>
+<ul class="b">
+  <li>Materials ML: fixed empty-label losses and energy-metric weighting in CHGNet, force and stress accounting in MACE, NaN stress gradients in Orbital Materials&rsquo; orb-models, and Hessian autograd for UMA in Meta&rsquo;s fairchem.</li>
+  <li>X-ray diffraction: scattering-factor and peak-fitting fixes across 6 merged pull requests in the xrayutilities diffraction library.</li>
+  <li>ML and quantum: distillation loss handling in OpenCLIP, cosine-distance numerics in Sentence Transformers, backward trajectory probabilities in torchgfn, candidate selection in BayBE&rsquo;s BoTorch integration, and gate and noise-model bugs in Amazon Braket, Qibo and Mitiq.</li>
+</ul>
 
-<h2>Education &amp; Leadership</h2>
+<h2>Education</h2>
 <div class="entry">
-  <p class="row"><span><span class="org">University of California, Berkeley</span> &middot; B.S. Chemistry &amp; B.A. Physics, completed in three years</span><span class="org">August 2021 to May 2024 &middot; GPA 4.0</span></p>
-  <p>Regents&rsquo; and Chancellor&rsquo;s Scholar &middot; Highest Honors &amp; Distinction, College of Chemistry &middot; Seaborg Outstanding Research</p>
-  <p><span class="org">STAR (Space Technologies and Rocketry), Propulsion Team Lead</span> &middot; October 2021 to May 2024: led a 16-person team developing and simulating a liquid-propellant rocket engine; directed CFD meshing and solver decisions to cut runtime.</p>
+  <p class="row"><span class="org">University of California, Berkeley</span><span class="org">August 2021 to May 2024</span></p>
+  <p class="row"><span>B.S. Chemistry &amp; B.A. Physics, completed in three years</span><span class="org">GPA: 4.0</span></p>
+  <p>Regents&rsquo; and Chancellor&rsquo;s Scholar &middot; Highest Honors &amp; Distinction, College of Chemistry &middot; Undergraduate Research Award</p>
 </div>
 
 <h2>Skills</h2>
 <div class="lines">
-  <p><span class="org">ML &amp; AI:</span> Python &middot; PyTorch &middot; Hugging Face &middot; LoRA SFT, rejection sampling, full fine-tuning (Qwen3, MACE, Orb-v3, MatSciBERT) &middot; RL environments and reward design &middot; Held-out evals and contamination audits &middot; XGBoost &middot; Multi-agent orchestration</p>
-  <p><span class="org">Infrastructure:</span> Docker &middot; GCP, Azure, RunPod, Modal (A100, H100, H200, B200) &middot; PostgreSQL/pgvector &middot; Git and CI &middot; Rust</p>
-  <p><span class="org">Physics &amp; Simulation:</span> Eliashberg theory &middot; Cryogenic thermal modeling &middot; COMSOL &middot; CFD &middot; Interval arithmetic &middot; Lean 4</p>
-  <p><span class="org">Experimental:</span> Thin-film deposition (e-beam, ALD) &middot; Dilution-refrigerator operations &middot; Raman &middot; FTIR &middot; SEM</p>
+  <p>Machine Learning &amp; AI: PyTorch &middot; ML property prediction and interatomic potentials &middot; Evals and verifiable environments for scientific AI agents &middot; Multi-agent LLM research systems &middot; Verification of AI output (executable checks, Lean 4) &middot; Bayesian optimization</p>
+  <p>Physics &amp; Simulation: First-principles workflows (Quantum ESPRESSO, EPW) &middot; Eliashberg and lattice pairing theory &middot; Cryogenic thermal modeling &middot; COMSOL &middot; CFD &middot; Certified interval-arithmetic computation</p>
+  <p>Experimental: Thin-film deposition (e-beam evaporation, ALD) &middot; Dilution-refrigerator cooldowns, wiring and installs &middot; XRD &middot; TEM &middot; SEM/EDX &middot; XPS &middot; AFM &middot; STM/STS &middot; PPMS &middot; Raman &middot; FTIR &middot; UV-Vis &middot; Nanomaterials synthesis (glovebox/Schlenk)</p>
+  <p>Software: Python &middot; Rust &middot; MATLAB &middot; Git and CI &middot; Data pipelines and provenance &middot; Workflow automation &middot; ERP/MES-style tools</p>
+</div>
+
+<h2>Leadership &amp; Additional</h2>
+<div class="entry">
+  <p class="row"><span class="org">STAR (Space Technologies and Rocketry)</span><span class="it">Berkeley, CA</span></p>
+  <p class="row it"><span>Propulsion Team Lead</span><span>October 2021 to May 2024</span></p>
+  <ul class="b">
+    <li>Led a 16-person team developing and simulating a liquid-propellant rocket propulsion system, directing CFD meshing and solver decisions to cut runtime while preserving design-relevant accuracy.</li>
+    <li>Coordinated test planning, safety documentation and technical execution, and helped secure funding for propulsion testing.</li>
+  </ul>
+</div>
+<div class="lines">
+  <p>Awards: Glenn T. Seaborg Outstanding Research &middot; BPURS &middot; Berkeley Physics Tournament Winner &middot; Academic Excellence Scholarship</p>
+  <p>Leadership: Berkeley Board of Regents &middot; Society of Physics Students Mentor</p>
+  <p>Languages: Spanish (professional working) &middot; Mandarin (limited working) &middot; ASL (beginner)</p>
 </div>
 </body>
 </html>

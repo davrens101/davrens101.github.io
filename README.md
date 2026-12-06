@@ -16,19 +16,18 @@ The home page is maintained in `templates/home.html`. `scripts/portfolio.py` def
 
 Social preview and icons are generated assets, committed so the build stays dependency free:
 
-- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, four of the proof numbers from the home page and a black-and-white photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
-- `assets/davis-rens-resume.pdf` is the public one-page resume linked from the header, the hero and the footer. Its source is `scripts/resume.html`, a public cut of the master resume: no phone number, and only lines cleared for public release. Edit it directly; keep it to one page with no comments. To regenerate, serve the repository root over HTTP and print that page from headless Chrome to a US Letter PDF with backgrounds and no header or footer.
+- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, the four headline results from the home page and a photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
+- `assets/davis-rens-resume.pdf` is the public resume linked from the header, the hero and the footer. Its source is `scripts/resume.html`. To regenerate, serve the repository root over HTTP and print that page from headless Chrome to a US Letter PDF with backgrounds and no header or footer.
 - `assets/v11/icons/` holds `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (a unit cell of rock salt). `python3 scripts/icons.py` regenerates them; it needs Pillow and is not part of the build.
 - `assets/photos/` holds the photos of Davis, cropped and resized from his own originals by `python3 scripts/photos.py <originals dir>` (AVIF and JPEG at two or three widths each; needs Pillow, not part of the build). `assets/photos/MANIFEST.md` lists the source of each crop.
 
 ### Home page (`assets/v11/`)
 
-The home page is built to be read in a minute: a hero with the name, one line, a sentence of range, links (resume PDF, GitHub, LinkedIn, papers) and five proof numbers that link to their evidence; a range section with four sides (lab and hardware, models and training, evals and RL, founder) and three working habits; selected work as rows that lead with the outcome and label what kind of number it is (computed, held-out, simulator, merged, hardware, preprint); a reward toy; the three preprints; an experience timeline; talks and writing; and the contact footer. It is black ink on near-white paper, set in EB Garamond for headings and Inter for text, like the resume.
+The home page is a resume in reading order: a hero with a photo, one sentence, the status line and links (resume PDF, email, GitHub, Google Scholar); four headline results; an experience timeline (SuperMatics, the preprints, Rigetti, Berkeley Lab, UC Berkeley), each entry with dates, a few plain bullets and a link to the evidence; four selected-work cards with small figures; talks and writing with event photos; skills; and the contact footer. It is light paper and black ink, set in EB Garamond for headings and Inter for text.
 
-- `assets/v11/home.css` styles the page. Everything is static and visible without JavaScript; there are no scroll animations.
-- `assets/v11/js/reward.js` runs the toy in the Play section: two scripted agents, scored by a task-only reward or by a grader that reads hidden state. The numbers are illustrative and the page says so. The script is deferred, has no dependencies and skips its step animation under `prefers-reduced-motion`. Without it, the toy reads as a static example.
-- The build writes the 127 eval grid squares into the RL environments case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
+- `assets/v11/home.css` styles the page. There is no home-page JavaScript. The build writes the 127 eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
 - `assets/v11/fonts/` holds latin variable-weight woff2 files for EB Garamond (upright and italic) and Inter (SIL OFL; see `OFL.txt`). The italic is used only by the resume source. Every page uses just these two families.
+- Small photos and cards fade in as they scroll into view, using CSS scroll-driven animations only where the browser supports them and only without `prefers-reduced-motion`. Otherwise everything is static and visible. No text sits over moving imagery.
 - The theorem claims are limited to what the three arXiv abstracts state; the papers are sole-author preprints and are not peer reviewed.
 
 ### Case studies and research pages (`assets/v11/`)

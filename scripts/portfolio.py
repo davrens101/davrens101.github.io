@@ -2,17 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist and AI research engineer for science'
-HOME_DESCRIPTION = ('Davis Rens is a physicist and AI research engineer in Berkeley. He built quantum hardware at Rigetti, '
-                    'co-founded an AI-for-materials company acquired in November 2026, and trains models and builds evals '
-                    'and RL environments for scientific AI.')
+HOME_TITLE = 'Davis Rens | Physicist and founder, AI for science'
+HOME_DESCRIPTION = ('Physicist and founder in Berkeley, open to research roles in AI for materials and science. Co-founded '
+                    'SuperMatics, an AI company for superconductors, acquired nine months later. Before that, quantum hardware at Rigetti.')
 WORK_TITLE = 'Selected work | Davis Rens'
-WORK_DESCRIPTION = ('Eight case studies: a physics benchmark for frontier models, fine-tuned materials models, RL environments '
-                    'with hidden-state graders, 66 merged open-source fixes, quantum hardware, preprints, a startup and applied ML.')
+WORK_DESCRIPTION = ('Six case studies: scientific AI evals, an AI startup for superconductors, applied machine learning, '
+                    'open source, mathematical physics and quantum hardware.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, physicist and AI research engineer, beside a photo of him, with four results: founding to '
-             'acquisition in under a year, intern to Senior Quantum Engineer in 2 years, about 195 models trained, '
-             '66 merged pull requests.')
+IMAGE_ALT = ('Davis Rens, physicist and founder, beside a photo of him smiling, with four results: acquired in 9 months, '
+             'intern to Senior Quantum Engineer in 2 years, 3 sole-author preprints, 65 merged pull requests.')
 
 # Profiles for the Person markup. The footer closing every page, home included, shows the first
 # three as pills with Substack, and the rest as plain links.
@@ -23,7 +21,7 @@ PROFILES = (
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
 )
 SUBSTACK = 'https://davisrens.substack.com/'
-MERGED_PRS = 'https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&type=pullrequests'
+EMAIL = 'davisrens@gmail.com'
 RESUME = '/assets/davis-rens-resume.pdf'
 SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -32,41 +30,14 @@ ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
 FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                  '  <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
-# Outcome order: evals, training, RL environments, open source, hardware, theory, the company, early ML.
+# Evals first, then the company, applied machine learning, open source, theory and hardware.
 CASES = (
-    ('superbench', 'Evals', 'SuperBench: a physics benchmark for frontier models',
-     'I designed SuperBench: 80 superconducting-magnet engineering tasks with computed answers, hash-pinned inputs '
-     'and independent solvers. The best of four frontier models scored 59/80 without tools.',
-     (('Role', 'Designer, at SuperMatics'), ('Dates', 'November 2026'),
-      ('Stack', 'Python, independent solvers, SHA-256 pinning'))),
-    ('matbench', 'Models and training', 'Fine-tuned foundation potentials past published Matbench results',
-     'I fully fine-tuned two materials foundation models, MACE-MPA-0 and Orb-v3, on four held-out Matbench tasks. '
-     'They beat the published results on three and tied the fourth.',
-     (('Role', 'Chief Scientific Officer, SuperMatics'), ('Dates', 'November 2026'),
-      ('Stack', 'PyTorch, MACE, Orb-v3, A100'))),
-    ('verified-research-agents', 'RL environments', 'RL environments that grade what the agent cannot see',
-     'Environments for training and testing scientific AI agents, graded outside the agent: a simulated lab-safety '
-     'environment scored on hidden physical state, and coding tasks replayed from real scientific software.',
-     (('Role', 'Independent AI research'), ('Dates', 'December 2026'),
-      ('Stack', 'Python, Docker, simulators, regression tests'))),
-    ('orb-models', 'Open source', '66 merged fixes across the scientific-ML stack',
-     'In five weeks, 66 pull requests from github.com/davrens101 merged into 41 upstream repositories, mostly '
-     'correctness fixes in the libraries that materials machine learning runs on.',
-     (('Role', 'Open-source contributor'), ('Dates', 'November 2026 to December 2026'),
-      ('Stack', 'Python, PyTorch, fairchem, MACE, orb-models, CHGNet, RDKit'))),
-    ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
-     'From intern to Senior Quantum Engineer in two years. At Rigetti Computing I worked on the cryogenic hardware that '
-     'superconducting quantum computers run inside: denser wiring, fridge operations, and the models and software behind them, down to 10 mK.',
-     (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
-               'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
-      ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
-    ('eliashberg-bound', 'Mathematical physics', 'A sharp bound on pairing onset in the isotropic Eliashberg model',
-     'I independently proved a ceiling that physicists had conjectured on pairing onset for a given electron-phonon coupling: '
-     'the sharp bound posed by Kiessling, Altshuler and Yuzbashyan, plus their Conjecture 3, in the isotropic phonon '
-     'Eliashberg model with no Coulomb repulsion. Lean covers the finite core only.',
-     (('Role', 'Sole author, arXiv preprint'), ('Dates', 'November 2026'),
-      ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
-    ('supermatics', 'AI startup', 'SuperMatics: from founding to acquisition in under a year',
+    ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
+     'Tests that show whether an AI agent really did the science. At SuperMatics I built them from real scientific '
+     'software: 127 pinned tasks, 101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
+     (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
+      ('Location', 'Berkeley, CA'))),
+    ('supermatics', 'AI startup', 'SuperMatics: from zero to acquisition in nine months',
      'I co-founded SuperMatics in February 2026 to design superconducting materials and hardware in software, before '
      'anything is made. As Chief Scientific Officer I built its AI platform and led its science until it was acquired in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
@@ -75,43 +46,55 @@ CASES = (
      'I built ML pipelines that flag unusual nanotube-device measurements for review, replacing spreadsheet analysis with Rust, Python and PyTorch.',
      (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
       ('Stack', 'Rust, Python, PyTorch, COMSOL'))),
+    ('orb-models', 'Open source', 'A numerical stability fix in orb-models',
+     'I contributed a fix to Orbital Materials’ open-source force-field library, keeping training gradients finite for molecular cells without volume.',
+     (('Role', 'Open-source contributor'), ('Dates', 'November 9, 2026'),
+      ('Stack', 'Python, PyTorch, Force fields'))),
+    ('eliashberg-bound', 'Mathematical physics', 'A sharp bound on pairing onset in the isotropic Eliashberg model',
+     'I independently proved a ceiling that physicists had conjectured on pairing onset for a given electron-phonon coupling: '
+     'the sharp bound posed by Kiessling, Altshuler and Yuzbashyan, plus their Conjecture 3, in the isotropic phonon '
+     'Eliashberg model with no Coulomb repulsion. Lean covers the finite core only.',
+     (('Role', 'Sole author, arXiv preprint'), ('Dates', 'November 2026'),
+      ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
+    ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
+     'From intern to Senior Quantum Engineer in two years. At Rigetti Computing I worked on the cryogenic hardware that '
+     'superconducting quantum computers run inside: denser wiring, fridge operations, and the models and software behind them, down to 10 mK.',
+     (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
+               'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
+      ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
 )
 
 CASE_OUTCOMES = {
-    'superbench': 'Designed 80 computed engineering tasks for frontier models. Best of four: 59/80 without tools; on the numeric tasks, 9/30 without tools and 29/30 with them.',
-    'matbench': 'Fine-tuned MACE-MPA-0 and Orb-v3 past published results on 3 of 4 held-out Matbench tasks, and tied the fourth.',
-    'verified-research-agents': 'A lab-safety environment graded on hidden physical state, and 101 coding tasks that survive replay controls.',
-    'orb-models': '66 merged pull requests in 41 upstream repositories in five weeks, mostly correctness fixes.',
-    'rigetti-cryogenics': 'Rose from intern to Senior Quantum Engineer in two years, on the cryogenic hardware, operations and models behind superconducting quantum computers.',
-    'eliashberg-bound': 'Proved a ceiling physicists had conjectured on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
-    'supermatics': 'Co-founded an AI company for superconductors, built its AI platform and led its science until it was acquired in under a year.',
+    'verified-research-agents': 'Evals that show whether an AI agent really did the science: 127 pinned tasks, 101 passing in fresh-container replay.',
+    'supermatics': 'Co-founded an AI company for superconductors, built its AI platform and led its science until it was acquired nine months later.',
     'berkeley-lab-ml': 'Built ML pipelines that flag unusual device measurements, replacing spreadsheet analysis.',
+    'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
+    'eliashberg-bound': 'Proved a ceiling physicists had conjectured on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
+    'rigetti-cryogenics': 'Rose from intern to Senior Quantum Engineer in two years, on the cryogenic hardware, operations and models behind superconducting quantum computers.',
 }
 
 CASE_HEROES = {
-    'superbench': ('59/80', 'Best of four frontier models, tool-free, on computed tasks'),
-    'matbench': ('3 of 4', 'Held-out Matbench tasks beaten by the fine-tunes; the fourth tied'),
-    'verified-research-agents': ('101', 'Coding tasks passing reverse-patch, no-op and baseline-rerun controls'),
-    'orb-models': ('66', 'Merged pull requests across 41 upstream repositories'),
-    'rigetti-cryogenics': ('2 years', 'From intern to Senior Quantum Engineer'),
-    'eliashberg-bound': ('0.1827', 'The sharp constant in the proved ceiling. Preprint, sole author'),
-    'supermatics': ('< 1 year', 'From founding in February 2026 to acquisition in November 2026'),
+    'verified-research-agents': ('101/127', 'Pinned tasks passing in fresh-container replay'),
+    'supermatics': ('9 months', 'From founding in February 2026 to acquisition in November 2026'),
     'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
+    'orb-models': ('65', 'Merged pull requests across 40 upstream repositories'),
+    'eliashberg-bound': ('0.1827', 'The sharp constant in the proved ceiling. Preprint, sole author'),
+    'rigetti-cryogenics': ('2 years', 'From intern to Senior Quantum Engineer'),
 }
 
-# Evidence and related reading before the next-case link. Rigetti, SuperBench and the RL environments have no
-# public artifact, so the home page entries are the closest evidence.
+# Evidence and related reading before the next-case link. Rigetti has no public
+# artifact, so the role on the home page is the closest evidence. The evals
+# case links no SuperMatics code.
 CASE_LINKS = {
-    'superbench': (('SuperBench on the home page', '/#case-superbench'), ('Evals on the home page', '/#evals')),
-    'matbench': (('Matbench leaderboard', 'https://matbench.materialsproject.org/'), ('Models and training on the home page', '/#models')),
-    'verified-research-agents': (('Try the reward toy', '/#play'), ('Evals on the home page', '/#evals')),
-    'orb-models': (('Every merged pull request', MERGED_PRS),
-                   ('Example: orb-models pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181')),
-    'rigetti-cryogenics': (('Rigetti career entry', '/#rigetti'), ('Resume (PDF)', RESUME)),
-    'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
-                         ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
+    'verified-research-agents': (('SuperMatics on the home page', '/#supermatics'), ('Evals on the home page', '/#evals'),
+                                 ('Public research archive', '/research/')),
     'supermatics': (('SuperMatics on the home page', '/#supermatics'), ('Talks and writing', '/#talks')),
     'berkeley-lab-ml': (('Berkeley Lab career entry', '/#lbl'), ('Research archive', '/research/')),
+    'orb-models': (('Evidence: pull request #181', 'https://github.com/orbital-materials/orb-models/pull/181'),
+                   ('Research archive', '/research/')),
+    'eliashberg-bound': (('Evidence: paper and verification', '/research/eliashberg-tc-bounds/'),
+                         ('arXiv abstract', 'https://arxiv.org/abs/2611.20496')),
+    'rigetti-cryogenics': (('Rigetti career entry', '/#rigetti'), ('Research archive', '/research/')),
 }
 
 
@@ -132,10 +115,7 @@ def metadata(origin, path, title, description, *, person=False):
     if person:
         structured = {
             '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'AI research engineer'],
-            'description': HOME_DESCRIPTION, 'image': origin + '/assets/photos/portrait-816.jpg',
-            'knowsAbout': ['Machine learning for materials', 'Reinforcement learning environments', 'AI evaluation',
-                           'Superconductivity', 'Cryogenics', 'Quantum computing hardware'],
+            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'AI engineer'],
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
             'sameAs': [url for _, url in PROFILES],
         }
@@ -166,7 +146,8 @@ def footer(note=''):
       </figure>
       <div class="contact-copy">
         <h2>Let&rsquo;s talk.</h2>
-        <p class="lede">LinkedIn is the fastest way to reach me.</p>
+        <p class="lede">Email is the fastest way to reach me.</p>
+        <p class="contact-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <p class="contact-base">Based in Berkeley, CA.</p>
         <ul class="pills">
           {pills}
@@ -201,7 +182,7 @@ def site_page(path, head, body, *, page_class, footer_note=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf9">
+  <meta name="theme-color" content="#fbfaf7">
   {head}
   {FONT_PRELOADS}
   <link rel="stylesheet" href="/assets/v11/pages.css">
