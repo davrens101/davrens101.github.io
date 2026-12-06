@@ -1,0 +1,71 @@
+/* Shared typography and layout, followed by the homepage's resume entries. */
+@font-face{font-family:"EB Garamond V";src:url(/assets/v11/fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter V";src:url(/assets/v11/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#fdfcf9;
+  --ink:#22211f;
+  --muted:#54524d;
+  --rule:#dcd8d0;
+  --link:#244e75;
+  --serif:"EB Garamond V",Garamond,Georgia,serif;
+  --sans:"Inter V",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08}
+h1{font-size:clamp(2.625rem,6vw,3.75rem)}
+h2{font-size:2rem}
+h3{font-size:1.5rem}
+ul,ol{padding-inline-start:1.35rem}
+li+li{margin-top:.35rem}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:1rem;top:1rem;transform:translateY(-150%);z-index:1;padding:.5rem .75rem;background:var(--paper)}
+.skip:focus{transform:none}
+sub,sup{line-height:0}
+.wrap,.page-wrap{width:min(calc(100% - 2.5rem),46rem);margin-inline:auto}
+.text-links{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem}
+.text-links a{white-space:nowrap}
+.note{color:var(--muted);font-size:.9375rem}
+
+.nav{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.25rem;padding-block:1.1rem;border-bottom:1px solid var(--rule)}
+.nav-brand{font:600 1.45rem/1.1 var(--serif);white-space:nowrap}
+.nav nav{font-size:.9375rem}
+.nav a[aria-current]{font-weight:600}
+.contact{margin-block:2.25rem 3rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.contact h2{margin-bottom:.45rem}
+.contact .note{margin-top:.6rem}
+
+.intro{padding-top:clamp(2rem,5vw,4rem)}
+.intro-heading{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.5rem,17vw,7.375rem);gap:clamp(.8rem,3vw,1.5rem);align-items:center}
+.portrait img{width:100%;border-radius:3px}
+.identity{margin-top:.45rem;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
+.intro nav{margin-top:.9rem}
+.bio{margin-top:1.15rem}
+.home-section{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.home-section h2{margin-bottom:.7rem}
+.experience+.experience{margin-top:1.5rem}
+.experience header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.15rem 1rem;margin-bottom:.45rem}
+.experience .when,.experience .role{color:var(--muted);font-size:.9375rem;line-height:1.45}
+.experience .when{font-variant-numeric:tabular-nums}
+.experience .role{grid-column:1/-1}
+.experience .note{margin-top:.55rem}
+.section-links{margin-top:.65rem;font-size:.9375rem}
+.skills>div+div{margin-top:.65rem}
+.skills dt,.skills dd{display:inline}
+.skills dt{font-weight:600}
+.skills dt::after{content:": "}
+
+@media (max-width:38rem){
+  .experience header{grid-template-columns:1fr}
+  .experience .role{grid-row:2}
+}
+@media print{
+  body{background:white;color:black}
+  .skip,.nav{display:none}
+}

@@ -14,25 +14,21 @@ The builder uses only Python's standard library. It recreates its own `_site/` d
 
 The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, the shared page metadata (title, description, canonical link, icons, Open Graph and Twitter tags, JSON-LD) and `footer()`, the contact footer that closes every page, home included. Edit case narratives and their inline SVGs in `templates/work/`.
 
-Social preview and icons are generated assets, committed so the build stays dependency free:
+Social preview, resume and icons are committed assets, so the build stays dependency free:
 
-- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card: the name, one line, the four headline results from the home page and a photo. Its source is `scripts/card.html`. To regenerate, serve the repository root over HTTP and capture that page at a 1200 × 630 viewport into the PNG.
-- `assets/davis-rens-resume.pdf` is the public resume linked from the header, the hero and the footer. Its source is `scripts/resume.html`. To regenerate, serve the repository root over HTTP and print that page from headless Chrome to a US Letter PDF with backgrounds and no header or footer.
+- `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card. Its source, `scripts/card.html`, uses the same name, research focus and portrait as the home page. To regenerate, serve the repository root over HTTP and capture the page at 1200 × 630 after the local fonts load.
+- `assets/davis-rens-resume.pdf` is the approved public resume, linked from the homepage and the subpage navigation. Replace it with an exact copy of the approved public PDF, not a re-rendered resume.
 - `assets/v11/icons/` holds `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (a unit cell of rock salt). `python3 scripts/icons.py` regenerates them; it needs Pillow and is not part of the build.
 - `assets/photos/` holds the photos of Davis, cropped and resized from his own originals by `python3 scripts/photos.py <originals dir>` (AVIF and JPEG at two or three widths each; needs Pillow, not part of the build). `assets/photos/MANIFEST.md` lists the source of each crop.
 
-### Home page (`assets/v11/`)
+### Layout and styles (`assets/v11/`)
 
-The home page starts with a science-first introduction, a photo, a status line and links to the resume, research archive and profiles. Its four highlights lead into an experience timeline, selected-work cards, talks and writing with event photos, a short personal section, skills and a contact footer with profile links. It is light paper and black ink, set in EB Garamond for headings and Inter for text.
+The home page reads like a resume: a short introduction, profile links, selected achievements, experience, case studies, talks and writing, interests and skills. The case and paper pages use the same narrow text column and plain text links. Technical figures, attribution and responsive data tables remain with the work they support.
 
-- `assets/v11/home.css` styles the page. There is no home-page JavaScript. The build writes the 127 eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
-- `assets/v11/fonts/` holds latin variable-weight woff2 files for EB Garamond (upright and italic) and Inter (SIL OFL; see `OFL.txt`). The italic is used only by the resume source. Every page uses just these two families.
-- Small photos and cards fade in as they scroll into view, using CSS scroll-driven animations only where the browser supports them and only without `prefers-reduced-motion`. Otherwise everything is static and visible. No text sits over moving imagery.
+- `assets/v11/site.css` handles the shared layout, type, navigation and home page. `assets/v11/pages.css` styles cases, archive lists, papers, figures and tables. The site is static and does not use JavaScript, analytics, trackers or external fonts.
+- `assets/v11/fonts/` contains the local EB Garamond and Inter typefaces (SIL OFL; see `OFL.txt`).
+- `scripts/build.py` writes one square per pinned task into the scientific AI evals case study (`EVAL_TASKS` and `EVAL_PASSING`).
 - The theorem claims are limited to what the three arXiv abstracts state; the papers are sole-author preprints and are not peer reviewed.
-
-### Case studies and research pages (`assets/v11/`)
-
-Every subpage (`/work/`, the case studies, `/research/`, the paper pages and `404.html`) shares one stylesheet, `assets/v11/pages.css`, and one small script, `assets/v11/js/pages.js` (the header tucks away while scrolling down, and work cards follow the pointer with a soft highlight). The pages work without JavaScript. No analytics, trackers, CDN or external fonts are used.
 
 ## Sources and figures
 

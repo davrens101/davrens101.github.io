@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- Source of assets/portfolio-card.png (1200 x 630). Serve the repo root over HTTP and capture this
-     file at a 1200 x 630 viewport; the README has the steps. The four results match the home page highlights. -->
+<!-- Source of assets/portfolio-card.png. Serve the repository root and capture at 1200 x 630. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,32 +7,21 @@
 <style>
 @font-face{font-family:"EB Garamond V";src:url(../assets/v11/fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800}
 @font-face{font-family:"Inter V";src:url(../assets/v11/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fbfaf7}
-.card{position:relative;display:grid;grid-template-columns:1fr 420px;width:1200px;height:630px;background:#fbfaf7;color:#151515}
-.copy{display:flex;flex-direction:column;padding:52px 56px 44px 64px}
-h1{margin:0;font:600 108px/.95 "EB Garamond V",serif;letter-spacing:-.01em}
-.line{margin:18px 0 0;font:450 26px/1.35 "Inter V",sans-serif;color:#46464c}
-ul{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
-li{border-top:1px solid #151515;padding-top:12px;font:450 18px/1.35 "Inter V",sans-serif;color:#46464c}
-li strong{display:block;font:600 40px/1 "EB Garamond V",serif;font-variant-numeric:lining-nums;color:#151515;margin-bottom:6px}
-img{width:420px;height:630px;object-fit:cover;display:block}
-.tag{position:absolute;right:18px;bottom:18px;margin:0;padding:8px 13px;border-radius:999px;background:#fbfaf7;font:600 17px/1 "Inter V",sans-serif;color:#151515}
+html,body{margin:0;width:1200px;height:630px;background:#fdfcf9;color:#22211f}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:center;gap:64px;margin:0 84px;height:100%}
+.copy{border-top:2px solid #dcd8d0;padding-top:30px}
+h1{margin:0;font:600 104px/1 "EB Garamond V",serif}
+.line{margin:16px 0 0;font:400 32px/1.4 "Inter V",sans-serif;text-wrap:balance}
+img{width:240px;height:240px;display:block;border-radius:5px}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="copy">
     <h1>Davis Rens</h1>
-    <p class="line">Scientist and founder working across physics,<br>chemistry, quantum hardware and materials.</p>
-    <ul>
-      <li><strong>2 years</strong>From intern to Senior Quantum Engineer at Rigetti</li>
-      <li><strong>3 preprints</strong>Sole author, on theoretical models of superconductivity; one with machine-checked Lean 4 proofs.</li>
-      <li><strong>9 months</strong>From co-founding SuperMatics to its acquisition</li>
-      <li><strong>66 PRs</strong>Merged into 41 open-source AI and science projects, including Meta&rsquo;s fairchem.</li>
-    </ul>
+    <p class="line">Physicist and chemist working on superconductors, quantum hardware and AI for science</p>
   </div>
-  <img src="../assets/photos/portrait-480.jpg" alt="">
-  <p class="tag">davrens101.github.io</p>
+  <img src="../assets/photos/face-240.jpg" alt="">
 </div>
 </body>
 </html>

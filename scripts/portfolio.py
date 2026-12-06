@@ -2,40 +2,34 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Scientist and founder'
-HOME_DESCRIPTION = ('Davis Rens is a scientist and founder in Berkeley. Explore his work in quantum hardware, nanomaterials '
-                    'and superconductivity, from lab experiments to research papers.')
+HOME_TITLE = 'Davis Rens | Physicist and chemist'
+HOME_DESCRIPTION = 'Davis Rens is a physicist and chemist in Berkeley working on superconductors, quantum hardware and AI for science.'
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
                     'nanotube measurements, open-source software and scientific AI evaluation.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, scientist and founder, beside a photo of him smiling, with four results: intern to Senior Quantum '
-             'Engineer in 2 years, 3 sole-author preprints, acquired in 9 months, 66 merged pull requests across 41 projects.')
+IMAGE_ALT = 'Portrait of Davis Rens, a physicist and chemist working on superconductors, quantum hardware and AI for science.'
 
-# Profiles for the Person markup. The footer closing every page, home included, shows the first
-# three as pills with Substack, and the rest as plain links.
+# Public profiles for the Person metadata.
 PROFILES = (
     ('LinkedIn', 'https://www.linkedin.com/in/davisrens/'),
     ('GitHub', 'https://github.com/davrens101'),
     ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
 )
-SUBSTACK = 'https://davisrens.substack.com/'
 RESUME = '/assets/davis-rens-resume.pdf'
-SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
          '  <link rel="icon" href="/favicon.ico" sizes="32x32">\n'
          '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                  '  <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
-# Evals first, then the company, applied machine learning, open source, theory and hardware.
+# Stable selected-work order, also used for the previous and next links.
 CASES = (
     ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
-     'Tests that show whether an AI agent really did the science. At SuperMatics I built them from real scientific '
-     'software: 127 pinned tasks, 101 passing in fresh-container replay. Hidden tests grade each fix outside the agent’s sandbox.',
-     (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
-      ('Location', 'Berkeley, CA'))),
+     'I built these tests from real scientific software to verify repairs independently. In December 2026, '
+     '101 of the 127 pinned tasks passed in fresh-container replay.',
+     (('Role', 'Eval development'), ('Dates', 'December 2026'), ('Location', 'Berkeley, CA'))),
     ('supermatics', 'AI startup', 'SuperMatics: from zero to acquisition in nine months',
      'I co-founded SuperMatics in February 2026 to design superconducting materials and hardware in software, before '
      'anything is made. As Chief Scientific Officer I built its AI platform and led its science until it was acquired in November 2026.',
@@ -72,18 +66,7 @@ CASE_OUTCOMES = {
     'rigetti-cryogenics': 'Rose from intern to Senior Quantum Engineer in two years, on the cryogenic hardware, operations and models behind superconducting quantum computers.',
 }
 
-CASE_HEROES = {
-    'verified-research-agents': ('101/127', 'Pinned tasks passing in fresh-container replay'),
-    'supermatics': ('9 months', 'From founding in February 2026 to acquisition in November 2026'),
-    'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
-    'orb-models': ('66', 'Merged pull requests across 41 upstream repositories'),
-    'eliashberg-bound': ('0.1827', 'The sharp constant in the proved ceiling. Preprint, sole author'),
-    'rigetti-cryogenics': ('2 years', 'From intern to Senior Quantum Engineer'),
-}
-
-# Evidence and related reading before the next-case link. Rigetti has no public
-# artifact, so the role on the home page is the closest evidence. The evals
-# case links no SuperMatics code.
+# Evidence and related reading. The evals case links no SuperMatics code.
 CASE_LINKS = {
     'verified-research-agents': (('SuperMatics on the home page', '/#supermatics'), ('Evals on the home page', '/#evals'),
                                  ('Public research archive', '/research/')),
@@ -130,68 +113,39 @@ def case_path(slug):
 
 def footer(note=''):
     """The contact footer that closes every page, home included."""
-    external = ' <span aria-hidden="true">↗</span>'
-    pills = '\n          '.join(f'<li><a href="{url}">{label}{external}</a></li>'
-                               for label, url in PROFILES[:3] + (('Substack', SUBSTACK),))
-    more = '\n          '.join(f'<a href="{url}">{label}</a>' for label, url in
-                              (('Resume (PDF)', RESUME),) + PROFILES[3:] + (('Selected work', '/work/'), ('Research archive', '/research/')))
-    note_html = f'\n        <p class="contact-note">{note}</p>' if note else ''
-    sizes = '(min-width: 900px) 256px, (min-width: 640px) 192px, 120px'
-    return f'''<footer class="contact" id="contact">
-    <div class="wrap contact-grid">
-      <figure class="contact-photo">
-        <picture>
-          <source type="image/avif" srcset="/assets/photos/face-240.avif 240w, /assets/photos/face-480.avif 480w" sizes="{sizes}">
-          <img src="/assets/photos/face-480.jpg" srcset="/assets/photos/face-240.jpg 240w, /assets/photos/face-480.jpg 480w" sizes="{sizes}" width="480" height="480" alt="Davis Rens, smiling" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <div class="contact-copy">
-        <h2>Let&rsquo;s talk.</h2>
-        <p class="lede">I&rsquo;m based in Berkeley, CA. You can reach me on LinkedIn.</p>
-        <ul class="pills">
-          {pills}
-        </ul>
-        <p class="contact-more">
-          {more}
-        </p>{note_html}
-      </div>
-    </div>
-    <div class="foot-bar">
-      <div class="wrap foot-row">
-        <span>Davis Rens</span>
-        <a href="{SOURCE}">Source</a>
-        <a href="#top">Top <span aria-hidden="true">↑</span></a>
-      </div>
-    </div>
+    note_html = f'\n    <p class="note">{note}</p>' if note else ''
+    return f'''<footer class="wrap contact" id="contact">
+    <h2>Contact</h2>
+    <p>You can reach me on <a href="{PROFILES[0][1]}">LinkedIn</a>.</p>{note_html}
   </footer>'''
 
 
 def site_page(path, head, body, *, page_class, footer_note=''):
-    def nav_link(href, label, section=None, cls=''):
+    def nav_link(href, label, section=None):
         current = ' aria-current="page"' if href == path else (
             ' aria-current="location"' if section and path.startswith(section) else '')
-        return f'<a{cls} href="{href}"{current}>{label}</a>'
+        return f'<a href="{href}"{current}>{label}</a>'
 
-    nav = '\n      '.join((nav_link('/#experience', 'Experience'), nav_link('/work/', 'Work', '/work/'),
-                           nav_link('/research/', 'Research', '/research/', ' class="nav-research"'),
-                           nav_link(RESUME, 'Resume', cls=' class="nav-pill"')))
+    nav = '\n      '.join((nav_link('/work/', 'Work', '/work/'),
+                           nav_link('/research/', 'Research', '/research/'),
+                           nav_link(RESUME, 'Resume (PDF)')))
     foot = footer(footer_note)
     return f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfaf7">
+  <meta name="theme-color" content="#fdfcf9">
   {head}
   {FONT_PRELOADS}
+  <link rel="stylesheet" href="/assets/v11/site.css">
   <link rel="stylesheet" href="/assets/v11/pages.css">
-  <script src="/assets/v11/js/pages.js" defer></script>
 </head>
 <body class="page {page_class}" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
+  <header class="wrap nav">
     <a class="nav-brand" href="/" aria-label="Davis Rens, home">Davis Rens</a>
-    <nav aria-label="Main">
+    <nav class="text-links" aria-label="Main">
       {nav}
     </nav>
   </header>
@@ -207,50 +161,36 @@ def work_page(origin, path, title, description, body):
     return site_page(path, metadata(origin, path, title, description), body, page_class='work-page')
 
 
-def page_hero(eyebrow, title, deck, metric, caption, *, index=False):
-    heading = escape(title)
-    if index and heading.endswith('.'):
-        heading = heading[:-1] + '<span class="dot">.</span>'
-    return f'''    <header class="page-hero{' page-hero-index' if index else ''}">
-      <div class="page-wrap page-hero-inner">
-        <p class="page-kicker">{eyebrow}</p>
-        <h1>{heading}</h1>
-        <div class="page-hero-bottom">
-          <p class="page-deck">{escape(deck)}</p>
-          <p class="page-stat"><strong>{escape(metric)}</strong><span>{escape(caption)}</span></p>
-        </div>
-      </div>
+def page_hero(title, deck, *, breadcrumb=''):
+    trail = f'\n        <p class="page-kicker">{breadcrumb}</p>' if breadcrumb else ''
+    return f'''    <header class="page-wrap page-hero">{trail}
+        <h1>{escape(title)}</h1>
+        <p class="page-deck">{escape(deck)}</p>
     </header>'''
 
 
-def _work_row(number, case):
+def _work_row(case):
     slug, field, title, _, facts = case
     dates = dict(facts)['Dates']
     years = ' to '.join(dict.fromkeys(part.rsplit(' ', 1)[-1] for part in dates.split(' to ')))
-    return f'''      <li><a class="index-row work-row" href="{case_path(slug)}">
-        <span class="row-number" aria-hidden="true">{number:02d}</span>
-        <div class="row-copy">
-          <p class="row-meta">{escape(field)} <span> / </span> {escape(years)}</p>
-          <h2>{escape(title)}</h2>
-          <p class="row-summary">{escape(CASE_OUTCOMES[slug])}</p>
-        </div>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </a></li>'''
+    return f'''      <li>
+        <h2><a href="{case_path(slug)}">{escape(title)}</a></h2>
+        <p class="row-meta">{escape(field)}, {escape(years)}</p>
+        <p>{escape(CASE_OUTCOMES[slug])}</p>
+      </li>'''
 
 
 def work_index(origin):
-    rows = '\n'.join(_work_row(number, case) for number, case in enumerate(CASES, 1))
-    hero = page_hero('Portfolio / Index', 'Selected work.',
-                     'What I built, how I checked it, and what changed.', f'{len(CASES):02d}', 'Case studies',
-                     index=True)
+    rows = '\n'.join(_work_row(case) for case in CASES)
+    hero = page_hero('Selected work', 'Case studies in superconductivity, quantum hardware and scientific software.')
     body = f'''{hero}
     <div class="page-wrap work-content">
-      <ol class="index-list" aria-label="Case studies">
+      <ul class="index-list" aria-label="Case studies">
 {rows}
-      </ol>
-      <nav class="case-pager" aria-label="More work">
-        <a class="case-pager-link" href="/research/"><span>Research archive <span aria-hidden="true">→</span></span></a>
-        <a class="case-pager-link" href="/#contact"><span>Get in touch <span aria-hidden="true">→</span></span></a>
+      </ul>
+      <nav class="text-links case-pager" aria-label="More work">
+        <a href="/research/">Research archive</a>
+        <a href="/#contact">Get in touch</a>
       </nav>
     </div>'''
     return work_page(origin, '/work/', WORK_TITLE, WORK_DESCRIPTION, body)
@@ -260,23 +200,17 @@ def case_page(origin, number, case, sections):
     slug, field, title, deck, facts = case
     facts_html = '\n'.join(f'          <div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
                           for label, value in facts)
-    metric, caption = CASE_HEROES[slug]
-    hero = page_hero(f'<a href="/work/">Selected work</a> / {number:02d} / {escape(field)}',
-                     title, deck, metric, caption)
-    evidence = '\n'.join(
-        f'        <li><a href="{escape(href)}">{escape(label)} '
-        f'<span aria-hidden="true">{"→" if href.startswith("/") else "↗"}</span></a></li>'
-        for label, href in CASE_LINKS[slug])
+    hero = page_hero(title, deck, breadcrumb=f'<a href="/work/">Selected work</a> / {escape(field)}')
+    evidence = '\n'.join(f'        <li><a href="{escape(href)}">{escape(label)}</a></li>'
+                         for label, href in CASE_LINKS[slug])
     pagers = []
-    for rel, label, index, arrow in (('prev', 'Previous case', number - 2, '←'),
-                                     ('next', 'Next case', number, '→')):
+    for rel, label, index in (('prev', 'Previous case:', number - 2), ('next', 'Next case:', number)):
         if 0 <= index < len(CASES):
             destination = CASES[index]
-            pagers.append(f'<a class="case-pager-link" rel="{rel}" href="{case_path(destination[0])}">'
-                          f'<span class="page-kicker">{label}</span>'
-                          f'<span>{escape(destination[2])} <span aria-hidden="true">{arrow}</span></span></a>')
+            pagers.append(f'<p><span class="page-kicker">{label}</span> '
+                          f'<a rel="{rel}" href="{case_path(destination[0])}">{escape(destination[2])}</a></p>')
     if number == len(CASES):
-        pagers.append('<a class="case-pager-link" href="/work/"><span>All case studies <span aria-hidden="true">→</span></span></a>')
+        pagers.append('<p><a href="/work/">All case studies</a></p>')
     pager_html = '\n      '.join(pagers)
     body = f'''    <article class="case-article">
 {hero}
@@ -286,7 +220,7 @@ def case_page(origin, number, case, sections):
         </dl>
 {sections.strip()}
         <aside class="case-evidence" aria-label="Evidence and related work">
-          <p class="page-kicker" aria-hidden="true">Further reading</p>
+          <h2>Further reading</h2>
           <ul>
 {evidence}
           </ul>

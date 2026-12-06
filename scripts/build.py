@@ -26,7 +26,7 @@ THEMES = {
     'certificates': ('Vortices & stability', 'Use rigorous computational bounds to tell when a mathematical stability claim is justified.'),
 }
 
-# The home page draws one square per pinned eval task; filled squares pass in fresh-image replay.
+# The eval case draws one square per pinned task; filled squares pass in fresh-image replay.
 EVAL_TASKS, EVAL_PASSING = 127, 101
 
 
@@ -161,17 +161,16 @@ def paper_page(paper, figure):
         ('Source and license', f'<p>{origin}</p>'),
     )
     content = '\n'.join(f'''      <section class="editorial-section">
-        <span class="section-number" aria-hidden="true">{number:02d}</span>
         <h2>{heading}</h2>
         <div class="section-copy">{text}</div>
-      </section>''' for number, (heading, text) in enumerate(sections, 1))
+      </section>''' for heading, text in sections)
     body = f'''    <article>
       <header class="page-hero paper-head">
         <div class="page-wrap page-hero-inner">
           <p class="page-kicker"><a href="/research/">Research</a> / {a(THEMES[theme][0], '/research/#' + theme)}</p>
           <h1>{e(display_title(title))}</h1>
           <p class="paper-meta">Davis Rens · {status} · <time datetime="{date_iso}">{date_iso}</time></p>
-          <nav class="page-link-list" aria-label="Paper sources">{' '.join(source_links)}</nav>
+          <nav class="text-links page-link-list" aria-label="Paper sources">{' '.join(source_links)}</nav>
         </div>
       </header>
       <div class="page-wrap paper-body">
@@ -181,43 +180,34 @@ def paper_page(paper, figure):
     return page(link(paper), f'{display_title(title)} | Davis Rens', paper['summary'], body, citations=citations)
 
 
-def paper_rows(papers, start):
-    rows = '\n'.join(f'''          <li><a class="index-row paper-row" href="{link(paper)}">
-            <span class="row-number" aria-hidden="true">{number:02d}</span>
-            <div class="row-copy">
-              <p class="row-meta"><time datetime="{paper['date']}">{paper['date']}</time></p>
-              <h3>{e(display_title(paper['title']))}</h3>
-              <p class="row-summary">{e(paper['summary'])}</p>
-            </div>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a></li>''' for number, paper in enumerate(papers, start))
-    return f'''        <ol class="index-list" start="{start}">
+def paper_rows(papers):
+    rows = '\n'.join(f'''          <li>
+            <h3>{a(display_title(paper['title']), link(paper))}</h3>
+            <p class="row-meta"><time datetime="{paper['date']}">{paper['date']}</time></p>
+            <p>{e(paper['summary'])}</p>
+          </li>''' for paper in papers)
+    return f'''        <ul class="index-list">
 {rows}
-        </ol>'''
+        </ul>'''
 
 
 def research(papers):
-    hero = page_hero('Public archive / Index', 'Research papers.',
-                     'Results, assumptions and ways to check the work, organized by what the papers ask.',
-                     str(len(papers)), 'Public research entries', index=True)
-    jumps = ''.join(a(f'{number:02d} / {title}', '#' + key)
-                    for number, (key, (title, _)) in enumerate(THEMES.items(), 1))
-    start, groups = 1, []
-    for number, (key, (title, takeaway)) in enumerate(THEMES.items(), 1):
+    hero = page_hero('Research papers', 'Results, assumptions and ways to check the work, organized by what the papers ask.')
+    jumps = ' '.join(a(title, '#' + key) for key, (title, _) in THEMES.items())
+    groups = []
+    for key, (title, takeaway) in THEMES.items():
         entries = [p for p in papers if p['theme'] == key]
         groups.append(f'''      <section class="theme-group" id="{key}">
         <header class="theme-heading">
-          <p class="page-kicker">Theme {number:02d} / {len(entries)} entries</p>
           <h2>{e(title)}</h2>
           <p>{e(takeaway)}</p>
         </header>
-{paper_rows(entries, start)}
+{paper_rows(entries)}
       </section>''')
-        start += len(entries)
     groups_html = '\n'.join(groups)
     body = f'''{hero}
     <div class="page-wrap research-content">
-      <nav class="page-link-list theme-links" aria-label="Research themes">{jumps}</nav>
+      <nav class="text-links theme-links" aria-label="Research themes">{jumps}</nav>
 {groups_html}
       <section class="supplementary">
         <h2>Supplementary material</h2>
@@ -229,15 +219,12 @@ def research(papers):
 
 
 def not_found():
-    hero = page_hero('Page not found', 'Nothing here.',
-                     'That address does not exist or has moved. These links lead back to the work.',
-                     '404', 'No such page', index=True)
-    links = '\n        '.join(
-        f'<a class="case-pager-link" href="{href}"><span>{label} <span aria-hidden="true">↗</span></span></a>'
-        for href, label in (('/', 'Home'), ('/work/', 'Selected work'), ('/research/', 'Research archive')))
+    hero = page_hero('Page not found', 'That address does not exist or has moved.')
+    links = ' '.join(a(label, href) for href, label in
+                     (('/', 'Home'), ('/work/', 'Selected work'), ('/research/', 'Research archive')))
     body = f'''{hero}
     <div class="page-wrap">
-      <nav class="case-pager" aria-label="Where to go next">
+      <nav class="text-links case-pager" aria-label="Where to go next">
         {links}
       </nav>
     </div>'''
@@ -275,7 +262,7 @@ def build():
     template = (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8')
     grid = '<i class="pass"></i>' * EVAL_PASSING + '<i></i>' * (EVAL_TASKS - EVAL_PASSING)
     write('index.html', template.replace('<!-- portfolio-meta -->',
-          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1).replace('<!-- eval-grid -->', grid, 1)
+          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1)
           .replace('<!-- site-footer -->', footer(), 1))
     write('work/index.html', work_index(ORIGIN))
     for number, case in enumerate(CASES, 1):
