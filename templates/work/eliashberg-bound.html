@@ -1,33 +1,33 @@
 <section class="editorial-section">
-  <h2>Problem</h2>
+  <h2>The conjecture</h2>
   <div class="section-copy">
-    <p>How high can the linear onset temperature go in isotropic phonon Eliashberg theory without Coulomb repulsion? Leavens stated a ceiling in 1977 on partly numerical grounds. Kiessling, Altshuler and Yuzbashyan made it precise as a set of conjectures, and proved uniqueness at strong coupling and a bound about twice the conjectured constant.</p>
-    <p>It is a model onset, not a measured transition.</p>
+    <p>How high can the linear onset temperature go in isotropic phonon Eliashberg theory without Coulomb repulsion? Leavens proposed a ceiling in 1977 based partly on numerical work. Kiessling, Altshuler and Yuzbashyan turned that idea into precise conjectures. They proved uniqueness at strong coupling and found an upper bound about twice the conjectured one.</p>
+    <p>The question is about the onset predicted by the model. No transition temperature is measured here.</p>
   </div>
 </section>
 <section class="editorial-section">
   <h2>What I proved</h2>
   <div class="section-copy">
-    <p>In arXiv:2611.20496, in the isotropic phonon Eliashberg model with no Coulomb repulsion, for every coupling and every phonon spectrum with finite second moment:</p>
+    <p>These results apply in the isotropic phonon Eliashberg model without Coulomb repulsion, for every coupling and every phonon spectrum with a finite second moment. The proof is in arXiv:2611.20496.</p>
     <ul>
-      <li>there is exactly one onset temperature;</li>
-      <li>it stays below 0.1827 times the square root of the coupling times the spectrum’s second moment, and that constant cannot be improved;</li>
-      <li>at fixed coupling and second moment, a single phonon mode gives the highest onset;</li>
-      <li>Conjecture 3 of Kiessling, Altshuler and Yuzbashyan holds;</li>
-      <li>a family of moment bounds holds, with a bound of Leavens as one case.</li>
+      <li>There is exactly one onset temperature.</li>
+      <li>The onset temperature is bounded above by 0.1827 times the square root of the product of the coupling and the spectrum’s second moment. The constant cannot be improved.</li>
+      <li>At fixed coupling and second moment, a single phonon mode gives the highest onset temperature.</li>
+      <li>Conjecture 3 of Kiessling, Altshuler and Yuzbashyan holds.</li>
+      <li>A family of moment bounds holds, including one due to Leavens.</li>
     </ul>
-    <p>A September 2026 preprint by Kondratev also proves the ceiling and uniqueness. I found this argument without knowledge of it; Conjecture 3 and the moment bounds have no counterpart there.</p>
+    <p>Kondratev also proved the ceiling and uniqueness in a September 2026 preprint. I found my argument independently. The results on Conjecture 3 and the moment bounds have no counterpart in that preprint.</p>
   </div>
 </section>
 <section class="editorial-section">
   <h2>How it was checked</h2>
   <div class="section-copy">
-    <p>Lean covers the finite core only. For every finite truncation, Lean 4 with Mathlib machine-checks the comparison principle and the single-mode bound, and Conjecture 3 in full. Two further computer-assisted proofs of the single-mode bound use interval and exact rational arithmetic. The passage to infinitely many frequencies is in the text, not machine-checked. The <a href="/research/eliashberg-tc-bounds/">paper page</a> has the research figure and the full argument.</p>
+    <p>Lean covers only the finite core. For every finite truncation, Lean 4 with Mathlib checks the comparison principle and the single-mode bound. It also checks Conjecture 3 in full. Two other computer-assisted proofs of the single-mode bound use interval arithmetic and exact rational arithmetic. The written proof handles the passage to infinitely many frequencies without a machine check. The <a href="/research/eliashberg-tc-bounds/">paper page</a> has the figure and the full argument.</p>
   </div>
 </section>
 <section class="editorial-section">
-  <h2>Outcome</h2>
+  <h2>Scope of the result</h2>
   <div class="section-copy">
-    <p>The bound holds in the isotropic phonon Eliashberg model with no Coulomb repulsion, not as a universal limit or a material prediction. Preprint, sole author, not peer reviewed; the paper discloses LLM assistance and adversarial model audits, which are not peer review.</p>
+    <p>The ceiling is specific to the isotropic phonon Eliashberg model without Coulomb repulsion. It gives neither a universal limit nor a prediction for a particular material. I&rsquo;m the sole author of this preprint and disclose the assistance of language models and the use of adversarial model audits. The preprint has not been peer reviewed.</p>
   </div>
 </section>

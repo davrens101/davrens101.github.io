@@ -1,18 +1,18 @@
 <section class="editorial-section">
-  <h2>Why</h2>
+  <h2>Checking the agent’s work</h2>
   <div class="section-copy">
-    <p>A scientific AI agent is only worth trusting if something outside the agent checks its work.</p>
-    <p>I built verifiable evals for scientific AI agents. In December 2026 the set had 127 pinned tasks mined from real scientific software, so every replay starts from the same code. 101 passed in fresh-container replay.</p>
+    <p>When an AI agent repairs scientific software, I want a test that checks the repair independently of the agent.</p>
+    <p>I built these evaluations from tasks in real scientific software. In December 2026 the set contained 127 tasks, each pinned so every replay starts with the same code. Of those, 101 passed when replayed in fresh containers.</p>
   </div>
 </section>
 <section class="editorial-section">
-  <h2>The run</h2>
+  <h2>December replay</h2>
   <div class="section-copy">
     <figure>
-      <div class="grid127" role="img" aria-label="127 squares, one per pinned task; 101 are filled, one for each task passing">
+      <div class="grid127" role="img" aria-label="127 squares, one for each pinned task. The 101 filled squares show which tasks passed.">
         <!-- eval-grid -->
       </div>
-      <figcaption class="figure-caption">One square per pinned task. The 101 filled squares are the tasks passing in fresh-container replay.</figcaption>
+      <figcaption class="figure-caption">Each square is a pinned task. The 101 filled squares passed when replayed in fresh containers.</figcaption>
     </figure>
   </div>
 </section>
@@ -20,21 +20,21 @@
   <h2>How grading works</h2>
   <div class="section-copy">
     <ol aria-label="How a task is graded">
-      <li>Pin a task from real scientific software.</li>
+      <li>I pin a task from real scientific software.</li>
       <li>The agent repairs the code in its sandbox.</li>
       <li>Hidden tests grade the fix outside the sandbox.</li>
-      <li>A fresh container replays every pass.</li>
+      <li>Every passing task is replayed in a fresh container.</li>
     </ol>
-    <p>The agent never sees the tests that grade it, and a pass only counts once a fresh container reproduces it.</p>
+    <p>The agent never sees the grading tests. I count a pass only if it can be reproduced in a fresh container.</p>
   </div>
 </section>
 <section class="editorial-section">
   <h2>Electron-phonon RL environment</h2>
   <div class="section-copy">
-    <p>Separately, I built an electron-phonon environment on Quantum ESPRESSO and EPW, with Pb and MgB<sub>2</sub> reference calculations.</p>
+    <p>I also built an electron-phonon environment using Quantum ESPRESSO and EPW, with reference calculations for Pb and MgB<sub>2</sub>.</p>
   </div>
 </section>
 <div class="scope">
   <span class="page-kicker">Scope</span>
-  <p>127 pinned tasks, 101 passing in fresh-container replay. Not a published benchmark result; tasks and graders are not public.</p>
+  <p>Of the 127 pinned tasks, 101 passed when replayed in fresh containers. The tasks and graders are private. This result has not been published as a benchmark.</p>
 </div>

@@ -20,10 +20,10 @@ CC = 'https://creativecommons.org/licenses/by/4.0/'
 SUPERSCRIPT_DIGITS = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
 EXPONENT = re.compile(r'\^(?:\(([^()]*(?:\([^()]*\)[^()]*)*)\)|(\|[^|]+\||[A-Za-z]+|[0-9]+))')
 THEMES = {
-    'effective': ('Pairing equations', 'Separate the temperature where a model first becomes unstable from the energy question of which state actually wins.'),
-    'lattice': ('Lattice models', 'Find when pairs stay correlated far apart in a lattice model, and when those correlations must fade.'),
-    'barriers': ('Where methods stop', 'Use exact examples to show what a proposed proof can and cannot establish.'),
-    'certificates': ('Vortices & stability', 'Use rigorous computational bounds to tell when a mathematical stability claim is justified.'),
+    'effective': ('Pairing equations', 'At what temperature does the model first become unstable? Which state minimizes the energy?'),
+    'lattice': ('Lattice models', 'When can pairs on a lattice stay correlated over long distances? When must those correlations decay?'),
+    'barriers': ('Where methods stop', 'Exact examples help show what a proposed proof can establish and where it falls short.'),
+    'certificates': ('Vortices & stability', 'Rigorous computational bounds for checking whether a stability claim holds.'),
 }
 
 # The eval case draws one square per pinned task; filled squares pass in fresh-image replay.
@@ -192,7 +192,7 @@ def paper_rows(papers):
 
 
 def research(papers):
-    hero = page_hero('Research papers', 'Results, assumptions and ways to check the work, organized by what the papers ask.')
+    hero = page_hero('Research papers', 'I’ve grouped the papers by question. Each paper page explains what I found, the assumptions I used and how to check the result.')
     jumps = ' '.join(a(title, '#' + key) for key, (title, _) in THEMES.items())
     groups = []
     for key, (title, takeaway) in THEMES.items():
@@ -215,7 +215,7 @@ def research(papers):
       </section>
     </div>'''
     return page('/research/', 'Research papers | Davis Rens',
-                'Browse Davis Rens’s public research on pairing, lattice correlations and certified stability.', body)
+                'Davis Rens’s research papers on pairing, lattice correlations and certified stability.', body)
 
 
 def not_found():

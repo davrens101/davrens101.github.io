@@ -26,44 +26,45 @@ FONT_PRELOADS = ('<link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-
 
 # Stable selected-work order, also used for the previous and next links.
 CASES = (
-    ('verified-research-agents', 'Scientific AI evals', 'Verifiable evals for scientific AI agents',
-     'I built these tests from real scientific software to verify repairs independently. In December 2026, '
-     '101 of the 127 pinned tasks passed in fresh-container replay.',
+    ('verified-research-agents', 'Scientific AI evaluations', 'Independent tests for scientific AI agents',
+     'I built tests that check whether an AI agent fixed a problem in real scientific software. In December 2026, '
+     '101 of 127 pinned tasks passed when replayed in fresh containers.',
      (('Role', 'Eval development'), ('Dates', 'December 2026'), ('Location', 'Berkeley, CA'))),
-    ('supermatics', 'AI startup', 'SuperMatics: from zero to acquisition in nine months',
-     'I co-founded SuperMatics in February 2026 to design superconducting materials and hardware in software, before '
-     'anything is made. As Chief Scientific Officer I built its AI platform and led its science until it was acquired in November 2026.',
+    ('supermatics', 'AI startup', 'Building SuperMatics',
+     'I co-founded SuperMatics in February 2026 to design superconducting materials and hardware in software before fabrication. '
+     'As Chief Scientific Officer, I built the AI platform and led the science until the company was acquired nine months later, '
+     'in November 2026.',
      (('Role', 'Co-Founder and Chief Scientific Officer'), ('Dates', 'February 2026 to November 2026'),
       ('Location', 'Berkeley, CA'))),
     ('berkeley-lab-ml', 'Applied machine learning', 'Finding unusual signals in nanotube data',
-     'I built ML pipelines that flag unusual nanotube-device measurements for review, replacing spreadsheet analysis with Rust, Python and PyTorch.',
+     'At Berkeley Lab I replaced spreadsheets with data pipelines in Rust and Python. They use PyTorch to flag unusual nanotube-device measurements for review.',
      (('Role', 'Device modeling and ML'), ('Dates', 'March 2022 to August 2024'),
       ('Stack', 'Rust, Python, PyTorch, COMSOL'))),
     ('orb-models', 'Open source', 'A numerical stability fix in orb-models',
-     'I contributed a fix to Orbital Materials’ open-source force-field library, keeping training gradients finite for molecular cells without volume.',
+     'I fixed a numerical problem in Orbital Materials’ open-source force-field library. The fix keeps training gradients finite when a molecular cell has no volume.',
      (('Role', 'Open-source contributor'), ('Dates', 'November 9, 2026'),
       ('Stack', 'Python, PyTorch, Force fields'))),
     ('eliashberg-bound', 'Mathematical physics', 'A sharp bound on pairing onset in the isotropic Eliashberg model',
-     'I independently proved a ceiling that physicists had conjectured on pairing onset for a given electron-phonon coupling: '
-     'the sharp bound posed by Kiessling, Altshuler and Yuzbashyan, plus their Conjecture 3, in the isotropic phonon '
-     'Eliashberg model with no Coulomb repulsion. Lean covers the finite core only.',
+     'For a given electron-phonon coupling, how high can the pairing onset temperature be? I independently proved the sharp '
+     'ceiling conjectured by Kiessling, Altshuler and Yuzbashyan and proved their Conjecture 3. The results apply to the '
+     'isotropic phonon Eliashberg model without Coulomb repulsion. Lean checks only the finite core.',
      (('Role', 'Sole author, arXiv preprint'), ('Dates', 'November 2026'),
       ('Stack', 'Eliashberg theory, Lean 4, Numerical certificates'))),
     ('rigetti-cryogenics', 'Quantum hardware', 'Keeping superconducting qubits cold',
-     'From intern to Senior Quantum Engineer in two years. At Rigetti Computing I worked on the cryogenic hardware that '
-     'superconducting quantum computers run inside: denser wiring, fridge operations, and the models and software behind them, down to 10 mK.',
-     (('Role', 'Quantum Materials Engineer, Intern (May to October 2024); Quantum Systems Engineer, '
-               'promoted to Senior Quantum Engineer (October 2024 to May 2026)'),
+     'I joined Rigetti Computing as an intern and became a Senior Quantum Engineer within two years. I worked on denser '
+     'cryogenic wiring and ran refrigerators down to 10 mK. I also built thermal models and software for those systems.',
+     (('Role', 'Quantum Materials Engineer, Intern (May to October 2024). Quantum Systems Engineer, then '
+               'Senior Quantum Engineer (October 2024 to May 2026).'),
       ('Dates', 'May 2024 to May 2026'), ('Location', 'Fremont, CA'))),
 )
 
 CASE_OUTCOMES = {
-    'verified-research-agents': 'Evals that show whether an AI agent really did the science: 127 pinned tasks, 101 passing in fresh-container replay.',
-    'supermatics': 'Co-founded an AI company for superconductors, built its AI platform and led its science until it was acquired nine months later.',
-    'berkeley-lab-ml': 'Built ML pipelines that flag unusual device measurements, replacing spreadsheet analysis.',
-    'orb-models': 'Fixed non-finite gradients in an upstream force-field library.',
-    'eliashberg-bound': 'Proved a ceiling physicists had conjectured on pairing onset in the isotropic phonon Eliashberg model, no Coulomb repulsion, and a further conjecture. Lean covers the finite core only.',
-    'rigetti-cryogenics': 'Rose from intern to Senior Quantum Engineer in two years, on the cryogenic hardware, operations and models behind superconducting quantum computers.',
+    'verified-research-agents': 'I tested AI repairs to scientific software. Of 127 pinned tasks, 101 passed when replayed in fresh containers.',
+    'supermatics': 'I co-founded SuperMatics to design superconductors in software. I built its AI platform and led the science until the company was acquired nine months later.',
+    'berkeley-lab-ml': 'I replaced spreadsheets with machine learning pipelines that flag unusual device measurements.',
+    'orb-models': 'I fixed non-finite training gradients in an open-source force-field library.',
+    'eliashberg-bound': 'I proved a conjectured ceiling for pairing onset and a second conjecture in the isotropic phonon Eliashberg model without Coulomb repulsion. Lean checks only the finite core.',
+    'rigetti-cryogenics': 'I joined Rigetti as an intern and became a Senior Quantum Engineer within two years. My work covered cryogenic hardware, refrigerator operations and thermal models for superconducting quantum computers.',
 }
 
 # Evidence and related reading. The evals case links no SuperMatics code.
@@ -116,7 +117,7 @@ def footer(note=''):
     note_html = f'\n    <p class="note">{note}</p>' if note else ''
     return f'''<footer class="wrap contact" id="contact">
     <h2>Contact</h2>
-    <p>Want to talk science or compare notes? I&rsquo;d be glad to hear from you.</p>
+    <p>If you&rsquo;d like to talk about any of this work, you can reach me on LinkedIn.</p>
     <nav class="contact-links" aria-label="Footer">
       <div class="text-links">
         <a href="{PROFILES[0][1]}">LinkedIn</a>
@@ -190,7 +191,7 @@ def _work_row(case):
 
 def work_index(origin):
     rows = '\n'.join(_work_row(case) for case in CASES)
-    hero = page_hero('Selected work', 'Case studies in superconductivity, quantum hardware and scientific software.')
+    hero = page_hero('Selected work', 'A closer look at my work on superconductivity, quantum hardware and scientific software.')
     body = f'''{hero}
     <div class="page-wrap work-content">
       <ul class="index-list" aria-label="Case studies">

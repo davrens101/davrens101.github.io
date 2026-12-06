@@ -42,12 +42,12 @@ sub,sup{line-height:0}
 .contact-links{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.75rem;font-size:.9375rem}
 .contact .note{margin-top:.8rem}
 
-.intro{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-areas:"heading portrait" "links portrait" "bio portrait";align-items:start;gap:.85rem 1.75rem;padding-top:clamp(2rem,5vw,4.5rem)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 252px;grid-template-areas:"heading portrait" "links portrait" "bio portrait";align-items:start;gap:.85rem 1.75rem;padding-top:clamp(2rem,5vw,4.5rem)}
 .intro-heading{grid-area:heading;align-self:center}
 .portrait{grid-area:portrait}
 .portrait img{width:100%;border-radius:5px}
 .identity{margin-top:.45rem;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
-.intro nav{grid-area:links;font-size:.9375rem}
+.intro nav{grid-area:links;font-size:.9375rem;column-gap:.9rem}
 .bio{grid-area:bio}
 .home-section{margin-top:2.4rem;padding-top:1.35rem;border-top:1px solid var(--rule)}
 .home-section h2{margin-bottom:.7rem}
@@ -76,7 +76,7 @@ sub,sup{line-height:0}
 .skills dt::after{content:": "}
 
 @media (max-width:44.999rem){
-  .intro{grid-template-columns:minmax(0,1fr) 144px;grid-template-areas:"heading portrait" "links links" "bio bio";gap:.85rem 1rem}
+  .intro{grid-template-columns:minmax(0,1fr) 184px;grid-template-areas:"heading portrait" "links links" "bio bio";gap:.85rem 1rem}
 }
 @media (max-width:38rem){
   .experience header{grid-template-columns:1fr}
@@ -84,8 +84,11 @@ sub,sup{line-height:0}
   .photo-pair{grid-template-columns:1fr}
 }
 @media (max-width:29.999rem){
-  .intro{grid-template-columns:minmax(0,1fr) 104px;column-gap:.8rem}
+  .intro{grid-template-columns:minmax(0,1fr) 140px;column-gap:.8rem}
   .home-section{margin-top:2rem}
+}
+@media (max-width:21.999rem){
+  .intro{grid-template-columns:minmax(0,1fr) 124px}
 }
 @media print{
   body{background:white;color:black}

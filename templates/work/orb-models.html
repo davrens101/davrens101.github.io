@@ -1,24 +1,24 @@
 <section class="editorial-section">
-  <h2>Problem</h2>
+  <h2>When a cell has no volume</h2>
   <div class="section-copy">
-    <p>A force-field library has to compute reliably before anyone can judge a model's predictions.</p>
+    <p>Training a force field depends on finite gradients. In orb-models, those gradients could become non-finite for molecular cells with zero volume.</p>
   </div>
 </section>
 <section class="editorial-section">
   <h2>What I changed</h2>
   <div class="section-copy">
-    <p>I fixed a numerical stability issue in the existing orb-models package and kept the change to that software problem.</p>
+    <p>I patched orb-models so the training gradients stay finite in that case.</p>
   </div>
 </section>
 <section class="editorial-section">
   <h2>How it was checked</h2>
   <div class="section-copy">
-    <p>The public pull request shows the patch and its checks, so the code and the behavior it addressed can be reviewed together.</p>
+    <p>The public pull request shows the patch alongside the checks for the behavior it addresses.</p>
   </div>
 </section>
 <section class="editorial-section">
-  <h2>Outcome</h2>
+  <h2>Scope of the fix</h2>
   <div class="section-copy">
-    <p>A contribution to a shared materials ML library, not a new force field, accuracy benchmark, or claim about predicted materials.</p>
+    <p>This was a numerical fix in a shared materials library. I didn&rsquo;t develop a new force field or benchmark its accuracy, and the patch makes no claim about any material.</p>
   </div>
 </section>
