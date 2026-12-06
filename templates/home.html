@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfaf7">
+  <meta name="theme-color" content="#142941">
   <!-- portfolio-meta -->
   <link rel="preload" href="/assets/v11/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/v11/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,6 +17,7 @@
     <nav aria-label="Main">
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
+      <a class="nav-wide" href="#outside-work">Outside work</a>
       <a class="nav-wide" href="#talks">Talks</a>
       <a class="nav-wide" href="#contact">Contact</a>
       <a class="nav-pill" href="/assets/davis-rens-resume.pdf">Resume</a>
@@ -35,8 +36,9 @@
           </picture>
         </figure>
         <div class="hero-copy">
+          <p class="hero-kicker">Physics &middot; Chemistry &middot; Superconductivity</p>
           <h1 id="hero-name">Davis Rens</h1>
-          <p class="hero-line">I&rsquo;m a scientist and founder. My work spans physics and chemistry, from building quantum hardware and studying nanomaterials in the lab to writing papers on superconductivity.</p>
+          <p class="hero-line">I build quantum hardware, make nanomaterials and write papers about superconductivity. I co-founded SuperMatics, which was acquired in November 2026, nine months after founding.</p>
           <p class="status">Open to research roles across the physical sciences, from quantum hardware and materials to AI for science. Based in Berkeley, CA.</p>
           <p class="cta">
             <a class="btn btn-ink" href="/assets/davis-rens-resume.pdf">Resume <span class="btn-note">PDF</span></a>
@@ -52,11 +54,44 @@
       <div class="wrap">
         <h2 class="label" id="h-highlights">Highlights</h2>
         <ul class="hl">
+          <li class="hl-founder"><strong>9 months</strong><span>From co-founding SuperMatics to acquisition in November 2026. <a href="#supermatics">How we built it</a></span></li>
           <li><strong>2 years</strong><span>From intern to Senior Quantum Engineer at Rigetti, building hardware for quantum computers.</span></li>
           <li><strong>3 preprints</strong><span>Sole author, on theoretical models of superconductivity; one with machine-checked Lean 4 proofs.</span></li>
-          <li><strong>9 months</strong><span>From co-founding SuperMatics to its acquisition in November 2026.</span></li>
           <li><strong>66 PRs</strong><span>Merged into 41 open-source AI and science projects, including Meta&rsquo;s fairchem.</span></li>
         </ul>
+        <ul class="founder-notes" aria-label="SuperMatics milestones">
+          <li><strong>MagLab contract</strong><span>Cryogenic thermal modeling for the National High Magnetic Field Laboratory.</span></li>
+          <li><strong>Signed R&amp;D agreement</strong><span>A statement of work with a leading AI-chip manufacturer.</span></li>
+          <li><strong>Helped raise $3.3M</strong><span>Funding for SuperMatics.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec outside" id="outside-work" aria-labelledby="h-outside-work">
+      <div class="wrap">
+        <div class="outside-panel">
+          <p class="outside-kicker">Away from the lab</p>
+          <h2 class="sec-title" id="h-outside-work">Outside work</h2>
+          <p class="outside-intro">A few things I like when I&rsquo;m not in the lab.</p>
+          <ul class="outside-grid">
+            <li class="outside-climb">
+              <svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true" focusable="false"><circle cx="62" cy="14" r="7" fill="currentColor"/><path d="M5 51 29 14l13 18 9-11 24 30H5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m21 27 8 5 8-6m7 9 7 4 7-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Outdoor rock climbing</span>
+            </li>
+            <li class="outside-plants">
+              <svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true" focusable="false"><path d="M40 40c0-13 6-25 18-32M40 32c-2-10-8-15-17-18m17 18C30 33 20 27 19 14c13-1 21 7 21 18Zm4-10C45 12 51 6 64 7c-1 12-9 17-20 15ZM25 40h30m-26 0 4 14h14l4-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Caring for my plants</span>
+            </li>
+            <li class="outside-magic">
+              <svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="19" y="11" width="29" height="40" rx="4" transform="rotate(-16 33.5 31)"/><rect x="33" y="10" width="29" height="40" rx="4" transform="rotate(12 47.5 30)" fill="var(--tile)"/><path d="m47 20 8 11-8 9-8-11 8-9Z"/><path d="m12 12 4-4m48 44 6-4" stroke-linecap="round"/></g></svg>
+              <span>Magic: The Gathering</span>
+            </li>
+            <li class="outside-walk">
+              <svg viewBox="0 0 80 60" width="80" height="60" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 51c5-16 42-5 46-18S32 24 33 13" stroke-dasharray="3 5"/><path d="M43 13c0 6-10 15-10 15S23 19 23 13a10 10 0 0 1 20 0Z"/><circle cx="33" cy="13" r="3"/><path d="M62 12v10m-5-5h10"/></g></svg>
+              <span>Long walks and exploring</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -265,21 +300,15 @@
       </div>
     </section>
 
-    <section class="sec" id="outside-work" aria-labelledby="h-outside-work">
-      <div class="wrap">
-        <h2 class="sec-title" id="h-outside-work">Outside work</h2>
-        <p class="lede">I love outdoor rock climbing and long walks that leave time to explore. I&rsquo;m just as happy taking care of my plants or sitting down for a game of Magic: The Gathering.</p>
-      </div>
-    </section>
-
     <section class="sec" id="skills" aria-labelledby="h-skills">
       <div class="wrap">
         <h2 class="sec-title" id="h-skills">Skills</h2>
         <dl class="skills">
-          <div><dt>Physics</dt><dd>Superconductivity theory, first-principles and multiphysics simulation, cryogenics, formal proofs in Lean 4</dd></div>
-          <div><dt>Lab</dt><dd>Dilution refrigerators, thin films, nanomaterials synthesis and characterization</dd></div>
-          <div><dt>Software</dt><dd>Python, Rust, data pipelines, workflow tools</dd></div>
-          <div><dt>Machine learning</dt><dd>PyTorch, property models and interatomic potentials, evals and RL environments for AI agents, multi-agent LLM systems</dd></div>
+          <div><dt>Experimental physics and chemistry</dt><dd>Dilution-refrigerator cooldowns to 10 mK, cryogenic wiring and component installs. Thin-film deposition by electron-beam evaporation and atomic layer deposition (ALD). Nanoparticle synthesis with glovebox and Schlenk techniques. XRD analysis, Raman, FTIR, SEM/EDX, TEM and UV-Vis.</dd></div>
+          <div><dt>Theory and simulation</dt><dd>Eliashberg theory, lattice pairing and first-principles DFT with Quantum ESPRESSO. Electron-phonon workflows with EPW. Cryogenic thermal modeling, COMSOL multiphysics, CFD, certified interval arithmetic and formal proofs in Lean 4.</dd></div>
+          <div><dt>Software and infrastructure</dt><dd>Python, Rust and MATLAB. Git and CI, data pipelines and provenance, lab workflow automation, and job orchestration for cloud GPUs.</dd></div>
+          <div><dt>Machine learning</dt><dd>PyTorch and Hugging Face. LoRA and full fine-tuning, multi-GPU training, materials property models and interatomic potentials. Bayesian optimization, scientific evals and RL environments for AI agents.</dd></div>
+          <div><dt>Founding and leadership</dt><dd>Company co-founding, fundraising, technical strategy and contract work. Engineering team leadership, lab operations and undergraduate mentoring.</dd></div>
           <div><dt>Languages</dt><dd>Spanish (professional working) &middot; Mandarin (limited working) &middot; ASL (beginner)</dd></div>
         </dl>
       </div>
