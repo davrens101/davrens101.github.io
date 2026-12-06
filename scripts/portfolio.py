@@ -10,7 +10,7 @@ WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum har
                     'nanotube measurements, open-source software and scientific AI evaluation.')
 IMAGE = '/assets/portfolio-card.png'
 IMAGE_ALT = ('Davis Rens, scientist and founder, beside a photo of him smiling, with four results: intern to Senior Quantum '
-             'Engineer in 2 years, 3 sole-author preprints, acquired in 9 months, 65 merged pull requests.')
+             'Engineer in 2 years, 3 sole-author preprints, acquired in 9 months, 66 merged pull requests across 41 projects.')
 
 # Profiles for the Person markup. The footer closing every page, home included, shows the first
 # three as pills with Substack, and the rest as plain links.
@@ -76,7 +76,7 @@ CASE_HEROES = {
     'verified-research-agents': ('101/127', 'Pinned tasks passing in fresh-container replay'),
     'supermatics': ('9 months', 'From founding in February 2026 to acquisition in November 2026'),
     'berkeley-lab-ml': ('3', 'Measurement methods: Raman, FTIR and electron microscopy'),
-    'orb-models': ('65', 'Merged pull requests across 40 upstream repositories'),
+    'orb-models': ('66', 'Merged pull requests across 41 upstream repositories'),
     'eliashberg-bound': ('0.1827', 'The sharp constant in the proved ceiling. Preprint, sole author'),
     'rigetti-cryogenics': ('2 years', 'From intern to Senior Quantum Engineer'),
 }
