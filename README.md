@@ -23,7 +23,7 @@ Social preview and icons are generated assets, committed so the build stays depe
 
 ### Home page (`assets/v11/`)
 
-The home page is a resume in reading order: a hero with a photo, one sentence, the status line and links (resume PDF, email, GitHub, Google Scholar); four headline results; an experience timeline (SuperMatics, the preprints, Rigetti, Berkeley Lab, UC Berkeley), each entry with dates, a few plain bullets and a link to the evidence; four selected-work cards with small figures; talks and writing with event photos; skills; and the contact footer. It is light paper and black ink, set in EB Garamond for headings and Inter for text.
+The home page starts with a science-first introduction, a photo, a status line and links to the resume, research archive and profiles. Its four highlights lead into an experience timeline, selected-work cards, talks and writing with event photos, a short personal section, skills and a contact footer with profile links. It is light paper and black ink, set in EB Garamond for headings and Inter for text.
 
 - `assets/v11/home.css` styles the page. There is no home-page JavaScript. The build writes the 127 eval grid squares into the home page and the evals case study (`EVAL_TASKS` and `EVAL_PASSING` in `scripts/build.py`).
 - `assets/v11/fonts/` holds latin variable-weight woff2 files for EB Garamond (upright and italic) and Inter (SIL OFL; see `OFL.txt`). The italic is used only by the resume source. Every page uses just these two families.

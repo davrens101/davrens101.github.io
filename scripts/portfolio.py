@@ -2,15 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist and founder, AI for science'
-HOME_DESCRIPTION = ('Physicist and founder in Berkeley, open to research roles in AI for materials and science. Co-founded '
-                    'SuperMatics, an AI company for superconductors, acquired nine months later. Before that, quantum hardware at Rigetti.')
+HOME_TITLE = 'Davis Rens | Scientist and founder'
+HOME_DESCRIPTION = ('Davis Rens is a scientist and founder in Berkeley. Explore his work in quantum hardware, nanomaterials '
+                    'and superconductivity, from lab experiments to research papers.')
 WORK_TITLE = 'Selected work | Davis Rens'
-WORK_DESCRIPTION = ('Six case studies: scientific AI evals, an AI startup for superconductors, applied machine learning, '
-                    'open source, mathematical physics and quantum hardware.')
+WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
+                    'nanotube measurements, open-source software and scientific AI evaluation.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = ('Davis Rens, physicist and founder, beside a photo of him smiling, with four results: acquired in 9 months, '
-             'intern to Senior Quantum Engineer in 2 years, 3 sole-author preprints, 65 merged pull requests.')
+IMAGE_ALT = ('Davis Rens, scientist and founder, beside a photo of him smiling, with four results: intern to Senior Quantum '
+             'Engineer in 2 years, 3 sole-author preprints, acquired in 9 months, 65 merged pull requests.')
 
 # Profiles for the Person markup. The footer closing every page, home included, shows the first
 # three as pills with Substack, and the rest as plain links.
@@ -21,7 +21,6 @@ PROFILES = (
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
 )
 SUBSTACK = 'https://davisrens.substack.com/'
-EMAIL = 'davisrens@gmail.com'
 RESUME = '/assets/davis-rens-resume.pdf'
 SOURCE = 'https://github.com/davrens101/davrens101.github.io'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -115,7 +114,9 @@ def metadata(origin, path, title, description, *, person=False):
     if person:
         structured = {
             '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'AI engineer'],
+            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Scientist', 'Founder'],
+            'description': description, 'image': origin + '/assets/photos/portrait-816.jpg',
+            'knowsAbout': ['Physics', 'Chemistry', 'Quantum hardware', 'Materials science', 'Superconductivity', 'Cryogenics'],
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
             'sameAs': [url for _, url in PROFILES],
         }
@@ -146,9 +147,7 @@ def footer(note=''):
       </figure>
       <div class="contact-copy">
         <h2>Let&rsquo;s talk.</h2>
-        <p class="lede">Email is the fastest way to reach me.</p>
-        <p class="contact-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p class="contact-base">Based in Berkeley, CA.</p>
+        <p class="lede">I&rsquo;m based in Berkeley, CA. You can reach me on LinkedIn.</p>
         <ul class="pills">
           {pills}
         </ul>

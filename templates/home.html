@@ -36,13 +36,13 @@
         </figure>
         <div class="hero-copy">
           <h1 id="hero-name">Davis Rens</h1>
-          <p class="hero-line">Physicist and founder. I build AI that does real science. The company I co-&#8288;founded was acquired nine months after we started.</p>
-          <p class="status">Open to research roles in AI for materials and science. Based in Berkeley, CA.</p>
+          <p class="hero-line">I&rsquo;m a scientist and founder. My work spans physics and chemistry, from building quantum hardware and studying nanomaterials in the lab to writing papers on superconductivity.</p>
+          <p class="status">Open to research and engineering roles in quantum hardware, materials and the physical sciences. Based in Berkeley, CA.</p>
           <p class="cta">
             <a class="btn btn-ink" href="/assets/davis-rens-resume.pdf">Resume <span class="btn-note">PDF</span></a>
-            <a class="btn" href="mailto:davisrens@gmail.com">Email</a>
+            <a class="btn" href="/research/">Research papers</a>
             <a class="btn" href="https://github.com/davrens101">GitHub</a>
-            <a class="btn" href="https://scholar.google.com/citations?user=gmOGQR4AAAAJ">Google Scholar</a>
+            <a class="btn" href="https://www.linkedin.com/in/davisrens/">LinkedIn</a>
           </p>
         </div>
       </div>
@@ -52,9 +52,9 @@
       <div class="wrap">
         <h2 class="label" id="h-highlights">Highlights</h2>
         <ul class="hl">
-          <li><strong>9 months</strong><span>From co-founding SuperMatics, an AI company for superconductors, to its acquisition.</span></li>
           <li><strong>2 years</strong><span>From intern to Senior Quantum Engineer at Rigetti, building hardware for quantum computers.</span></li>
-          <li><strong>3 preprints</strong><span>Sole author. Two prove conjectures physicists had posed about superconductors.</span></li>
+          <li><strong>3 preprints</strong><span>Sole author. Two prove conjectures about theoretical models of superconductivity.</span></li>
+          <li><strong>9 months</strong><span>From co-founding SuperMatics to its acquisition in November 2026.</span></li>
           <li><strong>65 PRs</strong><span>Merged into 40 open-source AI and science projects, including Meta&rsquo;s fairchem.</span></li>
         </ul>
       </div>
@@ -79,11 +79,11 @@
                 <figcaption>Presenting SuperMatics at the Plug and Play Silicon Valley Summit, November 2026.</figcaption>
               </figure>
               <div class="entry-body">
-                <p class="lede">I co-founded SuperMatics, an AI company that designs superconducting materials and hardware in software, before anything is made. We took it from zero to acquisition in nine months.</p>
+                <p class="lede">I co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026.</p>
                 <ul class="bullets">
-                  <li>Built the AI platform at its core: models that predict what a new material will do, propose how to make it, and simulate the finished wire, coils and cables.</li>
-                  <li>Set the technical strategy, led contract work with a national lab, a leading AI-chip company and quantum-computing startups, and helped raise funding.</li>
-                  <li>Built evals and training environments that test whether AI agents get the science right, and a research engine whose results count only after independent checks pass.</li>
+                  <li>Led the science and technical strategy, including contract work with a national lab and quantum-computing startups.</li>
+                  <li>Used physics simulations and machine learning to predict material properties, propose synthesis routes and model wire, coils and cables before fabrication.</li>
+                  <li>Built evaluations that test whether AI agents get the science right, with independent checks on their results.</li>
                 </ul>
                 <p class="more"><a href="/work/supermatics/">Case study: building SuperMatics <span aria-hidden="true">→</span></a></p>
               </div>
@@ -121,7 +121,7 @@
               <div class="entry-body">
                 <p class="lede">I worked on the hardware that keeps superconducting quantum computers colder than deep space, and went from intern to Senior Quantum Engineer in two years.</p>
                 <ul class="bullets">
-                  <li>Developed new cryogenic hardware for denser quantum computers, from concept through procurement, and co-developed multi-fridge designs that carry more control lines than one fridge can (APS 2026 talk, co-author).</li>
+                  <li>Developed cryogenic hardware for denser quantum computers, from concept through procurement, and co-developed designs that carry more control lines by using multiple dilution units.</li>
                   <li>Led cryogenic operations across platforms, from cooldowns to 10 mK to wiring and installs, and built ML and physics models on live fridge telemetry that predict thermal performance and flag anomalies.</li>
                   <li>Supported Rigetti&rsquo;s work onsite at Fermilab&rsquo;s SQMS center, a national quantum research center, and in Washington, D.C., on national quantum funding and infrastructure.</li>
                 </ul>
@@ -139,8 +139,8 @@
               </div>
               <div class="entry-body">
                 <ul class="bullets">
-                  <li>Built PyTorch, Rust and Python pipelines that flag unusual device measurements, replacing spreadsheet analysis.</li>
                   <li>Designed, simulated and characterized carbon-nanotube devices, and mentored undergraduates.</li>
+                  <li>Built Rust and Python pipelines with PyTorch to flag unusual device measurements, replacing spreadsheet analysis.</li>
                 </ul>
                 <p class="more"><a href="/work/berkeley-lab-ml/">Case study: ML at Berkeley Lab <span aria-hidden="true">→</span></a></p>
               </div>
@@ -170,15 +170,6 @@
       <div class="wrap">
         <h2 class="sec-title" id="h-work">Selected work</h2>
         <ul class="work-grid">
-          <li class="work-card rv" id="evals">
-            <figure class="work-fig">
-              <div class="grid127" role="img" aria-label="127 squares, 101 filled: 127 pinned tasks, 101 passing"><!-- eval-grid --></div>
-              <figcaption class="fig-key"><span class="key-pass">101 passing</span><span class="key-open">26 not yet</span></figcaption>
-            </figure>
-            <h3>Grading AI that does science</h3>
-            <p>A score means something only if the agent can&rsquo;t game the grader. Here, the agent fixes real scientific software, hidden tests grade the fix, and every pass is replayed from scratch.</p>
-            <p class="more"><a href="/work/verified-research-agents/">How the grading works <span aria-hidden="true">→</span></a></p>
-          </li>
           <li class="work-card rv" id="ceiling">
             <figure class="work-fig fig-formula">
               <p class="formula" role="img" aria-label="T c is less than 0.1827 times the square root of lambda times the mean squared phonon frequency"><i>T</i><sub>c</sub> &lt; 0.1827 &radic;<span class="over"><i>&lambda;</i>&lang;<i>&omega;</i><sup>2</sup>&rang;</span></p>
@@ -187,20 +178,6 @@
             <h3>How warm can a superconductor get?</h3>
             <p>For conventional superconductors, physicists conjectured a temperature ceiling set by how strongly electrons couple to lattice vibrations. I proved it, in the isotropic Eliashberg model with no Coulomb repulsion. Preprint, sole author.</p>
             <p class="more"><a href="/research/eliashberg-tc-bounds/">The paper, its scope and code <span aria-hidden="true">→</span></a></p>
-          </li>
-          <li class="work-card rv" id="open-source">
-            <figure class="work-fig">
-              <div class="bars" role="img" aria-label="65 merged pull requests by area: machine learning 23, materials and chemistry 21, quantum 14, fusion and energy 7">
-                <p class="bar" style="--v:23"><span>Machine learning</span><b>23</b></p>
-                <p class="bar" style="--v:21"><span>Materials and chemistry</span><b>21</b></p>
-                <p class="bar" style="--v:14"><span>Quantum</span><b>14</b></p>
-                <p class="bar" style="--v:7"><span>Fusion and energy</span><b>7</b></p>
-              </div>
-              <figcaption>Merged pull requests by area, 65 in total.</figcaption>
-            </figure>
-            <h3>Fixes inside the AI that models atoms</h3>
-            <p>Mostly correctness fixes, in projects like Meta&rsquo;s fairchem, MACE and CHGNet. In models like these, a silent bug becomes a wrong prediction downstream.</p>
-            <p class="more"><a href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests">Every merged PR on GitHub <span aria-hidden="true">↗</span></a><a href="/work/orb-models/">The orb-models fix <span aria-hidden="true">→</span></a></p>
           </li>
           <li class="work-card rv" id="hardware">
             <figure class="work-fig">
@@ -220,6 +197,29 @@
             <h3>Colder than deep space</h3>
             <p>Qubits sit at about 10 mK, and every wire into that cold carries heat, capping how many qubits one fridge can run. At Rigetti I worked on raising that cap.</p>
             <p class="more"><a href="/work/rigetti-cryogenics/">Inside the cryogenic work <span aria-hidden="true">→</span></a></p>
+          </li>
+          <li class="work-card rv" id="open-source">
+            <figure class="work-fig">
+              <div class="bars" role="img" aria-label="65 merged pull requests by area: machine learning 23, materials and chemistry 21, quantum 14, fusion and energy 7">
+                <p class="bar" style="--v:23"><span>Machine learning</span><b>23</b></p>
+                <p class="bar" style="--v:21"><span>Materials and chemistry</span><b>21</b></p>
+                <p class="bar" style="--v:14"><span>Quantum</span><b>14</b></p>
+                <p class="bar" style="--v:7"><span>Fusion and energy</span><b>7</b></p>
+              </div>
+              <figcaption>Merged pull requests by area, 65 in total.</figcaption>
+            </figure>
+            <h3>Fixes inside the AI that models atoms</h3>
+            <p>Mostly correctness fixes, in projects like Meta&rsquo;s fairchem, MACE and CHGNet. In models like these, a silent bug becomes a wrong prediction downstream.</p>
+            <p class="more"><a href="https://github.com/search?q=author%3Adavrens101+is%3Apr+is%3Amerged&amp;type=pullrequests">Every merged PR on GitHub <span aria-hidden="true">↗</span></a><a href="/work/orb-models/">The orb-models fix <span aria-hidden="true">→</span></a></p>
+          </li>
+          <li class="work-card rv" id="evals">
+            <figure class="work-fig">
+              <div class="grid127" role="img" aria-label="127 squares, 101 filled: 127 pinned tasks, 101 passing"><!-- eval-grid --></div>
+              <figcaption class="fig-key"><span class="key-pass">101 passing</span><span class="key-open">26 not yet</span></figcaption>
+            </figure>
+            <h3>Grading AI that does science</h3>
+            <p>A score means something only if the agent can&rsquo;t game the grader. Here, the agent fixes real scientific software, hidden tests grade the fix, and every pass is replayed from scratch.</p>
+            <p class="more"><a href="/work/verified-research-agents/">How the grading works <span aria-hidden="true">→</span></a></p>
           </li>
         </ul>
         <p class="more more-all"><a href="/work/">All six case studies <span aria-hidden="true">→</span></a></p>
@@ -254,7 +254,6 @@
         </div>
         <ul class="media-list">
           <li><span class="kind">Interviews</span><p>Recorded interviews airing 2026 to 2027: Physics World Weekly (IOP Publishing), Data Center Revolution and Data Center Dynamics.</p></li>
-          <li><span class="kind">Talk, APS 2026</span><p><a href="https://meetings-archive.aps.org/smt/2026/mar-u15/10">Increasing the number of control lines in multiple dilution unit fridges <span aria-hidden="true">↗</span></a> Co-author, APS Global Physics Summit.</p></li>
           <li><span class="kind">Startup talks</span><p>Presented SuperMatics at Plug and Play&rsquo;s Silicon Valley Summit and at NeoCity, Florida, as one of 11 startups in its Semiconductor Accelerator.</p></li>
           <li><span class="kind">Op-ed, October 2026</span><p>&ldquo;The AI boom needs superconducting wire, not another record,&rdquo; RealClearEnergy.</p></li>
           <li><span class="kind">Essays</span><p><a href="https://davisrens.substack.com/">The Last Material and Working Backward, on Substack <span aria-hidden="true">↗</span></a></p></li>
@@ -262,14 +261,21 @@
       </div>
     </section>
 
+    <section class="sec" id="outside-work" aria-labelledby="h-outside-work">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-outside-work">Outside work</h2>
+        <p class="lede">I love outdoor rock climbing, taking care of plants, and playing Magic: The Gathering. I&rsquo;m also happy just going for a long walk and exploring.</p>
+      </div>
+    </section>
+
     <section class="sec" id="skills" aria-labelledby="h-skills">
       <div class="wrap">
         <h2 class="sec-title" id="h-skills">Skills</h2>
         <dl class="skills">
-          <div><dt>Machine learning</dt><dd>PyTorch, property models and interatomic potentials, evals and RL environments for AI agents, multi-agent LLM systems</dd></div>
           <div><dt>Physics</dt><dd>Superconductivity theory, first-principles and multiphysics simulation, cryogenics, formal proofs in Lean 4</dd></div>
           <div><dt>Lab</dt><dd>Dilution refrigerators, thin films, nanomaterials synthesis and characterization</dd></div>
           <div><dt>Software</dt><dd>Python, Rust, data pipelines, workflow tools</dd></div>
+          <div><dt>Machine learning</dt><dd>PyTorch, property models and interatomic potentials, evals and RL environments for AI agents, multi-agent LLM systems</dd></div>
         </dl>
       </div>
     </section>
