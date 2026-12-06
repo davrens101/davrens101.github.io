@@ -15,15 +15,13 @@
   <main class="wrap" id="main" tabindex="-1">
     <header class="intro">
       <div class="intro-heading">
-        <div>
-          <h1 id="hero-name">Davis Rens</h1>
-          <p class="identity">Physicist and chemist working on superconductors, quantum hardware and AI for science</p>
-        </div>
-        <picture class="portrait">
-          <source type="image/avif" srcset="/assets/photos/face-240.avif">
-          <img src="/assets/photos/face-240.jpg" width="240" height="240" alt="Davis Rens" fetchpriority="high">
-        </picture>
+        <h1 id="hero-name">Davis Rens</h1>
+        <p class="identity">Physicist and chemist working on superconductors, quantum hardware and AI for science</p>
       </div>
+      <picture class="portrait">
+        <source type="image/avif" srcset="/assets/photos/face-240.avif 240w, /assets/photos/face-480.avif 480w" sizes="(min-width: 45rem) 184px, (min-width: 30rem) 144px, 104px">
+        <img src="/assets/photos/face-240.jpg" srcset="/assets/photos/face-240.jpg 240w, /assets/photos/face-480.jpg 480w" sizes="(min-width: 45rem) 184px, (min-width: 30rem) 144px, 104px" width="480" height="480" alt="Davis Rens" fetchpriority="high">
+      </picture>
       <nav class="text-links" aria-label="Profiles and resume">
         <a href="/assets/davis-rens-resume.pdf">Resume (PDF)</a>
         <a href="https://scholar.google.com/citations?user=gmOGQR4AAAAJ">Google Scholar</a>
@@ -31,7 +29,7 @@
         <a href="https://www.linkedin.com/in/davisrens/">LinkedIn</a>
         <a href="https://davisrens.substack.com/">Substack</a>
       </nav>
-      <p class="bio">I co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after we started. Before that, I went from intern to Senior Quantum Engineer at Rigetti in two years. I&rsquo;m based in Berkeley, California, and looking for research roles across the physical sciences and AI for science.</p>
+      <p class="bio">I like problems that take me from a model on my screen to a measurement in the lab. I co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after we started. Before that, I went from intern to Senior Quantum Engineer at Rigetti in two years. I&rsquo;m based in Berkeley, California, and looking for research roles across the physical sciences and AI for science.</p>
     </header>
 
     <section class="home-section" id="highlights" aria-labelledby="h-highlights">
@@ -61,6 +59,19 @@
           <li>Built a physics-informed X-ray diffraction system that identifies which crystalline phases are present in a scan.</li>
           <li>Built evaluations for scientific AI agents, with independent checks on their results.</li>
         </ul>
+        <div class="photo-pair">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="/assets/photos/banner-640.avif 640w, /assets/photos/banner-960.avif 960w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)">
+              <img src="/assets/photos/banner-640.jpg" srcset="/assets/photos/banner-640.jpg 640w, /assets/photos/banner-960.jpg 960w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)" width="960" height="594" alt="Davis holding a microphone in front of a SuperMatics slide" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="figure-caption">Sharing what we&rsquo;d built at the Plug and Play Silicon Valley Summit, November 2026.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/photos/berkeley-lc-ms.jpg" width="810" height="994" alt="A liquid chromatography mass spectrometer and bench equipment" loading="lazy" decoding="async">
+            <figcaption class="figure-caption">LC–MS equipment at a UC Berkeley lab, from the SuperMatics photo archive.</figcaption>
+          </figure>
+        </div>
       </article>
 
       <article class="experience" id="preprints">
@@ -119,13 +130,25 @@
 
     <section class="home-section" id="work" aria-labelledby="h-work">
       <h2 id="h-work">Selected work</h2>
-      <ul>
-        <li><a href="/work/supermatics/">Building SuperMatics</a>: Physics and ML for designing superconducting materials and hardware before fabrication.</li>
-        <li id="hardware"><a href="/work/rigetti-cryogenics/">Keeping superconducting qubits cold</a>: Cryogenic hardware, operations and modeling down to 10 mK.</li>
-        <li id="ceiling"><a href="/work/eliashberg-bound/">A sharp bound in the Eliashberg model</a>: Proving a conjectured ceiling for the onset of superconductivity.</li>
-        <li id="evals"><a href="/work/verified-research-agents/">Evaluations for scientific AI agents</a>: Grading repairs to real scientific software with independent tests.</li>
-        <li><a href="/work/berkeley-lab-ml/">Finding unusual signals in nanotube data</a>: Replacing spreadsheet analysis with a device-measurement pipeline.</li>
-        <li id="open-source"><a href="/work/orb-models/">A numerical stability fix in orb-models</a>: Keeping force-field training gradients finite for molecular cells without volume.</li>
+      <ul class="selected-work">
+        <li>
+          <p><a href="/work/supermatics/">Building SuperMatics</a><span>Physics and ML for designing superconducting materials and hardware before fabrication.</span></p>
+          <figure>
+            <img src="/assets/photos/summit-exhibit.jpg" width="683" height="600" alt="A laptop and sign on the SuperMatics exhibit table" loading="lazy" decoding="async">
+            <figcaption class="figure-caption">Our summit exhibit</figcaption>
+          </figure>
+        </li>
+        <li id="hardware"><p><a href="/work/rigetti-cryogenics/">Keeping superconducting qubits cold</a><span>Cryogenic hardware, operations and modeling down to 10 mK.</span></p></li>
+        <li id="ceiling">
+          <p><a href="/work/eliashberg-bound/">A sharp bound in the Eliashberg model</a><span>Proving a conjectured ceiling for the onset of superconductivity.</span></p>
+          <figure class="work-diagram">
+            <img src="/assets/figures/eliashberg-tc-bounds.png" width="1049" height="319" alt="Sign patterns of the transfer operator and its terms" loading="lazy" decoding="async">
+            <figcaption class="figure-caption"><a href="/research/eliashberg-tc-bounds/">Davis Rens, cropped paper figure</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+          </figure>
+        </li>
+        <li id="evals"><p><a href="/work/verified-research-agents/">Evaluations for scientific AI agents</a><span>Grading repairs to real scientific software with independent tests.</span></p></li>
+        <li><p><a href="/work/berkeley-lab-ml/">Finding unusual signals in nanotube data</a><span>Replacing spreadsheet analysis with a device-measurement pipeline.</span></p></li>
+        <li id="open-source"><p><a href="/work/orb-models/">A numerical stability fix in orb-models</a><span>Keeping force-field training gradients finite for molecular cells without volume.</span></p></li>
       </ul>
       <nav class="text-links section-links" aria-label="Work and research archives">
         <a href="/work/">Case study index</a>
@@ -142,11 +165,27 @@
         <li><a href="https://davisrens.substack.com/">The Last Material</a>, essays on Substack.</li>
         <li>Recorded interviews for <i>Physics World Weekly</i>, <i>Data Center Revolution</i> and <i>Data Center Dynamics</i>, airing in 2026 and 2027.</li>
       </ul>
+      <div class="photo-pair">
+        <figure>
+          <picture>
+            <source type="image/avif" srcset="/assets/photos/neocity-440.avif 440w, /assets/photos/neocity-875.avif 875w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)">
+            <img src="/assets/photos/neocity-440.jpg" srcset="/assets/photos/neocity-440.jpg 440w, /assets/photos/neocity-875.jpg 875w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)" width="875" height="630" alt="Davis speaking on stage at Plug and Play NeoCity, seen from the audience" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="figure-caption">Talking about SuperMatics at Plug and Play NeoCity in Kissimmee, Florida.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/avif" srcset="/assets/photos/pitch-480.avif 480w, /assets/photos/pitch-752.avif 752w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)">
+            <img src="/assets/photos/pitch-480.jpg" srcset="/assets/photos/pitch-480.jpg 480w, /assets/photos/pitch-752.jpg 752w" sizes="(max-width: 38rem) calc(100vw - 2.5rem), (min-width: 49rem) 358px, calc(50vw - 1.875rem)" width="752" height="552" alt="Davis pitching in front of the Berkeley Gateway Accelerator banner" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="figure-caption">Pitching at Berkeley Gateway&rsquo;s Quantum Pitch Night.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="home-section" id="outside-work" aria-labelledby="h-outside-work">
       <h2 id="h-outside-work">Outside work</h2>
-      <p>I like climbing outdoors, taking care of my plants and playing <i>Magic: The Gathering</i>. I also like going for a long walk without deciding where I&rsquo;ll end up.</p>
+      <p>When I&rsquo;m not working, I like climbing outdoors, taking care of my plants, and playing <i>Magic: The Gathering</i>. I&rsquo;m also a big fan of the long walk with no destination in mind.</p>
     </section>
 
     <section class="home-section" id="skills" aria-labelledby="h-skills">

@@ -19,11 +19,11 @@ Social preview, resume and icons are committed assets, so the build stays depend
 - `assets/portfolio-card.png` (1200 × 630) is the Open Graph and Twitter card. Its source, `scripts/card.html`, uses the same name, research focus and portrait as the home page. To regenerate, serve the repository root over HTTP and capture the page at 1200 × 630 after the local fonts load.
 - `assets/davis-rens-resume.pdf` is the approved public resume, linked from the homepage and the subpage navigation. Replace it with an exact copy of the approved public PDF, not a re-rendered resume.
 - `assets/v11/icons/` holds `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` (a unit cell of rock salt). `python3 scripts/icons.py` regenerates them; it needs Pillow and is not part of the build.
-- `assets/photos/` holds the photos of Davis, cropped and resized from his own originals by `python3 scripts/photos.py <originals dir>` (AVIF and JPEG at two or three widths each; needs Pillow, not part of the build). `assets/photos/MANIFEST.md` lists the source of each crop.
+- `assets/photos/` holds responsive crops generated from Davis's originals by `python3 scripts/photos.py <originals dir>` (requires Pillow; not part of the build), plus two restored archival photographs. `assets/photos/MANIFEST.md` records where each photo came from and where it is used.
 
 ### Layout and styles (`assets/v11/`)
 
-The home page reads like a resume: a short introduction, profile links, selected achievements, experience, case studies, talks and writing, interests and skills. The case and paper pages use the same narrow text column and plain text links. Technical figures, attribution and responsive data tables remain with the work they support.
+The home page pairs a short introduction and research highlights with experience, selected work, talks, personal interests and skills. Captioned photographs appear alongside the experience or event they show. The case and paper pages use the same narrow text column and plain text links. Technical figures, attribution and responsive data tables remain with the work they support.
 
 - `assets/v11/site.css` handles the shared layout, type, navigation and home page. `assets/v11/pages.css` styles cases, archive lists, papers, figures and tables. The site is static and does not use JavaScript, analytics, trackers or external fonts.
 - `assets/v11/fonts/` contains the local EB Garamond and Inter typefaces (SIL OFL; see `OFL.txt`).

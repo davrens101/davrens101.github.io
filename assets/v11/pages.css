@@ -1,5 +1,5 @@
 /* Work and research pages use the same paper, typography and column as the home page. */
-.page-hero{padding-block:2rem 1.25rem}
+.page-hero{padding-block:clamp(1.8rem,5vw,2.65rem) 1.35rem}
 .page-hero h1{font-size:clamp(2.25rem,5vw,3.25rem);overflow-wrap:anywhere}
 .page-hero .page-kicker{margin-bottom:.6rem}
 .page-kicker,.row-meta,.paper-meta{color:var(--muted);font-size:.9375rem;line-height:1.45}
@@ -16,24 +16,27 @@
 .theme-heading p,.supplementary p{margin-top:.45rem}
 .theme-links{font-size:.9375rem}
 
-.case-facts{padding-block:.9rem;margin-bottom:1rem;border-top:1px solid var(--rule);font-size:.9375rem}
-.case-facts>div+div,.evidence>div+div{margin-top:.45rem}
-.case-facts dt,.case-facts dd,.evidence dt,.evidence dd{display:inline}
+.case-facts{display:flex;flex-wrap:wrap;gap:.65rem 1.35rem;padding-block:.9rem;margin-bottom:1.2rem;border-block:1px solid var(--rule);font-size:.9375rem;line-height:1.45}
+.case-facts dt{display:block}
+.case-facts dd{display:block}
+.evidence>div+div{margin-top:.45rem}
+.evidence dt,.evidence dd{display:inline}
 .case-facts dt,.evidence dt,.scope .page-kicker{font-weight:600;color:var(--ink)}
-.case-facts dt::after,.evidence dt::after{content:": "}
-.editorial-section,.case-evidence{padding-block:1.25rem;border-top:1px solid var(--rule)}
+.evidence dt::after{content:": "}
+.editorial-section,.case-evidence{padding-block:1.35rem;border-top:1px solid var(--rule)}
+.case-facts+.editorial-section{border-top:0;padding-top:0}
 .editorial-section h2,.case-evidence h2{margin-bottom:.65rem}
 .section-copy>*+*{margin-top:.75rem}
 .scope{border-inline-start:2px solid var(--rule);padding-inline-start:.8rem;font-size:.9375rem}
 .scope .page-kicker{display:block}
-.case-pager{margin-top:1.25rem}
+.case-pager{margin-top:.25rem;padding-top:.85rem;border-top:1px solid var(--rule)}
 .case-pager p+p{margin-top:.35rem}
 .math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-style:normal}
 
 /* Retain figures, captions and accessible table headings. */
-.case-photo{max-width:23rem;margin-bottom:1.35rem}
+.case-photo{max-width:29rem}
+.case-photo img{width:100%;border-radius:3px}
 .paper-art img{width:100%;max-height:34rem;object-fit:contain}
-.figure-caption{margin-top:.55rem;font-size:.9375rem;color:var(--muted)}
 .grid127{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;max-width:34rem}
 .grid127 i{aspect-ratio:1;border:1px solid var(--muted)}
 .grid127 i.pass{background:var(--ink);border-color:var(--ink)}

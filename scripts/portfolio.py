@@ -116,7 +116,15 @@ def footer(note=''):
     note_html = f'\n    <p class="note">{note}</p>' if note else ''
     return f'''<footer class="wrap contact" id="contact">
     <h2>Contact</h2>
-    <p>You can reach me on <a href="{PROFILES[0][1]}">LinkedIn</a>.</p>{note_html}
+    <p>Want to talk science or compare notes? I&rsquo;d be glad to hear from you.</p>
+    <nav class="contact-links" aria-label="Footer">
+      <div class="text-links">
+        <a href="{PROFILES[0][1]}">LinkedIn</a>
+        <a href="/research/">Research archive</a>
+        <a href="/work/">Case studies</a>
+      </div>
+      <a href="#top">Back to top</a>
+    </nav>{note_html}
   </footer>'''
 
 
