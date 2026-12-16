@@ -2,13 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist and chemist'
-HOME_DESCRIPTION = 'Davis Rens is a physicist and chemist in Berkeley working on superconductors, quantum hardware and AI for science.'
+HOME_TITLE = 'Davis Rens | Physicist and engineer'
+HOME_DESCRIPTION = ('Davis Rens is a physicist and engineer in Berkeley working across AI, quantum computing, '
+                    'semiconductors and energy. Co-founder of Verulam; co-founded SuperMatics (acquired 2026); '
+                    'former Senior Quantum Engineer at Rigetti Computing.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
                     'nanotube measurements, open-source software and scientific AI evaluation.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = 'Portrait of Davis Rens, a physicist and chemist working on superconductors, quantum hardware and AI for science.'
+IMAGE_ALT = 'Portrait of Davis Rens, a physicist and engineer working across AI, quantum computing, semiconductors and energy.'
 
 # Public profiles for the Person metadata.
 PROFILES = (
@@ -98,9 +100,10 @@ def metadata(origin, path, title, description, *, person=False):
     if person:
         structured = {
             '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Scientist', 'Founder'],
+            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Scientist', 'Engineer', 'Founder'],
             'description': description, 'image': origin + '/assets/photos/portrait-816.jpg',
-            'knowsAbout': ['Physics', 'Chemistry', 'Quantum hardware', 'Materials science', 'Superconductivity', 'Cryogenics'],
+            'knowsAbout': ['Physics', 'Chemistry', 'Artificial intelligence', 'Machine learning', 'Quantum computing',
+                           'Semiconductors', 'Superconductivity', 'Cryogenics', 'Materials science', 'Laboratory automation'],
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
             'sameAs': [url for _, url in PROFILES],
         }

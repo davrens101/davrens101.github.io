@@ -16,7 +16,7 @@
     <header class="intro">
       <div class="intro-heading">
         <h1 id="hero-name">Davis Rens</h1>
-        <p class="identity">Physicist and chemist working on superconductors, quantum hardware and AI for science</p>
+        <p class="identity">Physicist and engineer working across AI, quantum computing, semiconductors and energy</p>
       </div>
       <picture class="portrait">
         <source type="image/avif" srcset="/assets/photos/headshot-320.avif 320w, /assets/photos/headshot-640.avif 640w" sizes="(min-width: 45rem) 252px, (min-width: 30rem) 184px, (min-width: 22rem) 140px, 124px">
@@ -29,24 +29,38 @@
         <a href="https://www.linkedin.com/in/davisrens/">LinkedIn</a>
         <a href="https://davisrens.substack.com/">Substack</a>
       </nav>
-      <p class="bio">I like working on problems where I can build a model and see how it holds up in the lab. I co-founded SuperMatics to design superconducting materials and hardware in software. The company was acquired in November 2026, nine months after we started. At Rigetti I joined as an intern and became a Senior Quantum Engineer in two years. I&rsquo;m based in Berkeley, California, and looking for research roles in the physical sciences and AI for science.</p>
+      <p class="bio">I like working on problems where I can build a model and see how it holds up in the lab. I co-founded SuperMatics to design superconducting materials and hardware in software. The company was acquired in November 2026, nine months after we started. At Rigetti I joined as an intern and became a Senior Quantum Engineer in two years. Now I&rsquo;m a co-founder of Verulam, where we&rsquo;re building the self-driving lab. I&rsquo;m based in Berkeley, California, and open to advisory, research and engineering work across AI, quantum computing, semiconductors and energy.</p>
     </header>
 
     <section class="home-section" id="highlights" aria-labelledby="h-highlights">
       <h2 id="h-highlights">Selected achievements</h2>
       <ul>
-        <li>Co-founded SuperMatics and led its science through its acquisition in November 2026, nine months after founding.</li>
-        <li>Led a cryogenic thermal modeling contract for the National High Magnetic Field Laboratory (MagLab) and a signed R&amp;D statement of work with a leading AI-chip manufacturer, and helped raise $1M.</li>
+        <li>Co-founded SuperMatics and led its science from founding to acquisition in nine months. We were one of 11 startups in Plug and Play&rsquo;s Semiconductor Accelerator.</li>
+        <li>Led a cryogenic thermal modeling contract for the National High Magnetic Field Laboratory (MagLab), a signed R&amp;D statement of work with a leading AI-chip manufacturer and contract work for quantum-computing startups, and helped raise $1M.</li>
+        <li>Built cryogenic hardware for denser superconducting quantum computers at Rigetti Computing, rising from intern to Senior Quantum Engineer. Co-authored <a href="https://meetings-archive.aps.org/smt/2026/mar-u15/10">a 2026 APS Global Physics Summit talk on increasing control-line capacity</a> with M. Field and colleagues.</li>
         <li>Built a physics-informed X-ray diffraction phase-identification system. On 150 held-out scans it named the exact phase set 52% of the time, against 27% for a frontier GPT model given the same candidate table (+25 points, 95% CI 17 to 34). On a public held-out dataset it scored 49% exact.</li>
-        <li>Developed cryogenic hardware for superconducting quantum computers at Rigetti, and co-authored <a href="https://meetings-archive.aps.org/smt/2026/mar-u15/10">a study on increasing control-line capacity</a> with M. Field and colleagues for the 2026 APS Global Physics Summit.</li>
-        <li>Wrote three sole-author preprints in mathematical physics, one with Lean 4 machine-checked proofs of its finite core.</li>
-        <li>Contributed open-source fixes merged into Meta&rsquo;s fairchem, Orbital Materials&rsquo; orb-models, Hugging Face&rsquo;s Sentence Transformers, Amazon Braket, MACE, CHGNet and RDKit, mostly correctness fixes in scientific machine learning.</li>
+        <li>Built independent evaluations for AI agents that repair real scientific software: 127 pinned tasks graded by hidden tests, with the 101 passing fixes reproduced in fresh containers.</li>
+        <li>Released <a href="/research/">40 sole-author preprints and reports</a> on the mathematical physics of superconductivity in November 2026, each with public code. Three are on arXiv, and several machine-check their finite steps in Lean 4. None has been peer reviewed yet.</li>
+        <li>Had more than 60 fixes merged into over 40 open-source projects, including Meta&rsquo;s fairchem, Amazon Braket, Hugging Face&rsquo;s Sentence Transformers, Quantinuum&rsquo;s qujax, OpenCLIP, RDKit, OpenMC and Proxima Fusion&rsquo;s ConStellaration. Most are correctness fixes in scientific computing and machine learning.</li>
+        <li>Wrote &ldquo;The AI Boom Needs Superconducting Wire, Not Another Record&rdquo; for <i>RealClearEnergy</i>, and recorded interviews for <i>Physics World Weekly</i>, <i>Data Center Revolution</i> and <i>Data Center Dynamics</i>.</li>
         <li>Earned a B.S. in Chemistry and a B.A. in Physics at UC Berkeley in three years with a 4.0 GPA, as a Regents&rsquo; and Chancellor&rsquo;s Scholar.</li>
       </ul>
     </section>
 
     <section class="home-section" id="experience" aria-labelledby="h-experience">
       <h2 id="h-experience">Experience</h2>
+      <article class="experience" id="verulam">
+        <header>
+          <h3>Verulam</h3>
+          <p class="when"><time datetime="2026-12">Dec 2026</time> to present</p>
+          <p class="role">Co-Founder</p>
+        </header>
+        <ul>
+          <li>Building the self-driving lab: autonomy software for the scientific instruments labs already own, starting with the scanning electron microscope.</li>
+          <li>We&rsquo;re pre-launch. The software runs approved workflows and full autonomous sessions in simulation, and it hasn&rsquo;t yet run a physical microscope.</li>
+        </ul>
+      </article>
+
       <article class="experience" id="supermatics">
         <header>
           <h3>SuperMatics</h3>
@@ -191,11 +205,12 @@
     <section class="home-section" id="skills" aria-labelledby="h-skills">
       <h2 id="h-skills">Skills</h2>
       <dl class="skills">
-        <div><dt>Experimental physics and chemistry</dt><dd>Dilution-refrigerator operations to 10 mK, cryogenic wiring, e-beam evaporation and ALD, glovebox and Schlenk synthesis, XRD, Raman, FTIR, SEM/EDX, TEM and UV-Vis.</dd></div>
-        <div><dt>Theory and simulation</dt><dd>Eliashberg theory, lattice pairing, DFT and electron-phonon workflows (Quantum ESPRESSO and EPW), cryogenic thermal modeling, COMSOL, CFD, certified interval arithmetic and Lean 4.</dd></div>
-        <div><dt>Machine learning</dt><dd>PyTorch, Hugging Face, LoRA and full fine-tuning, multi-GPU training, material property models, interatomic potentials, Bayesian optimization, scientific evaluations and RL environments.</dd></div>
-        <div><dt>Software and infrastructure</dt><dd>Python, Rust, MATLAB, Git and CI, data pipelines and provenance, lab workflow automation and cloud GPU orchestration.</dd></div>
-        <div><dt>Founding and leadership</dt><dd>Fundraising, technical strategy, contract work, engineering team leadership, lab operations and undergraduate mentoring.</dd></div>
+        <div><dt>AI and machine learning</dt><dd>PyTorch, Hugging Face, LoRA and full fine-tuning, multi-GPU training, AI agents and evaluations, RL environments, anomaly detection on sensor data, material property models, interatomic potentials and Bayesian optimization.</dd></div>
+        <div><dt>Quantum and cryogenic hardware</dt><dd>Dilution-refrigerator operations to 10 mK, cryogenic wiring and cabling, multi-dilution-unit systems, cryogenic thermal modeling, procurement and system integration.</dd></div>
+        <div><dt>Fabrication and characterization</dt><dd>E-beam evaporation and ALD thin films, carbon nanotube devices, glovebox and Schlenk synthesis, XRD, Raman, FTIR, SEM/EDX, TEM and UV-Vis.</dd></div>
+        <div><dt>Theory and simulation</dt><dd>Eliashberg theory, lattice pairing, DFT and electron-phonon workflows (Quantum ESPRESSO and EPW), COMSOL, CFD, certified interval arithmetic and Lean 4.</dd></div>
+        <div><dt>Software and infrastructure</dt><dd>Python, Rust, MATLAB, Git and CI, data pipelines and provenance, lab automation, ERP and MES-style lab tools and cloud GPU orchestration.</dd></div>
+        <div><dt>Founding and leadership</dt><dd>Fundraising, technical strategy, R&amp;D contracts, engineering team leadership, lab operations, public speaking and mentoring.</dd></div>
         <div><dt>Languages</dt><dd>Spanish (professional working), Mandarin (limited working), ASL (beginner).</dd></div>
       </dl>
     </section>
