@@ -4,7 +4,7 @@ import json
 
 HOME_TITLE = 'Davis Rens | Physicist and engineer'
 HOME_DESCRIPTION = ('Davis Rens is a physicist and engineer in Berkeley working across AI, quantum computing, '
-                    'semiconductors and energy. Co-founder of Verulam; co-founded SuperMatics (acquired 2026); '
+                    'semiconductors and energy. Co-founded SuperMatics (acquired 2026); '
                     'former Senior Quantum Engineer at Rigetti Computing.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
