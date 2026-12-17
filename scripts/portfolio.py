@@ -3,9 +3,8 @@ from html import escape
 import json
 
 HOME_TITLE = 'Davis Rens | Physicist and engineer: AI, quantum, semiconductors'
-HOME_DESCRIPTION = ('Davis Rens is a physicist and engineer in Berkeley working across AI, quantum computing, '
-                    'semiconductors, cryogenics and energy. Co-founded SuperMatics (acquired in nine months). '
-                    'Open to advisory and consulting.')
+HOME_DESCRIPTION = ('Davis Rens, physicist and engineer in Berkeley. Co-founded SuperMatics (acquired in nine months) '
+                    'and pointed AI agents at open problems in mathematical physics.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
                     'nanotube measurements, open-source software and scientific AI evaluation.')
