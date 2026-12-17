@@ -2,15 +2,15 @@
 from html import escape
 import json
 
-HOME_TITLE = 'Davis Rens | Physicist and engineer'
+HOME_TITLE = 'Davis Rens | Physicist and engineer: AI, quantum, semiconductors'
 HOME_DESCRIPTION = ('Davis Rens is a physicist and engineer in Berkeley working across AI, quantum computing, '
-                    'semiconductors and energy. Co-founded SuperMatics (acquired 2026); '
-                    'former Senior Quantum Engineer at Rigetti Computing.')
+                    'semiconductors, cryogenics and energy. Co-founded SuperMatics (acquired in nine months). '
+                    'Open to advisory and consulting.')
 WORK_TITLE = 'Selected work | Davis Rens'
 WORK_DESCRIPTION = ('Six case studies spanning mathematical physics, quantum hardware, superconducting materials, '
                     'nanotube measurements, open-source software and scientific AI evaluation.')
 IMAGE = '/assets/portfolio-card.png'
-IMAGE_ALT = 'Portrait of Davis Rens, a physicist and engineer working across AI, quantum computing, semiconductors and energy.'
+IMAGE_ALT = 'Portrait of Davis Rens, a physicist and engineer working across AI, quantum computing, semiconductors, cryogenics and energy.'
 
 # Public profiles for the Person metadata.
 PROFILES = (
@@ -100,11 +100,17 @@ def metadata(origin, path, title, description, *, person=False):
     if person:
         structured = {
             '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Scientist', 'Engineer', 'Founder'],
+            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'Engineer', 'Co-founder'],
+            'email': 'mailto:davisrens@gmail.com',
+            'address': {'@type': 'PostalAddress', 'addressLocality': 'Berkeley', 'addressRegion': 'CA', 'addressCountry': 'US'},
             'description': description, 'image': origin + '/assets/photos/portrait-816.jpg',
             'knowsAbout': ['Physics', 'Chemistry', 'Artificial intelligence', 'Machine learning', 'Quantum computing',
                            'Semiconductors', 'Superconductivity', 'Cryogenics', 'Materials science', 'Laboratory automation'],
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
+            'makesOffer': {'@type': 'Offer', 'itemOffered': {
+                '@type': 'Service', 'serviceType': 'Advisory and consulting',
+                'name': 'Advisory and consulting in AI, quantum computing, semiconductors, cryogenics, materials and energy',
+                'provider': {'@id': origin + '/#davis-rens'}, 'areaServed': 'Worldwide'}},
             'sameAs': [url for _, url in PROFILES],
         }
         tags.append(f'<script type="application/ld+json">{json.dumps(structured)}</script>')
