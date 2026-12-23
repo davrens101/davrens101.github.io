@@ -1,4 +1,5 @@
 """Build the personal portfolio and research archive using only the standard library."""
+from collections import Counter
 from datetime import date
 from hashlib import sha256
 from html import escape
@@ -6,12 +7,13 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 from xml.sax.saxutils import escape as xml
 
 from figures import chart, replay_values
-from portfolio import (CASES, HOME_DESCRIPTION, HOME_TITLE, ICONS, case_page, case_path, footer, metadata,
-                       page_hero, site_page, work_index)
+from portfolio import (CASE_OUTCOMES, CASES, HOME_DESCRIPTION, HOME_TITLE, ICONS, PROFILES, RESUME, author, breadcrumbs,
+                       case_page, case_path, collection, footer, home_data, metadata, page_hero, site_page, work_index)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else ROOT / '_site'
@@ -24,6 +26,12 @@ THEMES = {
     'lattice': ('Lattice models', 'When can pairs on a lattice stay correlated over long distances? When must those correlations decay?'),
     'barriers': ('Where methods stop', 'Exact examples help show what a proposed proof can establish and where it falls short.'),
     'certificates': ('Vortices & stability', 'Rigorous computational bounds for checking whether a stability claim holds.'),
+}
+
+# Ownership files for Google Search Console and IndexNow (Bing). Removing one ends that verification.
+SITE_KEYS = {
+    'google34472b22d4f4d9b9.html': 'google-site-verification: google34472b22d4f4d9b9.html',
+    'b7e4c1f09a3d4e6285d1c07f3a9be624.txt': 'b7e4c1f09a3d4e6285d1c07f3a9be624',
 }
 
 # The eval case draws one square per pinned task; filled squares pass in fresh-image replay.
@@ -42,6 +50,16 @@ def display_title(title):
 def display_prose(text):
     """Keep prose ranges readable without changing minus signs or source records."""
     return re.sub(r'(?<=[0-9)])–(?=[0-9(])', ' to ', text).replace('–', '-').replace('—', '; ')
+
+
+def brief(summary, limit=300):
+    """Shorten to whole sentences, never stopping between an opening question and its answer."""
+    text, *rest = re.split(r'(?<=[.?!])\s+(?=[A-Z])', display_prose(summary))
+    for sentence in rest:
+        if len(text) + 1 + len(sentence) > limit and not text.endswith('?'):
+            break
+        text += ' ' + sentence
+    return text
 
 
 def result_text(value):
@@ -66,11 +84,11 @@ def load_json(path):
     return json.loads(path.read_bytes())
 
 
-def page(path, title, summary, content, *, citations=None):
+def page(path, title, summary, content, *, data, citations=None):
     tags = ''.join(f'\n  <meta name="citation_{e(key)}" content="{e(value)}">'
                    for key, value in (citations or {}).items())
     license_note = f'All manuscripts retain their original attribution and {a("CC BY 4.0 license", CC)}. Software retains its original license.'
-    return site_page(path, metadata(ORIGIN, path, title, summary) + tags, content,
+    return site_page(path, metadata(ORIGIN, path, title, summary, data=data) + tags, content,
                      page_class='research-page', footer_note=license_note)
 
 
@@ -130,7 +148,43 @@ def get_figure(paper, original):
     raise ValueError(f'{paper["slug"]}: unrecognized figure type')
 
 
-def paper_page(paper, figure):
+def title_words(paper):
+    return set(re.findall(r'[a-z]{4,}', paper['title'].lower()))
+
+
+def related_papers(papers, count=3):
+    """The papers whose titles share the most distinctive words, preferring the same theme."""
+    words = {p['slug']: title_words(p) for p in papers}
+    frequency = Counter(word for group in words.values() for word in group)
+
+    def score(paper, other):
+        shared = sum(1 / frequency[word] for word in sorted(words[paper['slug']] & words[other['slug']]))
+        return shared + (paper['theme'] == other['theme']) / 4
+
+    return {p['slug']: sorted((other for other in papers if other is not p),
+                              key=lambda other: score(p, other), reverse=True)[:count] for p in papers}
+
+
+def paper_data(paper, figure, status):
+    """schema.org record for one paper."""
+    doi = 'https://doi.org/' + paper['doi']
+    path = link(paper)
+    article = {
+        '@type': 'Report' if paper['type'] == 'report' else 'ScholarlyArticle', '@id': ORIGIN + path + '#paper',
+        'headline': display_title(paper['title']), 'abstract': paper['summary'], 'url': ORIGIN + path,
+        'datePublished': paper['date'], 'author': author(ORIGIN), 'inLanguage': 'en',
+        'creativeWorkStatus': status, 'license': CC, 'isAccessibleForFree': True, 'sameAs': doi,
+        'identifier': {'@type': 'PropertyValue', 'propertyID': 'DOI', 'value': paper['doi'], 'url': doi},
+        'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': ORIGIN + pdf(paper)},
+    }
+    if 'extension' in figure:
+        article['image'] = ORIGIN + figure_href(paper, figure)
+    if 'repo' in paper:
+        article['hasPart'] = {'@type': 'SoftwareSourceCode', 'name': 'Code and source guide', 'codeRepository': paper['repo']}
+    return article, breadcrumbs(ORIGIN, ('Research papers', '/research/'), (display_title(paper['title']), path))
+
+
+def paper_page(paper, figure, related):
     title, date_iso = paper['title'], paper['date']
     date.fromisoformat(date_iso)
     pdf_url = pdf(paper)
@@ -150,15 +204,21 @@ def paper_page(paper, figure):
     original_pdf = paper['original_pdf']
     if 'id' in paper:
         original_pdf = original_pdf.replace('https://zenodo.org/api/records/', 'https://zenodo.org/records/', 1).removesuffix('/content')
-    origin = f'Original publication: {attribution}. {a("CC BY 4.0", CC)}. This is an unchanged copy of the {a(archive, original_pdf)}. The {a("PDF checksum manifest", "/assets/papers/sha256.txt")} records its SHA-256.'
+    origin = f'Original publication: {attribution.rstrip(".")}. {a("CC BY 4.0", CC)}. This is an unchanged copy of the {a(archive, original_pdf)}. The {a("PDF checksum manifest", "/assets/papers/sha256.txt")} records its SHA-256.'
     theme = paper['theme']
+    doi_url = 'https://doi.org/' + paper['doi']
+    host = 'Zenodo' if 'id' in paper else 'arXiv'
+    cite = f'<p>Rens, D. ({date_iso[:4]}). <cite>{e(display_title(title))}</cite>. {host}. {a("doi:" + paper["doi"], doi_url)}</p>'
+    related_links = ''.join(f'<li>{a(display_title(other["title"]), link(other))}</li>' for other in related)
     sections = (
         ('In plain language', f'<p>{e(paper["summary"])}</p><p class="scope"><span class="page-kicker">Scope</span>{e(display_prose(paper["scope"]))}</p>'),
         ('Visual guide', figure_content(paper, figure)),
         ('Key results', table(('Result', 'Value or statement', 'Conditions and source location'), rows)
          + f'<p class="note">For the definitions and proof, {a("read the complete paper", pdf_url)}.</p>'),
         ('How it was checked', checked),
+        ('How to cite', cite),
         ('Source and license', f'<p>{origin}</p>'),
+        ('Related papers', f'<ul>{related_links}</ul>'),
     )
     content = '\n'.join(f'''      <section class="editorial-section">
         <h2>{heading}</h2>
@@ -177,7 +237,8 @@ def paper_page(paper, figure):
 {content}
       </div>
     </article>'''
-    return page(link(paper), f'{display_title(title)} | Davis Rens', paper['summary'], body, citations=citations)
+    return page(link(paper), f'{display_title(title)} | Davis Rens', brief(paper['summary']), body,
+                data=paper_data(paper, figure, status), citations=citations)
 
 
 def paper_rows(papers):
@@ -214,8 +275,53 @@ def research(papers):
         <p>{a('Certified gamma-model constants: archived replay', 'https://doi.org/10.5281/zenodo.24366341')}</p>
       </section>
     </div>'''
-    return page('/research/', 'Research papers | Davis Rens',
-                'Davis Rens’s research papers on pairing, lattice correlations and certified stability.', body)
+    description = (f'{len(papers)} open-access papers by Davis Rens on the theory of superconductivity: Eliashberg critical '
+                   'temperature bounds, Holstein-model pairing and certified stability.')
+    items = [(display_title(p['title']), link(p)) for p in papers]
+    return page('/research/', 'Superconductivity theory papers | Davis Rens', description, body, data=(
+        collection(ORIGIN, '/research/', 'Research papers', description, items),
+        breadcrumbs(ORIGIN, ('Research papers', '/research/'))))
+
+
+def llms_text(papers):
+    """Plain-text guide to the site for AI assistants (llmstxt.org)."""
+    intro = (ROOT / 'templates' / 'llms.txt').read_text(encoding='utf-8').strip()
+    profiles = [f'- [{name}]({url})' for name, url in (('Resume (PDF)', ORIGIN + RESUME), *PROFILES)]
+    cases = [f'- [{case[2]}]({ORIGIN + case_path(case[0])}): {CASE_OUTCOMES[case[0]]}' for case in CASES]
+    blocks = [intro, '## Profiles', '\n'.join(profiles), '## Case studies', '\n'.join(cases)]
+    for key, (name, _) in THEMES.items():
+        entries = [f'- [{display_title(p["title"])}]({ORIGIN + link(p)}): {brief(p["summary"])}'
+                   for p in papers if p['theme'] == key]
+        blocks += [f'## Papers: {name}', '\n'.join(entries)]
+    return '\n\n'.join(blocks) + '\n'
+
+
+def last_changes():
+    """Date each tracked file last changed, from Git. Empty outside a checkout."""
+    if not (ROOT / '.git').exists():
+        return {}
+    log = subprocess.run(['git', '-C', str(ROOT), 'log', '--format=@%cs', '--name-only'],
+                         check=True, capture_output=True, encoding='utf-8').stdout
+    changed, day = {}, ''
+    for line in log.splitlines():
+        if line.startswith('@'):
+            day = line[1:]
+        elif line:
+            changed.setdefault(line, day)
+    return changed
+
+
+def sitemap(papers):
+    changed = last_changes()
+    entries = {link(p): changed.get(f'entries/{p["slug"]}.json') for p in papers}
+    newest = max(filter(None, entries.values()), default=None)
+    pages = {'/': changed.get('templates/home.html'), '/work/': changed.get('scripts/portfolio.py'),
+             **{case_path(case[0]): changed.get(f'templates/work/{case[0]}.html') for case in CASES},
+             '/research/': newest, **entries}
+    rows = ''.join(f'<url><loc>{xml(ORIGIN + url)}</loc>' + (f'<lastmod>{day}</lastmod>' if day else '') + '</url>\n'
+                   for url, day in pages.items())
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'{rows}</urlset>\n'), len(pages)
 
 
 def not_found():
@@ -256,13 +362,15 @@ def build():
         papers.append({**item, **editorial})
     papers.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
     figures = {p['slug']: get_figure(p, originals.get(p['slug'])) for p in papers}
+    related = related_papers(papers)
     for paper in papers:
-        write(link(paper).strip('/') + '/index.html', paper_page(paper, figures[paper['slug']]))
+        slug = paper['slug']
+        write(link(paper).strip('/') + '/index.html', paper_page(paper, figures[slug], related[slug]))
     write('assets/papers/sha256.txt', ''.join(files))
     template = (ROOT / 'templates' / 'home.html').read_text(encoding='utf-8')
     grid = '<i class="pass"></i>' * EVAL_PASSING + '<i></i>' * (EVAL_TASKS - EVAL_PASSING)
     write('index.html', template.replace('<!-- portfolio-meta -->',
-          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, person=True), 1)
+          metadata(ORIGIN, '/', HOME_TITLE, HOME_DESCRIPTION, data=home_data(ORIGIN)), 1)
           .replace('<!-- site-footer -->', footer(), 1))
     write('work/index.html', work_index(ORIGIN))
     for number, case in enumerate(CASES, 1):
@@ -270,11 +378,14 @@ def build():
         write(case_path(case[0]).lstrip('/') + 'index.html', case_page(ORIGIN, number, case, sections))
     write('research/index.html', research(papers))
     write('404.html', not_found())
-    urls = ['/', '/work/', *(case_path(case[0]) for case in CASES), '/research/', *(link(p) for p in papers)]
-    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{xml(ORIGIN + url)}</loc></url>\n' for url in urls) + '</urlset>\n')
+    write('llms.txt', llms_text(papers))
+    for name, text in SITE_KEYS.items():
+        write(name, text)
+    site_map, count = sitemap(papers)
+    write('sitemap.xml', site_map)
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
     write('.nojekyll', '')
-    print(f'{len(urls)} HTML pages, {len(files)} pinned PDFs: {OUT}')
+    print(f'{count} HTML pages, {len(files)} pinned PDFs: {OUT}')
 
 
 if __name__ == '__main__':

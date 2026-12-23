@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 from threading import Thread
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -25,7 +26,10 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = set()
         self.citations = {}
+        self.canonical = None
         self.feed(text)
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        self.data = [node for block in blocks for node in json.loads(block)['@graph']]
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -34,6 +38,8 @@ class Page(HTMLParser):
         for key in ('href', 'src'):
             if key in attrs:
                 self.links.add(attrs[key])
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonical = attrs['href']
         if tag == 'meta' and attrs.get('name', '').startswith('citation_'):
             self.citations[attrs['name'][9:]] = attrs['content']
 
@@ -60,7 +66,17 @@ def verify(site, external):
         key = url.rstrip('/') + '/'
         pages[key] = Page(path.read_text(encoding='utf-8'))
     urls, remote, failures = set(), set(), []
+    listed = re.findall(r'<loc>(.*?)</loc>', (site / 'sitemap.xml').read_text(encoding='utf-8'))
+    if sorted(listed) != sorted(ORIGIN + path for path in pages):
+        failures.append('sitemap.xml does not list every page exactly once')
+    guide = re.findall(r'\]\((https://[^)]+)\)', (site / 'llms.txt').read_text(encoding='utf-8'))
+    urls.update(urlsplit(url).path for url in guide if url.startswith(ORIGIN))
     for path, page in pages.items():
+        if page.canonical != ORIGIN + path:
+            failures.append(f'{path}: canonical is {page.canonical}')
+        trail = [node['itemListElement'][-1]['item'] for node in page.data if node['@type'] == 'BreadcrumbList']
+        if trail != ([] if path == '/' else [ORIGIN + path]):
+            failures.append(f'{path}: breadcrumb data does not end at this page')
         for raw in page.links | ({page.citations['pdf_url']} if page.citations else set()):
             target = urlsplit(urljoin(ORIGIN + path, raw))
             if target.netloc == 'davrens101.github.io':
@@ -77,7 +93,7 @@ def verify(site, external):
                         pdf_url=f'{ORIGIN}/assets/papers/{slug}.pdf')
         if pages[f'/research/{slug}/'].citations != expected:
             failures.append(f'{slug}: Highwire citation mismatch')
-    urls.update(('/sitemap.xml', '/robots.txt'))
+    urls.update(('/sitemap.xml', '/robots.txt', '/llms.txt'))
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(site))) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()

@@ -17,6 +17,7 @@ PROFILES = (
     ('GitHub', 'https://github.com/davrens101'),
     ('Google Scholar', 'https://scholar.google.com/citations?user=gmOGQR4AAAAJ'),
     ('ORCID', 'https://orcid.org/0000-0001-5839-5197'),
+    ('Substack', 'https://davisrens.substack.com/'),
 )
 RESUME = '/assets/davis-rens-resume.pdf'
 ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -68,6 +69,16 @@ CASE_OUTCOMES = {
     'rigetti-cryogenics': 'I joined Rigetti as an intern and became a Senior Quantum Engineer within two years. My work covered cryogenic hardware, refrigerator operations and thermal models for superconducting quantum computers.',
 }
 
+# Search result titles. They name the subject, which the on-page headings can leave to context.
+CASE_TITLES = {
+    'verified-research-agents': 'Testing AI agents on scientific software | Davis Rens',
+    'supermatics': 'SuperMatics co-founder and Chief Scientific Officer | Davis Rens',
+    'berkeley-lab-ml': 'Machine learning for nanotube device data at Berkeley Lab | Davis Rens',
+    'orb-models': 'Fixing non-finite stress gradients in orb-models | Davis Rens',
+    'eliashberg-bound': 'Sharp Eliashberg critical temperature bound | Davis Rens',
+    'rigetti-cryogenics': 'Cryogenic engineering for superconducting qubits at Rigetti | Davis Rens',
+}
+
 # Evidence and related reading. The evals case links no SuperMatics code.
 CASE_LINKS = {
     'verified-research-agents': (('SuperMatics on the home page', '/#supermatics'), ('Evals on the home page', '/#evals'),
@@ -82,7 +93,62 @@ CASE_LINKS = {
 }
 
 
-def metadata(origin, path, title, description, *, person=False):
+def person_id(origin):
+    return {'@id': origin + '/#davis-rens'}
+
+
+def author(origin):
+    """Identify Davis on pages that do not carry the full Person record."""
+    return {'@type': 'Person', **person_id(origin), 'name': 'Davis Rens', 'url': origin + '/',
+            'sameAs': dict(PROFILES)['ORCID']}
+
+
+def breadcrumbs(origin, *trail):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': position, 'name': name, 'item': origin + path}
+        for position, (name, path) in enumerate((('Davis Rens', '/'), *trail), 1)]}
+
+
+def collection(origin, path, name, description, items):
+    return {'@type': 'CollectionPage', 'url': origin + path, 'name': name, 'description': description,
+            'author': author(origin), 'mainEntity': {
+                '@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
+                    {'@type': 'ListItem', 'position': position, 'name': label, 'url': origin + href}
+                    for position, (label, href) in enumerate(items, 1)]}}
+
+
+def home_data(origin):
+    home = origin + '/'
+    person = {
+        '@type': 'Person', **person_id(origin),
+        'name': 'Davis Rens', 'alternateName': 'Davis A. Rens', 'url': home,
+        'jobTitle': ['Physicist', 'Engineer', 'Co-founder'],
+        'email': 'mailto:davisrens@gmail.com',
+        'address': {'@type': 'PostalAddress', 'addressLocality': 'Berkeley', 'addressRegion': 'CA', 'addressCountry': 'US'},
+        'description': HOME_DESCRIPTION, 'image': origin + '/assets/photos/portrait-816.jpg',
+        'knowsAbout': ['Physics', 'Chemistry', 'Artificial intelligence', 'Machine learning', 'Quantum computing',
+                       'Semiconductors', 'Superconductivity', 'Eliashberg theory', 'Cryogenics', 'Materials science',
+                       'Biosensing', 'Laboratory automation'],
+        'knowsLanguage': ['en', 'es', 'zh'],
+        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley',
+                     'sameAs': 'https://www.berkeley.edu/'},
+        'makesOffer': {'@type': 'Offer', 'itemOffered': {
+            '@type': 'Service', 'serviceType': 'Advisory and consulting',
+            'name': 'Advisory and consulting in AI, quantum computing, semiconductors, cryogenics, materials and energy',
+            'provider': person_id(origin), 'areaServed': 'Worldwide'}},
+        'sameAs': [url for _, url in PROFILES],
+    }
+    return (
+        {'@type': 'WebSite', '@id': origin + '/#website', 'url': home, 'name': 'Davis Rens', 'inLanguage': 'en',
+         'author': person_id(origin)},
+        {'@type': 'ProfilePage', 'url': home, 'name': HOME_TITLE, 'isPartOf': {'@id': origin + '/#website'},
+         'mainEntity': person_id(origin)},
+        person,
+    )
+
+
+def metadata(origin, path, title, description, *, data):
+    """Head tags for one page. `data` holds the page's schema.org nodes."""
     canonical = origin + path
     tags = [f'<title>{escape(title)}</title>',
             f'<meta name="description" content="{escape(description)}">',
@@ -96,23 +162,8 @@ def metadata(origin, path, title, description, *, person=False):
                'image': origin + IMAGE, 'image:alt': IMAGE_ALT}
     tags += [f'<meta property="og:{key}" content="{escape(value)}">' for key, value in og.items()]
     tags += [f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in twitter.items()]
-    if person:
-        structured = {
-            '@context': 'https://schema.org', '@type': 'Person', '@id': origin + '/#davis-rens',
-            'name': 'Davis Rens', 'url': canonical, 'jobTitle': ['Physicist', 'Engineer', 'Co-founder'],
-            'email': 'mailto:davisrens@gmail.com',
-            'address': {'@type': 'PostalAddress', 'addressLocality': 'Berkeley', 'addressRegion': 'CA', 'addressCountry': 'US'},
-            'description': description, 'image': origin + '/assets/photos/portrait-816.jpg',
-            'knowsAbout': ['Physics', 'Chemistry', 'Artificial intelligence', 'Machine learning', 'Quantum computing',
-                           'Semiconductors', 'Superconductivity', 'Cryogenics', 'Materials science', 'Laboratory automation'],
-            'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of California, Berkeley'},
-            'makesOffer': {'@type': 'Offer', 'itemOffered': {
-                '@type': 'Service', 'serviceType': 'Advisory and consulting',
-                'name': 'Advisory and consulting in AI, quantum computing, semiconductors, cryogenics, materials and energy',
-                'provider': {'@id': origin + '/#davis-rens'}, 'areaServed': 'Worldwide'}},
-            'sameAs': [url for _, url in PROFILES],
-        }
-        tags.append(f'<script type="application/ld+json">{json.dumps(structured)}</script>')
+    structured = json.dumps({'@context': 'https://schema.org', '@graph': data}).replace('<', '\\u003c')
+    tags.append(f'<script type="application/ld+json">{structured}</script>')
     return '\n  '.join(tags)
 
 
@@ -174,8 +225,8 @@ def site_page(path, head, body, *, page_class, footer_note=''):
 </html>'''
 
 
-def work_page(origin, path, title, description, body):
-    return site_page(path, metadata(origin, path, title, description), body, page_class='work-page')
+def work_page(origin, path, title, description, body, *, data):
+    return site_page(path, metadata(origin, path, title, description, data=data), body, page_class='work-page')
 
 
 def page_hero(title, deck, *, breadcrumb=''):
@@ -210,7 +261,10 @@ def work_index(origin):
         <a href="/#contact">Get in touch</a>
       </nav>
     </div>'''
-    return work_page(origin, '/work/', WORK_TITLE, WORK_DESCRIPTION, body)
+    items = [(case[2], case_path(case[0])) for case in CASES]
+    return work_page(origin, '/work/', WORK_TITLE, WORK_DESCRIPTION, body, data=(
+        collection(origin, '/work/', 'Selected work', WORK_DESCRIPTION, items),
+        breadcrumbs(origin, ('Selected work', '/work/'))))
 
 
 def case_page(origin, number, case, sections):
@@ -247,4 +301,8 @@ def case_page(origin, number, case, sections):
         </nav>
       </div>
     </article>'''
-    return work_page(origin, case_path(slug), title + ' | Davis Rens', deck, body)
+    path, outcome = case_path(slug), CASE_OUTCOMES[slug]
+    return work_page(origin, path, CASE_TITLES[slug], outcome, body, data=(
+        {'@type': 'Article', 'headline': title, 'description': outcome, 'url': origin + path,
+         'image': origin + IMAGE, 'articleSection': field, 'inLanguage': 'en', 'author': author(origin)},
+        breadcrumbs(origin, ('Selected work', '/work/'), (title, path))))
