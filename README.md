@@ -10,7 +10,7 @@ python3 scripts/verify.py _site --external
 python3 -m http.server --directory _site 8000
 ```
 
-The builder uses only Python's standard library. It recreates its own `_site/` directory, checks each manuscript hash, and produces the Highwire metadata, the sitemap, `robots.txt`, a styled `404.html` (noindex, not in the sitemap) and the public PDF checksum file. Open `http://localhost:8000/` to preview; the HTML uses root-relative URLs. `scripts/screenshots.py CHROMIUM _site OUTPUT_DIR` captures the four named pages at two viewport sizes.
+The builder uses only Python's standard library. It recreates its own `_site/` directory, checks each manuscript hash, and produces the Highwire metadata, schema.org data for every page, the sitemap (dated from the Git history), `robots.txt`, `llms.txt` (a plain-text guide for AI assistants, introduced by `templates/llms.txt`), the Google and Bing ownership files, a styled `404.html` (noindex, not in the sitemap) and the public PDF checksum file. Open `http://localhost:8000/` to preview; the HTML uses root-relative URLs. `scripts/screenshots.py CHROMIUM _site OUTPUT_DIR` captures the four named pages at two viewport sizes.
 
 The home page is maintained in `templates/home.html`. `scripts/portfolio.py` defines the selected-work index, case titles and routes, the shared page metadata (title, description, canonical link, icons, Open Graph and Twitter tags, JSON-LD) and `footer()`, the contact footer that closes every page, home included. Edit case narratives and their inline SVGs in `templates/work/`.
 

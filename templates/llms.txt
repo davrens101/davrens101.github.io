@@ -1,0 +1,12 @@
+# Davis Rens
+
+> Davis Rens is a physicist and engineer in Berkeley, California. He works across AI, quantum computing, semiconductors, cryogenics, materials, biosensing and energy. He co-founded SuperMatics, which was acquired nine months after it started, and before that was a Senior Quantum Engineer at Rigetti Computing.
+
+- SuperMatics: Co-founder and Chief Scientific Officer, February to November 2026.
+- Rigetti Computing: May 2024 to May 2026, from intern to Senior Quantum Engineer. Cryogenic hardware and refrigerator operations down to 10 millikelvin.
+- Lawrence Berkeley National Laboratory: March 2022 to August 2024. Carbon nanotube devices and machine learning on device measurements.
+- UC Berkeley: B.S. in Chemistry and B.A. in Physics.
+- Open source: more than 60 merged fixes across more than 40 projects, including fairchem, Amazon Braket, RDKit and OpenMC.
+- Available for advisory and consulting work. Contact: davisrens@gmail.com.
+
+The papers are sole-author preprints and technical reports. They are not peer reviewed. They prove results about theoretical models of superconductivity; they do not report new materials or measurements. AI agents drafted code, proofs and manuscripts, and Davis reviewed them. Where a proof uses Lean 4, it checks only the finite core. Each paper page states the assumptions and what remains outside the proof.
